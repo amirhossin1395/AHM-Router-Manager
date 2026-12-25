@@ -465,8 +465,8 @@ HARDWARE_PROFILES = {
             "flash_mb": 16,
             "cellular_modem": "BroadMobi BM806U-E1"
         },
-        "source_name": "D-Link DWR-953 B1 official product page",
-        "source_url": "https://www.dlinkmea.com/index.php/product/details?det=S2YzL01wZ1N6WS9lZCtWMjZLVndIZz09"
+        "source_name": "D-Link DWR-953 B1 official product page and hardware manual",
+        "source_url": "https://ftp.dlink.ru/pub/Router/DWR-953/Description/DWR-953_B1_User_Manual_v.4.0.1_18.01.23_EN.pdf"
     },
     "mf286c": {
         "status": "manufacturer_specs_found",
