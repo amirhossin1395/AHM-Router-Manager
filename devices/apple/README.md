@@ -1,8 +1,9 @@
-# Apple Networking Devices
+# Apple device catalog | کاتالوگ دستگاه‌های Apple
 
-This directory documents Apple's discontinued AirPort networking product family. These entries are model references for future integration, not a claim of current or tested compatibility.
+## فارسی
+این پوشه شامل راهنمای مدل‌های ثبت‌شده Apple است. برای راه‌اندازی و وضعیت سازگاری، صفحه مدل دقیق را باز کنید. وجود راهنما به معنی اتصال واقعی AHM نیست.
 
-Verify the exact model, firmware, AirPort Utility behavior, and documented management interface before implementing an adapter. Start with read-only operations.
+## English
+This directory contains setup guides for the listed Apple models. Open the exact model page for setup and compatibility details. Documentation does not imply live AHM connectivity.
 
-Copyright: C-2026  
-Developer: AHMDEV
+**AHMDEV · C-2026**

@@ -1,8 +1,9 @@
-# Hamrah Aval (MCI)
+# Hamrah-e Aval (همراه اول / MCI) — Device Catalog
 
-This directory contains model-specific documentation placeholders for routers marketed under the Hamrah Aval (MCI) name.
+## فارسی
+همراه اول با نام **MCI** نیز شناخته می‌شود. این پوشه شامل راهنماهای مدل‌های HA4100-R، HA4200 و HA4400 است. وضعیت فعلی این مدل‌ها در AHM کاتالوگ و مستندات است؛ آداپتور واقعی و Firmware تأییدشده ثبت نشده است.
 
-Models listed here are candidates for future integration, not confirmed working adapters. Hardware revision, firmware, and the local management API must be verified per device before implementation.
+## English
+Hamrah-e Aval is also known as **MCI**. This directory contains guides for HA4100-R, HA4200, and HA4400. Their current AHM status is catalog documentation only; no verified live-device adapter or tested firmware is registered.
 
-Copyright: C-2026  
-Developer: AHMDEV
+**AHMDEV · C-2026**

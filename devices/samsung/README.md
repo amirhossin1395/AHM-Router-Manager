@@ -1,8 +1,9 @@
-# Samsung Networking Devices
+# Samsung device catalog | کاتالوگ دستگاه‌های Samsung
 
-This directory documents Samsung-branded mobile hotspots and portable routers. These entries are model references for future integration, not a claim of current or tested compatibility.
+## فارسی
+این پوشه شامل راهنمای مدل‌های ثبت‌شده Samsung است. برای راه‌اندازی و وضعیت سازگاری، صفحه مدل دقیق را باز کنید. وجود راهنما به معنی اتصال واقعی AHM نیست.
 
-Verify the exact model, carrier variant, firmware, and local management interface before implementing an adapter. Start with read-only operations.
+## English
+This directory contains setup guides for the listed Samsung models. Open the exact model page for setup and compatibility details. Documentation does not imply live AHM connectivity.
 
-Copyright: C-2026  
-Developer: AHMDEV
+**AHMDEV · C-2026**
