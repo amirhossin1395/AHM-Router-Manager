@@ -886,6 +886,23 @@ HARDWARE_PROFILES = {
         "source_name": "Zyxel Armor G5 official product announcement",
         "source_url": "https://www.zyxel.com/uk/en-gb/newsroom/press-releases/zyxels-armor-g5-router-unleashes-full-power-of-wifi-6-for-home-users"
     },
+    "dwr-930m": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "D-Link",
+        "hardware_revision_note": "Revision A1_v100; cellular bands and eSIM support depend on the regional hardware version.",
+        "specs": {
+            "cellular": "LTE Cat 4, up to 150 Mbps downlink and 50 Mbps uplink",
+            "cellular_bands": "FDD-LTE B1/B3/B7/B8/B20; TDD-LTE B38/B40; UMTS B1/B8",
+            "wifi_standard": "Wi-Fi 4 (802.11b/g/n), 2.4 GHz",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300},
+            "sim": "1x Micro SIM; eSIM optional on some revisions",
+            "antennas": "Internal LTE antenna, 1x2 MIMO; 2 internal Wi-Fi antennas",
+            "battery": "3000 mAh Li-ion; manufacturer claim up to 12 hours",
+            "usb": "Micro-USB charging and OTG power-bank feature"
+        },
+        "source_name": "D-Link DWR-930M official product page and datasheet",
+        "source_url": "https://www.dlink.com/middle-east/en/products/dwr-930m-4g-lte-mobile-router"
+    },
 }
 
 
