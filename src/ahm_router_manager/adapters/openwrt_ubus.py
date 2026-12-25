@@ -85,6 +85,18 @@ class OpenWrtUbusAdapter(RouterAdapter):
             raise ValueError("OpenWrt UCI option is outside the write allow-list.")
         return self._rpc("uci", "set", {"config": config, "section": section, "values": values})
 
+    def add_uci_section(self, config: str, section_type: str, section: str, values: dict[str, str]) -> Any:
+        config = self._validate_uci_name(config, "UCI config name")
+        section = self._validate_uci_name(section, "UCI section")
+        section_type = self._validate_uci_name(section_type, "UCI section type")
+        if not isinstance(values, dict) or not values or any(
+            not isinstance(k, str) or not k.isidentifier() or not isinstance(v, str)
+            for k, v in values.items()
+        ):
+            raise ValueError("Invalid OpenWrt UCI section values.")
+        return self._rpc("uci", "add", {"config": config, "type": section_type,
+                                        "name": section, "values": values})
+
     def apply_uci(self, timeout: int = 90, rollback: bool = True) -> Any:
         if not isinstance(timeout, int) or not 30 <= timeout <= 180 or rollback is not True:
             raise ValueError("OpenWrt changes require rollback-enabled apply between 30 and 180 seconds.")

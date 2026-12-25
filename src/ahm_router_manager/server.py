@@ -137,52 +137,99 @@ def _read_json_body(headers, stream, limit: int):
 
 def _openwrt_write_snapshot(adapter, operation: str, data: dict):
     import re
-    section = data.get("section", "")
-    if not isinstance(section, str) or not re.fullmatch(r"[A-Za-z0-9_]{1,32}", section):
-        raise ValueError("A valid existing OpenWrt UCI section name is required.")
-    if operation == "set_wifi":
-        package = "wireless"
+    section = data.get('section', '')
+    if not isinstance(section, str) or not re.fullmatch(r'[A-Za-z0-9_]{1,32}', section):
+        raise ValueError('A valid existing OpenWrt UCI section name is required.')
+    if operation == 'set_wifi':
+        package = 'wireless'
         values = adapter.get_uci_config(package)
-        sections = values.get("values") if isinstance(values, dict) else None
+        sections = values.get('values') if isinstance(values, dict) else None
         item = sections.get(section) if isinstance(sections, dict) else None
-        if not isinstance(item, dict) or item.get(".type") != "wifi-iface":
-            raise ValueError("The selected UCI section is not an existing Wi-Fi interface (wifi-iface).")
-        encryption = item.get("encryption")
-        if not isinstance(encryption, str) or encryption.lower() in ("none", "open", "wep", ""):
-            raise ValueError("This Wi-Fi interface must already use a supported WPA encryption mode.")
-        ssid = data.get("ssid")
-        key = data.get("wifi_password")
-        if not isinstance(ssid, str) or not 1 <= len(ssid.encode("utf-8")) <= 32 or any(ord(c) < 32 for c in ssid):
-            raise ValueError("SSID must be 1–32 UTF-8 bytes without control characters.")
-        if not isinstance(key, str) or not 8 <= len(key.encode("utf-8")) <= 63 or any(ord(c) < 32 for c in key):
-            raise ValueError("Wi-Fi passphrase must be 8–63 UTF-8 bytes without control characters.")
-        before = {"ssid": item.get("ssid", ""), "key": item.get("key", ""), "encryption": encryption}
-        after = {"ssid": ssid, "key": key, "encryption": encryption}
-        return package, section, before, after, {"ssid": ssid, "key": key}
-    if operation == "set_dhcp_range":
-        if section != "lan":
-            raise ValueError("Only the existing OpenWrt DHCP section named 'lan' is supported.")
-        package = "dhcp"
-        values = adapter.get_uci_config(package)
-        sections = values.get("values") if isinstance(values, dict) else None
+        if not isinstance(item, dict) or item.get('.type') != 'wifi-iface':
+            raise ValueError('The selected UCI section is not an existing Wi-Fi interface (wifi-iface).')
+        encryption = item.get('encryption')
+        if not isinstance(encryption, str) or encryption.lower() in ('none', 'open', 'wep', ''):
+            raise ValueError('This Wi-Fi interface must already use a supported WPA encryption mode.')
+        ssid = data.get('ssid'); key = data.get('wifi_password')
+        if not isinstance(ssid, str) or not 1 <= len(ssid.encode('utf-8')) <= 32 or any(ord(c) < 32 for c in ssid):
+            raise ValueError('SSID must be 1–32 UTF-8 bytes without control characters.')
+        if not isinstance(key, str) or not 8 <= len(key.encode('utf-8')) <= 63 or any(ord(c) < 32 for c in key):
+            raise ValueError('Wi-Fi passphrase must be 8–63 UTF-8 bytes without control characters.')
+        before = {'ssid': item.get('ssid', ''), 'key': item.get('key', ''), 'encryption': encryption}
+        after = {'ssid': ssid, 'key': key, 'encryption': encryption}
+        return package, section, before, after, {'ssid': ssid, 'key': key}
+    if operation == 'set_dhcp_range':
+        if section != 'lan': raise ValueError('Only the existing OpenWrt DHCP section named lan is supported.')
+        package = 'dhcp'; values = adapter.get_uci_config(package)
+        sections = values.get('values') if isinstance(values, dict) else None
         item = sections.get(section) if isinstance(sections, dict) else None
-        if not isinstance(item, dict) or item.get(".type") != "dhcp" or item.get("interface") != "lan":
-            raise ValueError("The existing UCI 'lan' DHCP section was not found.")
-        try:
-            start = int(data.get("start"))
-            limit = int(data.get("limit"))
-        except (TypeError, ValueError):
-            raise ValueError("DHCP start and limit must be integers.") from None
-        lease = data.get("leasetime")
+        if not isinstance(item, dict) or item.get('.type') != 'dhcp' or item.get('interface') != 'lan':
+            raise ValueError('The existing UCI lan DHCP section was not found.')
+        try: start = int(data.get('start')); limit = int(data.get('limit'))
+        except (TypeError, ValueError): raise ValueError('DHCP start and limit must be integers.') from None
+        lease = data.get('leasetime')
         if not 2 <= start <= 253 or not 1 <= limit <= 253 or start + limit > 254:
-            raise ValueError("DHCP range must remain inside host offsets 2–254.")
-        if not isinstance(lease, str) or not re.fullmatch(r"[1-9][0-9]{0,3}[smhd]", lease):
-            raise ValueError("Lease time must use a value such as 12h, 30m, or 1d.")
-        before = {"start": str(item.get("start", "")), "limit": str(item.get("limit", "")),
-                  "leasetime": str(item.get("leasetime", ""))}
-        after = {"start": str(start), "limit": str(limit), "leasetime": lease}
+            raise ValueError('DHCP range must remain inside host offsets 2–254.')
+        if not isinstance(lease, str) or not re.fullmatch(r'[1-9][0-9]{0,3}[smhd]', lease):
+            raise ValueError('Lease time must use a value such as 12h, 30m, or 1d.')
+        before = {'start': str(item.get('start', '')), 'limit': str(item.get('limit', '')), 'leasetime': str(item.get('leasetime', ''))}
+        after = {'start': str(start), 'limit': str(limit), 'leasetime': lease}
         return package, section, before, after, after
-    raise ValueError("Unsupported OpenWrt write operation.")
+    if operation in ('add_firewall_block', 'add_port_forward', 'add_dhcp_reservation'):
+        if not isinstance(data.get('name'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,23}', data['name']):
+            raise ValueError('Rule name must be 1–24 letters, digits, underscores or hyphens.')
+        values = adapter.get_uci_config('firewall' if operation in ('add_firewall_block', 'add_port_forward') else 'dhcp')
+        sections = values.get('values') if isinstance(values, dict) else None
+        if not isinstance(sections, dict): raise RuntimeError('OpenWrt returned an unexpected UCI configuration.')
+        prefix = {'add_firewall_block':'ahm_block_', 'add_port_forward':'ahm_pf_', 'add_dhcp_reservation':'ahm_host_'}[operation]
+        section_name = prefix + data['name']
+        if section_name in sections: raise ValueError('A UCI section with this AHM rule name already exists.')
+        if operation in ('add_firewall_block', 'add_port_forward'):
+            zones = [v for v in sections.values() if isinstance(v, dict) and v.get('.type') == 'zone']
+            zone_names = {z.get('name') for z in zones}
+            if not {'lan', 'wan'}.issubset(zone_names): raise ValueError('OpenWrt firewall must already define both lan and wan zones.')
+        if operation == 'add_firewall_block':
+            ip = data.get('source_ip')
+            try: address = ipaddress.ip_address(ip)
+            except ValueError: raise ValueError('Firewall source must be a private IPv4 address.') from None
+            if not isinstance(address, ipaddress.IPv4Address) or not address.is_private or address.is_loopback or address.is_link_local:
+                raise ValueError('Firewall source must be a private IPv4 address.')
+            conflict = [v for v in sections.values() if isinstance(v, dict) and v.get('.type') == 'rule' and v.get('src') == 'lan' and v.get('src_ip') == str(address) and v.get('dest') == 'wan']
+            if conflict: raise ValueError('An OpenWrt firewall rule already targets this source IP and WAN zone.')
+            package='firewall'; section_type='rule'
+            after={'name':'AHM block '+data['name'],'src':'lan','src_ip':str(address),'dest':'wan','family':'ipv4','target':'REJECT'}
+            before=[]; payload={'section_type':section_type,'values':after}
+            return package, section_name, before, after, payload
+        if operation == 'add_port_forward':
+            protocol=data.get('protocol')
+            if protocol not in ('tcp','udp'): raise ValueError('Port-forward protocol must be TCP or UDP.')
+            try: ext=int(data.get('external_port')); internal=int(data.get('internal_port')); address=ipaddress.ip_address(data.get('internal_ip'))
+            except (TypeError,ValueError): raise ValueError('Port numbers and private IPv4 destination are required.') from None
+            if not 1<=ext<=65535 or not 1<=internal<=65535 or not isinstance(address,ipaddress.IPv4Address) or not address.is_private or address.is_loopback or address.is_link_local:
+                raise ValueError('Port numbers must be valid and destination must be a private IPv4 address.')
+            conflict=[v for v in sections.values() if isinstance(v,dict) and v.get('.type')=='redirect' and v.get('src')=='wan' and str(v.get('src_dport',''))==str(ext) and protocol in str(v.get('proto','')).split()]
+            if conflict: raise ValueError('A WAN redirect already uses this external port and protocol.')
+            package='firewall'; section_type='redirect'
+            after={'name':'AHM forward '+data['name'],'src':'wan','src_dport':str(ext),'dest':'lan','dest_ip':str(address),'dest_port':str(internal),'proto':protocol,'family':'ipv4'}
+            before=[]; payload={'section_type':section_type,'values':after}
+            return package, section_name, before, after, payload
+        if operation == 'add_dhcp_reservation':
+            mac=data.get('mac_address'); ip=data.get('address')
+            if not isinstance(mac,str) or not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',mac): raise ValueError('A valid six-octet MAC address is required.')
+            try: address=ipaddress.ip_address(ip)
+            except ValueError: raise ValueError('A valid private IPv4 reservation address is required.') from None
+            if not isinstance(address,ipaddress.IPv4Address) or not address.is_private or address.is_loopback or address.is_link_local: raise ValueError('A valid private IPv4 reservation address is required.')
+            package='dhcp'; values=adapter.get_uci_config(package); sections=values.get('values',{})
+            conflicts=[v for v in sections.values() if isinstance(v,dict) and v.get('.type')=='host' and (str(v.get('mac','')).upper()==mac.upper() or v.get('ip')==str(address))]
+            if conflicts: raise ValueError('A DHCP host section already uses this MAC address or IP address.')
+            section_name='ahm_host_'+data['name'];
+            if section_name in sections: raise ValueError('A UCI DHCP host section with this name already exists.')
+            package='dhcp'; section_type='host'
+            after={'name':data['name'],'mac':mac.upper(),'ip':str(address)}
+            before=[]; payload={'section_type':section_type,'values':after}
+            return package, section_name, before, after, payload
+    raise ValueError('Unsupported OpenWrt write operation.')
+
 
 
 def _mikrotik_write_spec(adapter, operation: str, data: dict):
