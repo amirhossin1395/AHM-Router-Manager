@@ -34,7 +34,17 @@ function protocolPanel(){return '<article class="panel protocol-panel"><h2>Live 
 '<label class="field">New Wi-Fi passphrase (8–63 bytes)<input id="proto-write-wifi-password" type="password" autocomplete="new-password"></label>'+
 '<label class="field">DHCP start offset<input id="proto-write-dhcp-start" type="number" min="2" max="253" value="100"></label>'+
 '<label class="field">DHCP address count<input id="proto-write-dhcp-limit" type="number" min="1" max="253" value="100"></label>'+
-'<label class="field">DHCP lease time<input id="proto-write-dhcp-lease" value="12h" placeholder="12h"></label>\n\x27<label class="field">Rule name<input id="proto-write-rule-name" maxlength="24"></label>\x27+\n\x27<label class="field">Port-forward protocol<select id="proto-write-forward-protocol"><option value="tcp">TCP</option><option value="udp">UDP</option></select></label>\x27+\n\x27<label class="field">External port<input id="proto-write-external-port" type="number" min="1" max="65535"></label>\x27+\n\x27<label class="field">Internal IP<input id="proto-write-internal-ip" placeholder="192.168.88.10"></label>\x27+\n\x27<label class="field">Internal port<input id="proto-write-internal-port" type="number" min="1" max="65535"></label>\x27+\n\x27<label class="field">QoS target IP<input id="proto-write-qos-ip" placeholder="192.168.88.10"></label>\x27+\n\x27<label class="field">QoS upload Mbps<input id="proto-write-qos-up" type="number" min="1" max="1000"></label>\x27+\n\x27<label class="field">QoS download Mbps<input id="proto-write-qos-down" type="number" min="1" max="1000"></label>\x27+\n\x27<label class="field">DHCP reservation MAC<input id="proto-write-mac" placeholder="AA:BB:CC:DD:EE:FF"></label>\x27+\n\x27<label class="field">DHCP server name<input id="proto-write-server" placeholder="dhcp1"></label>'+
+'<label class="field">DHCP lease time<input id="proto-write-dhcp-lease" value="12h" placeholder="12h"></label>'+
+'<label class="field">Rule name<input id="proto-write-rule-name" maxlength="24"></label>'+
+'<label class="field">Port-forward protocol<select id="proto-write-forward-protocol"><option value="tcp">TCP</option><option value="udp">UDP</option></select></label>'+
+'<label class="field">External port<input id="proto-write-external-port" type="number" min="1" max="65535"></label>'+
+'<label class="field">Internal IP<input id="proto-write-internal-ip" placeholder="192.168.88.10"></label>'+
+'<label class="field">Internal port<input id="proto-write-internal-port" type="number" min="1" max="65535"></label>'+
+'<label class="field">QoS target IP<input id="proto-write-qos-ip" placeholder="192.168.88.10"></label>'+
+'<label class="field">QoS upload Mbps<input id="proto-write-qos-up" type="number" min="1" max="1000"></label>'+
+'<label class="field">QoS download Mbps<input id="proto-write-qos-down" type="number" min="1" max="1000"></label>'+
+'<label class="field">DHCP reservation MAC<input id="proto-write-mac" placeholder="AA:BB:CC:DD:EE:FF"></label>'+
+'<label class="field">DHCP server name<input id="proto-write-server" placeholder="dhcp1"></label>'+
 '<label class="check"><input id="proto-write-confirm" type="checkbox"> I confirm this is my router, the target address is correct, and I understand this changes a real device.</label>'+
 '</div><button class="danger" data-action="protocol-write">Preview and apply to physical router</button><div id="proto-write-result" class="protocol-result"><p>No change has been sent.</p></div></article>'}
 function render(){
