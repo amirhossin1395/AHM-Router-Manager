@@ -8,13 +8,13 @@
 - Catalog listing is not proof of hardware compatibility.
 
 ## Hardware research status / وضعیت پژوهش سخت‌افزار
-Manufacturer-published hardware specification profiles currently exist for **79 of 93 models**:
+Manufacturer-published hardware specification profiles currently exist for **80 of 93 models**:
 - Profiles cover ASUS, MikroTik, Xiaomi, GL.iNet, MERCUSYS, Ubiquiti, Linksys, NETGEAR, Synology, Keenetic, DrayTek, AVM, Nokia, TP-Link, D-Link, ZTE, NETIS, Buffalo, Zyxel, Tenda, Cisco, eero, TOTOLINK, Huawei, Belkin, Apple, ARRIS, Motorola and Irancell.
 - Latest additions documented from manufacturer product pages or datasheets: AVM FRITZ!Box 6850 5G, Tenda AC10U, Apple AirPort Express A1392, Apple AirPort Time Capsule A1470, ARRIS SURFboard G36, ARRIS NVG468MQ, NETIS N4 and the operator-published Irancell FD-i40 B2 profile.
 
-One additional profile (Irancell FD-i40 B2) is sourced from the operator's official product listing and is not counted among the 79 manufacturer-sourced profiles. The remaining **13 catalog records** are explicitly treated as `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
+One additional profile (Irancell FD-i40 B2) is sourced from the operator's official product listing and is not counted among the 80 manufacturer-sourced profiles. The remaining **12 catalog records** are explicitly treated as `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
 
-مشخصات سازنده برای **۷۹ مدل** و مشخصات منتشرشده از سوی اپراتور برای **۱ مدل دیگر** ثبت شده است؛ **۱۳ مدل** باقی‌مانده تا یافتن منبع معتبر بررسی‌نشده‌اند و هیچ مشخصه‌ای برای آن‌ها حدس زده نمی‌شود.
+مشخصات سازنده برای **۸۰ مدل** و مشخصات منتشرشده از سوی اپراتور برای **۱ مدل دیگر** ثبت شده است؛ **۱۲ مدل** باقی‌مانده تا یافتن منبع معتبر بررسی‌نشده‌اند و هیچ مشخصه‌ای برای آن‌ها حدس زده نمی‌شود.
 
 ### Sources for the latest profiles / منابع پروفایل‌های تازه
 - AVM FRITZ!Box 6850 5G: https://fritz.com/en/products/fritz-box-6850-5g-20003180
