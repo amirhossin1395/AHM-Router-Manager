@@ -1229,7 +1229,8 @@ HARDWARE_PROFILES = {
     },
 
     "fd-i40-b2": {
-        "status": "manufacturer_specs_found",
+        "status": "operator_specs_found",
+        "source_type": "operator",
         "manufacturer": "Irancell",
         "hardware_revision_note": "FD-i40 B2 only. The official Irancell Business listing publishes only a limited feature summary; LTE category, band set, chipset, memory and Ethernet details are intentionally left unspecified.",
         "specs": {
@@ -1260,7 +1261,8 @@ def get_hardware_profile(model_id: str) -> dict:
     return {
         "model_id": model_id,
         **profile,
-        "manufacturer_specs_found": True,
+        "source_type": profile.get("source_type", "manufacturer"),
+        "manufacturer_specs_found": profile.get("source_type", "manufacturer") == "manufacturer",
         "hardware_verified": False,
         "note": "Manufacturer-published model-level specifications; verify regional SKU, hardware revision and label on the actual device.",
     
