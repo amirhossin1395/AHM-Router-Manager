@@ -3,9 +3,9 @@ const tr={fa:{subtitle:"مرکز کنترل یکپارچه مودم و روتر"
 function t(k){return tr[lang][k]||k}function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function api(path,opts){let r=await fetch(path,opts);let d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
 async function load(){state=(await api("/api/state/"+model)).state;render()}
-function field(label,key,obj,kind="text"){return '<label class="field">'+label+'<input data-section="'+obj+'" data-key="'+key+'" type="'+kind+'" value="'+esc(state[obj][key])+'"></label>'}
+function field(label,key,obj,kind="text"){return '<label class="field">'+label+'<input data-section="'+obj+'" data-key="'+key+'" type="'+kind+'" value="'+esc(state[obj]?.[key]??"")+'"></label>'}
 function check(label,obj,key){return '<label class="check"><input type="checkbox" data-section="'+obj+'" data-key="'+key+'" '+(state[obj][key]?"checked":"")+'> '+label+'</label>'}
-function select(label,obj,key,opts){return '<label class="field">'+label+'<select data-section="'+obj+'" data-key="'+key+'">'+opts.map(x=>'<option '+(state[obj][key]===x?'selected':'')+'>'+x+'</option>').join("")+'</select></label>'}
+function select(label,obj,key,opts){return '<label class="field">'+label+'<select data-section="'+obj+'" data-key="'+key+'">'+opts.map(x=>'<option '+(state[obj]?.[key]===x?'selected':'')+'>'+x+'</option>').join("")+'</select></label>'}
 function panel(title,body){return '<article class="panel"><h2>'+title+'</h2><div class="fields">'+body+'</div></article>'}
 function save(section){let payload={};document.querySelectorAll('[data-section="'+section+'"]').forEach(el=>payload[el.dataset.key]=el.type==="checkbox"?el.checked:el.type==="number"?Number(el.value):el.value);return act(section+".update",payload)}
 async function act(action,payload={}){try{await api("/api/action/"+model,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,payload})});await load();toast(t("success"))}catch(e){toast(t("error")+": "+e.message)}}
