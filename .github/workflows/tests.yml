@@ -14,7 +14,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run unit tests
+      - name: Run Python unit tests
         env:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check dashboard JavaScript syntax
+        run: |
+          node --check src/ahm_router_manager/static/app.js
+          node --check src/ahm_router_manager/static/catalog.js
