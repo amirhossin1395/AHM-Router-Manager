@@ -774,6 +774,54 @@ HARDWARE_PROFILES = {
         "specs":{"wifi_standard":"Wi-Fi 6 (IEEE 802.11ax)","wifi_class":"AX1800","wifi_max_theoretical_mbps":{"5GHz":1201,"2.4GHz":573.5},"mimo":{"5GHz":"2x2","2.4GHz":"2x2"},"ethernet":"1x Gigabit WAN + 4x Gigabit LAN","usb":"1x USB 3.0","features":["WPA3","DHCP","VPN server","Smart QoS","Guest network","Parental controls"]},
         "source_name":"TOTOLINK X5000R official product specifications","source_url":"https://m.totolink.net/portal/article/index/id/393/cid/16.html"
     },
+    "wsr-3200ax4s": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Buffalo",
+        "hardware_revision_note": "WSR-3200AX4S Japanese-market model; regional radio regulations and firmware differ.",
+        "specs": {
+            "wifi_class": "AX3200",
+            "wifi_standard": "Dual-band Wi-Fi 6 (802.11ax)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":800,"5GHz":2401},
+            "spatial_streams": {"2.4GHz":"4x4","5GHz":"4x4"},
+            "ethernet": "1x Gigabit INTERNET/WAN + 4x Gigabit LAN",
+            "antennas": "Internal antennas: 4 for 5GHz and 4 for 2.4GHz (shared)",
+            "security": ["WPA3 Personal","WPA2 Personal","WPA2/WPA3 Personal"],
+            "other": ["Wi-Fi EasyMesh","Advanced QoS","SPI firewall","USB sharing"]
+        },
+        "source_name": "Buffalo WSR-3200AX4S official product specifications",
+        "source_url": "https://www.buffalo.jp/product/detail/wsr-3200ax4s-bk.html"
+    },
+    "a720r": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "TOTOLINK",
+        "specs": {
+            "wifi_class": "AC1200",
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac/a/b/g/n)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300,"5GHz":867},
+            "ethernet": "1x 100Mbps WAN + 2x 100Mbps LAN",
+            "antennas": "2x 2.4GHz 5dBi fixed + 2x 5GHz 5dBi fixed",
+            "qos": "Per-terminal bandwidth control by IP",
+            "other": ["IP/port/MAC/URL filtering","Port forwarding","Multiple SSIDs"]
+        },
+        "source_name": "TOTOLINK A720R official specifications",
+        "source_url": "https://m.totolink.net/portal/article/index/id/309/cid/18.html"
+    },
+    "a3002ru": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "TOTOLINK",
+        "hardware_revision_note": "Base A3002RU profile; A3002RU-V2 is a separate hardware revision and should not be assumed identical.",
+        "specs": {
+            "wifi_class": "AC1200 (manufacturer aggregate label)",
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac/a/b/g/n)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":800,"5GHz":867},
+            "ethernet": "1x Gigabit WAN + 4x Gigabit LAN",
+            "usb": "1x USB 2.0",
+            "antennas": "2x 5dBi fixed 2.4GHz + 2x 5dBi fixed 5GHz",
+            "other": ["QoS bandwidth control","IPv6","Port forwarding","IP/port/MAC/URL filtering","USB FTP/Samba/DLNA"]
+        },
+        "source_name": "TOTOLINK A3002RU official specifications",
+        "source_url": "https://m.totolink.net/portal/article/index/id/114/cid/18.html"
+    },
 }
 
 
