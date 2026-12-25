@@ -261,8 +261,8 @@ def _protocol_commit(driver: str, data: dict):
         try:
             adapter.set_uci_config(package, section, payload)
             adapter.apply_uci(timeout=90, rollback=True)
-            _, _, _, _, _ = _openwrt_write_snapshot(adapter, operation, data)
-            check_values = adapter.get_uci_config(package).get("values", {}).get(section, {})
+            config_after = adapter.get_uci_config(package)
+            check_values = config_after.get("values", {}).get(section, {})
             fields = ("ssid", "key") if operation == "set_wifi" else ("start", "limit", "leasetime")
             if any(str(check_values.get(k, "")) != str(after[k]) for k in fields):
                 record(driver, operation, host, "verification-failed-rollback-pending")
@@ -304,7 +304,7 @@ def _protocol_commit(driver: str, data: dict):
         raise ValueError("Router state changed since preview. No change was sent; preview again.")
     try:
         result=setter()
-        current=getter()
+        current=result.get("current") if isinstance(result,dict) else None
         expected={"name":payload["name"]} if op=="set_identity" else {"servers":payload["servers"]}
         if not isinstance(current,dict) or any(str(current.get(k,"")) != str(v) for k,v in expected.items()):
             record(driver,op,host,"verification-failed")
