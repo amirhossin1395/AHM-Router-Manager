@@ -1194,6 +1194,21 @@ HARDWARE_PROFILES = {
         "source_name": "Apple AirPort Time Capsule 802.11ac official technical specifications",
         "source_url": "https://support.apple.com/en-mt/112420"
     },
+    "nvg468mq": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "ARRIS",
+        "hardware_revision_note": "NVG468MQ Ethernet Voice Gateway; ISP-specific provisioning and firmware may limit access to its management interface.",
+        "specs": {
+            "wifi_standard": "Concurrent dual-band 802.11ac (5GHz) and 802.11b/g/n (2.4GHz)",
+            "ethernet": "4x Gigabit Ethernet",
+            "moca": "MoCA 2.0 LAN interface, up to 600Mbps",
+            "voice": "Primary-line VoIP telephone service",
+            "features": ["IPTV", "QoS", "Firewall", "Remote management"],
+            "platform": "ARRIS 9x CPE software platform"
+        },
+        "source_name": "ARRIS NVG468MQ Ethernet Voice Gateway official datasheet",
+        "source_url": "https://www.arris.com/globalassets/resources/data-sheets/nvg468mq.pdf"
+    },
 }
 
 
