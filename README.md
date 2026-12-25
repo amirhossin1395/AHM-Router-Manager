@@ -4,19 +4,19 @@
 
 AHM Router Manager is an open-source project for a unified, model-aware router management experience. It combines a bilingual Persian/English dashboard, a device catalog, setup documentation, and a hardware-free simulator milestone.
 
-> **Compatibility notice:** Irancell (ایرانسل) FD-i40 B1, FD-i40 B2 and TF-i60 H1 are simulator-only. Hamrah-e Aval (همراه اول / MCI) and other catalog entries currently have bilingual documentation only. No physical router is contacted by the simulator.
+> **Compatibility notice:** Irancell (ایرانسل) FD-i40 B1, FD-i40 B2 and TF-i60 H1 are simulator-only. Hamrah-e Aval (همراه اول / MCI) and all other catalog entries, including ASUS and Nokia, currently have documentation only. No physical router is contacted by the simulator.
 
 ## فارسی | معرفی
 AHM Router Manager پروژه‌ای متن‌باز برای تجربه یکپارچه مدیریت مودم و روتر است. هدف، ارائه پنل حرفه‌ای، رابط فارسی و انگلیسی، کاتالوگ مدل‌محور و راهنمای راه‌اندازی جداگانه هر دستگاه است.
 
-**وضعیت فعلی:** سه مدل ایرانسل (Irancell) فقط پروفایل شبیه‌ساز دارند. مدل‌های همراه اول (Hamrah-e Aval / MCI) و سایر برندها فعلاً مستندات و کاتالوگ دارند؛ اتصال و کنترل سخت‌افزاری تأیید نشده است. شبیه‌ساز هیچ فرمانی به مودم فیزیکی نمی‌فرستد.
+**وضعیت فعلی:** سه مدل ایرانسل (Irancell) فقط پروفایل شبیه‌ساز دارند. مدل‌های همراه اول (Hamrah-e Aval / MCI) و سایر برندها از جمله ASUS و Nokia فعلاً مستندات و کاتالوگ دارند؛ اتصال و کنترل سخت‌افزاری تأیید نشده است. شبیه‌ساز هیچ فرمانی به مودم فیزیکی نمی‌فرستد.
 
-## Device setup guides | راهنمای همه مدل‌ها
+## Device setup guides | راهنمای مدل‌ها
 [Complete bilingual model guide index / فهرست کامل راهنمای مدل‌ها](docs/DEVICE-GUIDES.md)
 
-- [Irancell (ایرانسل) FD-i40 B1](devices/irancell/fd-i40-b1/README.md) · [FD-i40 B2](devices/irancell/fd-i40-b2/README.md) · [TF-i60 H1](devices/irancell/tf-i60-h1/README.md)
-- [Hamrah-e Aval (همراه اول / MCI) HA4100-R](devices/hamrah-aval/ha4100-r/README.md) · [HA4200](devices/hamrah-aval/ha4200/README.md) · [HA4400](devices/hamrah-aval/ha4400/README.md)
-- [TP-Link](devices/tp-link/) · [Huawei](devices/huawei/) · [ZTE](devices/zte/) · [D-Link](devices/d-link/) · [MikroTik](devices/mikrotik/) · [Samsung](devices/samsung/) · [Apple](devices/apple/)
+- [Irancell](devices/irancell/) · [Hamrah-e Aval / MCI](devices/hamrah-aval/)
+- [TP-Link](devices/tp-link/) · [Huawei](devices/huawei/) · [ZTE](devices/zte/) · [D-Link](devices/d-link/)
+- [MikroTik](devices/mikrotik/) · [Samsung](devices/samsung/) · [Apple](devices/apple/) · [ASUS](devices/asus/) · [Nokia](devices/nokia/)
 
 ## Current simulator dashboard
 Overview, synthetic radio metrics, Wi-Fi/guest Wi-Fi, LAN/DHCP, WAN/APN/DNS, connected clients, firewall, parental controls, port forwarding, synthetic SMS, system settings, simulated reboot/reset, event log, Persian RTL and English LTR.
@@ -50,8 +50,8 @@ python -m unittest discover -s tests -v
 ## Compatibility status
 | Status | Meaning |
 |---|---|
-| Catalog | Documentation only |
-| Simulated | Local synthetic data only |
+| Catalog-only | Documentation only |
+| Simulator-only | Local synthetic data only |
 | Documented | Reliable model/firmware documentation |
 | Implemented | Adapter code exists |
 | Verified | Tested on exact model and firmware |

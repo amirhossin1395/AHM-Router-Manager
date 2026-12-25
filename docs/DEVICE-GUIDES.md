@@ -1,8 +1,8 @@
 # راهنمای راه‌اندازی مدل‌ها | Device Setup Guides
 
-تمام صفحات مدل در این فهرست به فارسی و انگلیسی هستند و مراحل راه‌اندازی اولیه، دسترسی امن به پنل، تنظیمات پایه، عیب‌یابی و وضعیت سازگاری را شرح می‌دهند.
+تمام صفحات مدل در این فهرست به فارسی و انگلیسی هستند. وجود راهنما به معنی اتصال یا پشتیبانی سخت‌افزاری نیست.
 
-All model pages are bilingual (Persian and English) and cover initial setup, safe admin access, baseline settings, troubleshooting, and compatibility status.
+All model pages are bilingual. A catalog entry does not imply live connectivity or verified hardware support.
 
 ## اپراتورها | Carrier devices
 - **Irancell (ایرانسل):** [FD-i40 B1](../devices/irancell/fd-i40-b1/README.md) · [FD-i40 B2](../devices/irancell/fd-i40-b2/README.md) · [TF-i60 H1](../devices/irancell/tf-i60-h1/README.md)
@@ -18,12 +18,14 @@ All model pages are bilingual (Persian and English) and cover initial setup, saf
 | MikroTik | [RB2011UiAS](../devices/mikrotik/rb2011uias/README.md), [RB941-2nD](../devices/mikrotik/rb941-2nd/README.md), [RBD52G](../devices/mikrotik/rbd52g/README.md) |
 | Samsung | [GT-B3800](../devices/samsung/gt-b3800/README.md), [SM-V100T](../devices/samsung/sm-v100t/README.md), [SM-V101F](../devices/samsung/sm-v101f/README.md) |
 | Apple | [AirPort Express A1392](../devices/apple/airport-express-a1392/README.md), [AirPort Extreme A1521](../devices/apple/airport-extreme-a1521/README.md), [Time Capsule A1470](../devices/apple/airport-time-capsule-a1470/README.md) |
+| ASUS | [RT-AX86U](../devices/asus/rt-ax86u/README.md), [RT-AX58U](../devices/asus/rt-ax58u/README.md), [RT-AX88U](../devices/asus/rt-ax88u/README.md) |
+| Nokia | [WiFi Beacon G6](../devices/nokia/wifi-beacon-g6/README.md), [FastMile 5G Gateway 3.2](../devices/nokia/fastmile-5g-gateway-3-2/README.md), [FastMile Gateway 4](../devices/nokia/fastmile-gateway-4/README.md) |
 
 ## وضعیت پشتیبانی | Support status
-- **Catalog:** documentation only / فقط راهنما
-- **Simulator:** synthetic local data / داده ساختگی محلی
+- **Catalog-only:** documentation only / فقط راهنما
+- **Simulator-only:** synthetic local data / داده ساختگی محلی
 - **Documented:** reliable model/firmware documentation / مستند معتبر
 - **Implemented:** adapter code exists / آداپتور نوشته شده
 - **Verified:** tested on exact hardware and firmware / آزمایش روی همان سخت‌افزار و Firmware
 
-وجود فایل راهنما به‌تنهایی به معنی پشتیبانی واقعی نیست.
+هیچ‌یک از مدل‌های تازه ASUS و Nokia در این commit آداپتور سخت‌افزاری ندارند. برای پشتیبانی واقعی باید هر مدل و نسخه Firmware روی دستگاه واقعی و مجاز آزمایش شود.
