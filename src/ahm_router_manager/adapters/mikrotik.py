@@ -141,7 +141,7 @@ class MikroTikRouterOSAdapter(RouterAdapter):
     def get_wireguard_peers(self):
         return self._get('interface/wireguard/peers')
 
-    def add_wireguard_peer(self, interface: str, public_key: str, allowed_address: str,
+    def _wireguard_peer_payload(self, interface: str, public_key: str, allowed_address: str,
                            persistent_keepalive: int, endpoint_address: str = '', endpoint_port: int = 0, name: str = ''):
         if not isinstance(interface, str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,32}', interface):
             raise ValueError('Invalid WireGuard interface name.')
@@ -180,6 +180,10 @@ class MikroTikRouterOSAdapter(RouterAdapter):
             payload['endpoint-port'] = str(self._validate_port(endpoint_port, 'WireGuard endpoint port'))
         elif endpoint_port not in (0, None, ''):
             raise ValueError('Endpoint port cannot be set without an endpoint address.')
+        return payload
+
+    def add_wireguard_peer(self, interface: str, public_key: str, allowed_address: str,\n                           persistent_keepalive: int, endpoint_address: str = '', endpoint_port: int = 0, name: str = ''):
+        payload = self._wireguard_peer_payload(interface, public_key, allowed_address, persistent_keepalive, endpoint_address, endpoint_port, name)
         return self._request('POST','/rest/interface/wireguard/peers/add',payload)
 
     def get_simple_queues(self):
