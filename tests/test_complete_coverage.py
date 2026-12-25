@@ -16,7 +16,7 @@ class CompleteCoverageTests(unittest.TestCase):
 
     def test_every_model_adapter_is_loaded(self):
         registry = default_registry()
-        self.assertEqual(len(registry.all()), 64)  # 63 models + OpenWrt scaffold
+        self.assertEqual(len(registry.all()), 94)  # 93 models + OpenWrt scaffold
         for model in get_catalog():
             adapter = registry.get(model["id"])
             self.assertIsNotNone(adapter)

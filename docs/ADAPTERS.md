@@ -2,10 +2,10 @@
 
 ## Current implementation status
 
-- 63 model-specific adapter source files are stored under `devices/<brand>/<model>/adapter.py`.
-- The registry dynamically loads all 63 entries and exposes them through `GET /api/adapters` and `GET /api/adapter/<model-id>`.
+- 93 model-specific adapter source files are stored under `devices/<brand>/<model>/adapter.py`.
+- The registry dynamically loads all 93 entries and exposes them through `GET /api/adapters` and `GET /api/adapter/<model-id>`.
 - The three Irancell model entries inherit their dedicated simulator adapter profile.
-- The other 60 entries are catalog-only safe stubs. Their `connect()` method intentionally raises `NotImplementedError`.
+- The other 90 entries are catalog-only safe stubs. Their `connect()` method intentionally raises `NotImplementedError`.
 - No model-specific adapter performs physical network I/O. All report hardware as unverified.
 
 ## Adding real support safely

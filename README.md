@@ -4,13 +4,13 @@
 
 AHM Router Manager is an open-source, bilingual (Persian/English) workspace for a unified router-management experience. It includes a searchable catalog, capability matrix, multi-model local simulator, and an extensible adapter architecture.
 
-> **Compatibility truth:** the catalog contains 63 model records across 21 brands. Three Irancell profiles are dedicated simulators; the other 60 models use generic independent simulator profiles. No simulator proves hardware compatibility or contacts a physical router.
+> **Compatibility truth:** the catalog contains 93 model records across 31 brands. Three Irancell profiles are dedicated simulators; the other 90 models use generic independent simulator profiles. No simulator proves hardware compatibility or contacts a physical router.
 
 ## فارسی | معرفی
-AHM Router Manager یک پروژه متن‌باز و دوزبانه برای مدیریت یکپارچه مودم و روتر است. کاتالوگ شامل **۶۳ مدل از ۲۱ برند** است. سه مدل ایرانسل شبیه‌ساز اختصاصی و ۶۰ مدل دیگر پروفایل شبیه‌ساز عمومی و مستقل دارند. هیچ‌یک سازگاری سخت‌افزاری را اثبات نمی‌کند و هیچ مودم فیزیکی را کنترل نمی‌کند.
+AHM Router Manager یک پروژه متن‌باز و دوزبانه برای مدیریت یکپارچه مودم و روتر است. کاتالوگ شامل **۹۳ مدل از ۳۱ برند** است. سه مدل ایرانسل شبیه‌ساز اختصاصی و ۶۰ مدل دیگر پروفایل شبیه‌ساز عمومی و مستقل دارند. هیچ‌یک سازگاری سخت‌افزاری را اثبات نمی‌کند و هیچ مودم فیزیکی را کنترل نمی‌کند.
 
 ## Brands / برندها
-Irancell · Hamrah-e Aval / MCI · TP-Link · Huawei · ZTE · D-Link · MikroTik · Samsung · Apple · ASUS · Nokia · NETGEAR · Linksys · Tenda · Mercusys · Xiaomi · GL.iNet · Zyxel · DrayTek · Ubiquiti · Cisco
+Irancell · Hamrah-e Aval / MCI · TP-Link · Huawei · ZTE · D-Link · MikroTik · Samsung · Apple · ASUS · Nokia · NETGEAR · Linksys · Tenda · Mercusys · Xiaomi · GL.iNet · Zyxel · DrayTek · Ubiquiti · Cisco · AVM · Keenetic · ARRIS · Motorola · eero · Belkin · Synology · Buffalo · TOTOLINK · NETIS
 
 [Device guides / راهنمای مدل‌ها](docs/DEVICE-GUIDES.md) · [Capability matrix / ماتریس قابلیت‌ها](docs/CAPABILITY-MATRIX.md) · [Adapter architecture / معماری آداپتورها](docs/ADAPTERS.md)
 
@@ -26,7 +26,7 @@ Dashboard and synthetic telemetry, Wi-Fi and guest network, LAN/DHCP, WAN/APN, c
 **These are local simulator operations only.** A VPN form does not create a VPN tunnel; diagnostics are synthetic, not live ping/traceroute; firmware update, mesh pairing, live monitoring, and real-device backup/restore are not implemented by the simulator.
 
 ## Model adapter files / کد اختصاصی هر مدل
-Each of the 63 model folders contains its own `adapter.py` and `README.md`. The registry dynamically loads all 63 entries. The three Irancell adapters inherit their dedicated simulator profile; the other 60 are safe catalog stubs whose hardware `connect()` intentionally remains disabled. Adapter-file presence does not imply real-device support.
+Each of the 93 model folders contains its own `adapter.py` and `README.md`. The registry dynamically loads all 93 entries. The three Irancell adapters inherit their dedicated simulator profile; the other 90 are safe catalog stubs whose hardware `connect()` intentionally remains disabled. Adapter-file presence does not imply real-device support.
 
 ## Quick start / راه‌اندازی سریع
 Requirements: Python 3.10+; no third-party Python packages.

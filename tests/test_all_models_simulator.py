@@ -8,13 +8,13 @@ from ahm_router_manager.core.simulator import RouterSimulator
 class AllModelsSimulatorTests(unittest.TestCase):
     def setUp(self): self.sim = RouterSimulator()
     def test_catalog_has_21_brands_and_63_models(self):
-        self.assertEqual(len(BRANDS),21)
-        self.assertEqual(len(get_catalog()),63)
-        self.assertEqual(len({m["id"] for m in get_catalog()}),63)
+        self.assertEqual(len(BRANDS),31)
+        self.assertEqual(len(get_catalog()),93)
+        self.assertEqual(len({m["id"] for m in get_catalog()}),93)
         self.assertTrue(all(len(models)==3 for _,_,_,models in BRANDS))
     def test_every_catalog_model_has_an_independent_simulator_profile(self):
         models=self.sim.models()
-        self.assertEqual(len(models),63)
+        self.assertEqual(len(models),93)
         for model in models:
             state=self.sim.state(model["id"])
             self.assertEqual(state["device"]["id"],model["id"])

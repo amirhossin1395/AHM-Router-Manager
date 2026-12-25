@@ -9,7 +9,7 @@ from ahm_router_manager.core.catalog import get_catalog
 class ModelAdapterFileTests(unittest.TestCase):
     def test_every_catalog_model_has_its_own_adapter_and_guide(self):
         models = get_catalog()
-        self.assertEqual(len(models), 63)
+        self.assertEqual(len(models), 93)
         for model in models:
             adapter = ROOT / model["adapter"]
             guide = ROOT / model["guide"]

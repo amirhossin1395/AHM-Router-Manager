@@ -29,8 +29,18 @@ All model records are bilingual catalog entries. Listing a model does not imply 
 | DrayTek | Vigor 2865, Vigor 2927, Vigor 2765 |
 | Ubiquiti | UniFi Dream Router (UDR), UniFi Dream Machine SE, EdgeRouter X |
 | Cisco | RV160, RV340, RV345 |
+| AVM (ای‌وی‌ام) | FRITZ!Box 7590 AX, FRITZ!Box 6690 Cable, FRITZ!Box 6850 5G |
+| Keenetic (کینتیک) | Hopper (KN-3811), Titan (KN-1811), Hero 4G+ (KN-2311) |
+| ARRIS (آریس) | SURFboard G36, SURFboard SBG8300, NVG468MQ |
+| Motorola (موتورولا) | MG8702, MG7700, MH7022 |
+| eero (ایرو) | eero Pro 6E, eero Max 7, eero 6+ |
+| Belkin (بلکین) | RT3200, RT1800, RT1900A |
+| Synology (سینولوژی) | RT6600ax, WRX560, RT2600ac |
+| Buffalo (بافالو) | WXR-6000AX12S, WSR-5400AX6S, WSR-3200AX4S |
+| TOTOLINK (توتولینک) | X5000R, A720R, A3002RU |
+| NETIS (نتیس) | N6, N4, WF2780 |
 
-**Total / مجموع:** 21 brands · 63 model records.
+**Total / مجموع:** 31 brands · 93 model records.
 
 ## وضعیت پشتیبانی | Support status
 - **simulated-dedicated:** dedicated synthetic profile; no hardware support claim.
@@ -45,4 +55,4 @@ All model records are bilingual catalog entries. Listing a model does not imply 
 4. پیش از تغییر تنظیمات، از روش رسمی سازنده نسخه پشتیبان تهیه کنید.
 5. رمز مدیریت و کلید Wi-Fi را در این شبیه‌ساز وارد نکنید.
 
-هیچ‌یک از ۶۰ مدل جدید در این مرحله آداپتور سخت‌افزاری ندارد. هر ۶۳ مدل پروفایل شبیه‌ساز مستقل دارند؛ سه مدل ایرانسل اختصاصی و ۶۰ مدل دیگر عمومی هستند. هیچ دستگاه واقعی متصل نمی‌شود.
+هیچ‌یک از ۹۰ مدل جدید در این مرحله آداپتور سخت‌افزاری ندارد. هر ۹۳ مدل پروفایل شبیه‌ساز مستقل دارند؛ سه مدل ایرانسل اختصاصی و ۹۰ مدل دیگر عمومی هستند. هیچ دستگاه واقعی متصل نمی‌شود.

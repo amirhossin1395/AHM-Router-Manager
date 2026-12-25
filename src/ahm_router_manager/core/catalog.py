@@ -23,6 +23,16 @@ BRANDS = [
 ("draytek","DrayTek","درایتک",[("vigor-2865","Vigor 2865"),("vigor-2927","Vigor 2927"),("vigor-2765","Vigor 2765")]),
 ("ubiquiti","Ubiquiti","یوبیکویتی",[("unifi-dream-router","UniFi Dream Router (UDR)"),("udm-se","UniFi Dream Machine SE"),("edgerouter-x","EdgeRouter X")]),
 ("cisco","Cisco","سیسکو",[("rv160","RV160"),("rv340","RV340"),("rv345","RV345")]),
+("avm","AVM","ای‌وی‌ام",[("fritzbox-7590-ax","FRITZ!Box 7590 AX"),("fritzbox-6690-cable","FRITZ!Box 6690 Cable"),("fritzbox-6850-5g","FRITZ!Box 6850 5G")]),
+("keenetic","Keenetic","کینتیک",[("hopper-kn-3811","Hopper (KN-3811)"),("titan-kn-1811","Titan (KN-1811)"),("hero-4g-plus-kn-2311","Hero 4G+ (KN-2311)")]),
+("arris","ARRIS","آریس",[("surfboard-g36","SURFboard G36"),("sbg8300","SURFboard SBG8300"),("nvg468mq","NVG468MQ")]),
+("motorola","Motorola","موتورولا",[("mg8702","MG8702"),("mg7700","MG7700"),("mh7022","MH7022")]),
+("eero","eero","ایرو",[("eero-pro-6e","eero Pro 6E"),("eero-max-7","eero Max 7"),("eero-6-plus","eero 6+")]),
+("belkin","Belkin","بلکین",[("rt3200","RT3200"),("rt1800","RT1800"),("rt1900a","RT1900A")]),
+("synology","Synology","سینولوژی",[("rt6600ax","RT6600ax"),("wrx560","WRX560"),("rt2600ac","RT2600ac")]),
+("buffalo","Buffalo","بافالو",[("wxr-6000ax12s","WXR-6000AX12S"),("wsr-5400ax6s","WSR-5400AX6S"),("wsr-3200ax4s","WSR-3200AX4S")]),
+("totolink","TOTOLINK","توتولینک",[("x5000r","X5000R"),("a720r","A720R"),("a3002ru","A3002RU")]),
+("netis","NETIS","نتیس",[("n6","N6"),("n4","N4"),("wf2780","WF2780")]),
 ]
 
 CAPABILITIES = [
