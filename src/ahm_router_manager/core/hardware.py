@@ -1176,21 +1176,6 @@ HARDWARE_PROFILES = {
         "source_name": "Apple AirPort Time Capsule 802.11ac technical specifications",
         "source_url": "https://support.apple.com/en-mt/112420"
     },
-    "g36": {
-        "status": "manufacturer_specs_found",
-        "manufacturer": "ARRIS / SURFboard",
-        "hardware_revision_note": "SURFboard G36 DOCSIS 3.1 cable gateway; provider compatibility is region-specific.",
-        "specs": {
-            "modem": "DOCSIS 3.1 cable modem",
-            "wifi_standard": "Dual-concurrent Wi-Fi 6 (802.11ax)",
-            "wifi_class": "AX3000",
-            "ethernet": "1x 2.5GbE + 4x Gigabit Ethernet",
-            "docsis_channels": {"DOCSIS_3_0": "32 downstream x 8 upstream", "DOCSIS_3_1": "2 downstream x 2 upstream OFDM"},
-            "provider_compatibility": "Major US cable providers; verify ISP qualification before use"
-        },
-        "source_name": "SURFboard G36 official product specifications",
-        "source_url": "https://www.surfboard.com/products/cable-modems-with-wifi/g36/"
-    },
     "n4": {
         "status": "manufacturer_specs_found",
         "manufacturer": "NETIS",
