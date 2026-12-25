@@ -134,42 +134,68 @@ def _read_json_body(headers, stream, limit: int):
     return data
 
 
-def _protocol_write(driver: str, data: dict):
-    """Execute only explicitly supported RouterOS settings writes."""
+def _protocol_plan(driver: str, data: dict):
     if driver != "mikrotik":
-        raise ValueError("Write operations are not yet implemented for this protocol. No changes were sent.")
-    if data.get("confirm") is not True:
-        raise ValueError("Explicit confirmation is required before changing router settings.")
-    host = data.get("host", "")
-    if not isinstance(host, str) or len(host) > 253:
-        raise ValueError("A valid local router host is required.")
-    try:
-        port = int(data.get("port") or 443)
-    except (TypeError, ValueError):
-        raise ValueError("Port must be an integer.") from None
-    if not 1 <= port <= 65535:
-        raise ValueError("Port must be between 1 and 65535.")
-    username, password = data.get("username", ""), data.get("password", "")
-    if not isinstance(username, str) or not isinstance(password, str) or not username or not password:
-        raise ValueError("RouterOS username and password are required.")
-    if len(username) > 128 or len(password) > 1024:
-        raise ValueError("Credential length exceeds the allowed limit.")
-    verify_tls = data.get("verify_tls", True)
-    if not isinstance(verify_tls, bool) or not verify_tls:
-        raise ValueError("TLS certificate verification must remain enabled for configuration changes.")
-    adapter = MikroTikRouterOSAdapter(host, username, password, port=port, verify_tls=True)
-    operation = data.get("operation")
-    if operation == "set_identity":
-        result = adapter.set_identity(data.get("name"))
-    elif operation == "set_dns":
-        result = adapter.set_dns(data.get("servers"))
+        raise ValueError("Live write preview is not implemented for this protocol.")
+    host, user, password = data.get("host",""), data.get("username",""), data.get("password","")
+    if not all(isinstance(x,str) for x in (host,user,password)) or not user or not password:
+        raise ValueError("Router host and credentials are required.")
+    port = int(data.get("port") or 443)
+    if not 1 <= port <= 65535 or data.get("verify_tls", True) is not True:
+        raise ValueError("Verified HTTPS and a valid port are mandatory.")
+    op = data.get("operation")
+    adapter = MikroTikRouterOSAdapter(host,user,password,port=port,verify_tls=True)
+    if op == "set_identity":
+        value=data.get("name"); adapter._validate_identity(value)
+        payload={"name":value}; before=adapter.get_identity(); after={"name":value}
+    elif op == "set_dns":
+        value=adapter._validate_dns(data.get("servers"))
+        payload={"servers":value}; before=adapter.get_dns(); after={"servers":value}
     else:
-        raise ValueError("Unsupported RouterOS write operation.")
-    return {"ok": True, "driver": driver, "operation": operation, "result": result,
-            "hardware_verified": False,
-            "note": "The router returned the updated configuration. This does not certify every model or firmware."}
+        raise ValueError("Unsupported RouterOS operation.")
+    from ahm_router_manager.core.write_safety import issue
+    token=issue(driver,host,port,op,payload,before)
+    return {"ok":True,"plan_token":token,"expires_in_seconds":90,
+            "target":host,"operation":op,"before":before,"after":after,
+            "warning":"Model and firmware are not physically certified. Keep an independent backup."}
 
 
+def _protocol_commit(driver: str, data: dict):
+    if driver != "mikrotik":
+        raise ValueError("Live write commit is not implemented for this protocol.")
+    host,user,password=data.get("host",""),data.get("username",""),data.get("password","")
+    if not all(isinstance(x,str) for x in (host,user,password)) or not user or not password:
+        raise ValueError("Router host and credentials are required.")
+    port=int(data.get("port") or 443)
+    if not 1 <= port <= 65535 or data.get("verify_tls",True) is not True:
+        raise ValueError("Verified HTTPS and a valid port are mandatory.")
+    op=data.get("operation")
+    adapter=MikroTikRouterOSAdapter(host,user,password,port=port,verify_tls=True)
+    if op=="set_identity":
+        payload={"name":data.get("name")}; adapter._validate_identity(payload["name"])
+        getter=adapter.get_identity; setter=lambda:adapter.set_identity(payload["name"])
+    elif op=="set_dns":
+        payload={"servers":adapter._validate_dns(data.get("servers"))}
+        getter=adapter.get_dns; setter=lambda:adapter.set_dns(payload["servers"])
+    else:
+        raise ValueError("Unsupported RouterOS operation.")
+    from ahm_router_manager.core.write_safety import consume, record
+    plan=consume(data.get("plan_token",""),driver,host,port,op,payload)
+    if getter() != plan["before"]:
+        record(driver,op,host,"rejected-stale-state")
+        raise ValueError("Router state changed since preview. No change was sent; preview again.")
+    try:
+        result=setter()
+    except Exception:
+        record(driver,op,host,"failed")
+        raise
+    record(driver,op,host,"applied-and-read-back")
+    return {"ok":True,"driver":driver,"operation":op,"result":result,
+            "hardware_verified":False,"note":"Read-back succeeded; model/firmware remain unverified."}
+
+
+def _protocol_write(driver: str, data: dict):
+    raise ValueError("Direct writes are disabled. Use /plan then /commit.")
 def _protocol_read(driver: str, data: dict):
     if driver not in PROTOCOLS:
         raise ValueError("Unknown protocol driver.")
@@ -227,7 +253,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path == "/api/health":
+        if path == "/api/audit":
+            from ahm_router_manager.core.write_safety import events
+            self._json({"events":events(),"secrets_recorded":False})
+        elif path == "/api/health":
             self._json({"ok": True, "app": "AHM Router Manager", "version": __version__,
                         "mode": "simulator+limited-live-writes", "hardware_connected": False})
         elif path == "/api/protocols":
@@ -287,6 +316,25 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if not _same_origin(self):
             return self._json({"error": "Same-origin loopback browser request required."}, 403)
+
+        if path.startswith("/api/protocol/") and (path.endswith("/plan") or path.endswith("/commit")):
+            try:
+                data = _read_json_body(self.headers, self.rfile, MAX_PROTOCOL_BODY)
+                parts = path.strip("/").split("/")
+                if len(parts) != 4 or parts[:2] != ["api", "protocol"]:
+                    return self._json({"error":"Invalid protocol route."},404)
+                driver, stage = parts[2], parts[3]
+                if stage == "plan":
+                    result = _protocol_plan(driver, data)
+                else:
+                    if data.get("confirm") is not True:
+                        return self._json({"error":"Explicit confirmation is required."},400)
+                    result = _protocol_commit(driver, data)
+                return self._json(result)
+            except (TypeError, ValueError, KeyError) as error:
+                return self._json({"error":str(error)},400)
+            except Exception:
+                return self._json({"error":"Router operation failed. Sensitive details were not logged."},502)
 
         if path.startswith("/api/protocol/") and path.endswith("/write"):
             try:
