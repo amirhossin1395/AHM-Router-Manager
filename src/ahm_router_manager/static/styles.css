@@ -3,3 +3,13 @@
 .catalog-panel{grid-column:1/-1}.catalog-desc{color:var(--muted);font-size:12px}.catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}.catalog-tools input{flex:1;max-width:520px}.catalog-tools span{color:var(--muted);font-size:11px}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.catalog-card{border:1px solid #203a57;border-radius:12px;padding:14px;background:linear-gradient(140deg,#13263c,#0c1728);min-width:0}.catalog-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.catalog-card>strong,.catalog-card>small{display:block}.catalog-card>strong{font-size:15px;margin-top:12px}.catalog-card>small{color:var(--muted);font-size:10px}.catalog-card p{color:var(--muted);font-size:10px}.catalog-card a{color:#71caff;text-decoration:none;font-size:11px}.status{display:inline-block;border:1px solid #49617b;border-radius:99px;padding:3px 7px;font-size:9px;white-space:nowrap;color:#c5d6e8}.status.simulator-only,.status.simulator{border-color:#765b2b;color:#ffcf80;background:#2c2112}.status.catalog-only{border-color:#385c7e;color:#a8d7ff;background:#10263b}.status.planned{border-color:#4b5274;color:#c4c9ff;background:#20213b}.capability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.capability{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #203a57;border-radius:10px;background:#0c1728;font-size:11px}.catalog-notice{margin-top:16px;padding:12px;border:1px solid #76572b;border-radius:10px;color:#f5d69c;background:#291f13;font-size:11px}
 @media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.catalog-grid,.capability-grid{grid-template-columns:1fr}.catalog-tools{align-items:stretch;flex-direction:column}}
+
+/* Expanded simulator workspace */
+#tabs{max-height:72vh;overflow:auto;scrollbar-width:thin}
+#content pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#07101d;border:1px solid #203a57;border-radius:10px;padding:12px;color:#b9e8ff;font-size:11px}
+.primary{background:linear-gradient(120deg,#0879d4,#12a8d6);border-color:#299fe7;color:white;font-weight:700}
+.secondary{background:#12243a}
+.panel p{color:var(--muted);font-size:11px}
+.panel hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.catalog-notice{grid-column:1/-1}
+@media(max-width:900px){#tabs{max-height:none;overflow:visible}}

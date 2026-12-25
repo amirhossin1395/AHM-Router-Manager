@@ -2,28 +2,26 @@
 
 **Professional local-first router management workspace** · **AHMDEV** · **C-2026**
 
-AHM Router Manager is an open-source project for a unified, model-aware router management experience. It combines a bilingual Persian/English dashboard, searchable device catalog, setup documentation, a capability roadmap, and a hardware-free simulator milestone.
+AHM Router Manager is an open-source, bilingual (Persian/English) workspace for a unified router-management experience. It includes a searchable catalog, model guides, a capability matrix, a multi-model local simulator, and an extensible adapter architecture.
 
-> **Compatibility notice:** Irancell (ایرانسل) FD-i40 B1, FD-i40 B2 and TF-i60 H1 are simulator-only. Hamrah-e Aval (همراه اول / MCI), ASUS, Nokia and all other catalog entries currently have documentation/catalog records only. No physical router is contacted by the simulator.
+> **Compatibility truth:** the catalog currently lists 33 model records across 11 brands. Three Irancell profiles have dedicated simulator profiles. Every other listed model can be opened in a generic simulator profile. None of these simulator profiles proves hardware compatibility or contacts a physical router.
 
 ## فارسی | معرفی
-AHM Router Manager پروژه‌ای متن‌باز برای تجربه یکپارچه مدیریت مودم و روتر است. این پروژه شامل داشبورد دوزبانه فارسی/انگلیسی، کاتالوگ قابل جست‌وجوی دستگاه‌ها، مستندات مدل‌محور، نقشه راه قابلیت‌ها و شبیه‌ساز بدون سخت‌افزار است.
+AHM Router Manager یک پروژه متن‌باز و دوزبانه برای مدیریت یکپارچه مودم و روتر است. امکانات پروژه شامل کاتالوگ مدل‌ها، راهنمای اختصاصی مدل‌ها، ماتریس قابلیت‌ها، شبیه‌ساز چندمدلی و معماری قابل توسعه برای آداپتورهای واقعی است.
 
-**وضعیت فعلی:** سه مدل ایرانسل فقط پروفایل شبیه‌ساز دارند. مدل‌های همراه اول (Hamrah-e Aval / MCI)، ASUS (ایسوس)، Nokia (نوکیا) و سایر برندها فعلاً فقط در کاتالوگ و مستندات قرار دارند؛ اتصال و کنترل سخت‌افزاری تأیید نشده است. شبیه‌ساز هیچ فرمانی به مودم فیزیکی نمی‌فرستد.
+**وضعیت سازگاری:** کاتالوگ فعلی ۳۳ مدل از ۱۱ برند دارد. سه پروفایل ایرانسل شبیه‌ساز اختصاصی دارند و سایر مدل‌ها در شبیه‌ساز عمومی قابل انتخاب‌اند. هیچ‌یک از این شبیه‌سازها سازگاری سخت‌افزاری را اثبات نمی‌کند و هیچ مودم فیزیکی را کنترل نمی‌کند.
 
-## Device catalog | کاتالوگ دستگاه‌ها
-[Complete bilingual model guide index / فهرست کامل راهنمای مدل‌ها](docs/DEVICE-GUIDES.md)
+## Brands / برندها
+Irancell (ایرانسل) · Hamrah-e Aval (همراه اول / MCI) · TP-Link · Huawei · ZTE · D-Link · MikroTik · Samsung · Apple · ASUS (ایسوس) · Nokia (نوکیا)
 
-Brands currently listed: Irancell, Hamrah-e Aval / MCI, TP-Link, Huawei, ZTE, D-Link, MikroTik, Samsung, Apple, ASUS, Nokia.
+[Device guides / راهنمای مدل‌ها](docs/DEVICE-GUIDES.md) · [Capability matrix / ماتریس قابلیت‌ها](docs/CAPABILITY-MATRIX.md)
 
-The local dashboard includes a searchable catalog and capability status page. See [Capability matrix / ماتریس قابلیت‌ها](docs/CAPABILITY-MATRIX.md).
+## Simulator features / قابلیت‌های شبیه‌ساز
+Dashboard and synthetic telemetry, Wi-Fi and guest network, LAN/DHCP, WAN/APN, connected clients, firewall/NAT, parental-control lists, port forwarding, synthetic SMS, system settings, simulated reboot/reset, QoS configuration, VPN placeholders, IPv6 settings, DNS/DoH flags, mesh placeholders, synthetic diagnostics, security checklist, automation schedule, monitoring settings, in-memory backup snapshot, and event log.
 
-## Current simulator dashboard
-Overview, synthetic radio metrics, Wi-Fi/guest Wi-Fi, LAN/DHCP, WAN/APN/DNS, connected clients, firewall, parental controls, port forwarding, synthetic SMS, system settings, simulated reboot/reset, event log, Persian RTL and English LTR.
+**These are local simulator operations only.** A VPN form does not create a VPN tunnel; diagnostics are synthetic, not live ping/traceroute; firmware update, mesh pairing, live monitoring, and real-device backup/restore are not implemented by the simulator.
 
-**All controls operate on simulator memory only.** Their appearance does not establish that a physical model or firmware supports them.
-
-## Quick start | راه‌اندازی سریع
+## Quick start / راه‌اندازی سریع
 Requirements: Python 3.10+; no third-party packages.
 ```bash
 git clone https://github.com/amirhossin1395/AHM-Router-Manager.git
@@ -33,34 +31,25 @@ python run.py
 Open http://127.0.0.1:8080
 
 ### راه‌اندازی فارسی
-۱. Python 3.10 یا جدیدتر نصب کنید. ۲. مخزن را دریافت کنید. ۳. در پوشه پروژه `python run.py` را اجرا کنید. ۴. مرورگر را به `http://127.0.0.1:8080` باز کنید. ۵. از دکمه زبان برای تغییر زبان استفاده کنید. وضعیت Simulator به معنی عدم اتصال به مودم واقعی است.
+۱. Python 3.10 یا جدیدتر نصب کنید. ۲. مخزن را دریافت کنید. ۳. در پوشه پروژه `python run.py` را اجرا کنید. ۴. مرورگر را در `http://127.0.0.1:8080` باز کنید. ۵. مدل را از فهرست بالای پنل انتخاب کنید. ۶. از منوی کناری بین بخش‌ها جابه‌جا شوید. تمام عملیات فقط در حافظه شبیه‌ساز انجام می‌شوند.
 
-## Read-only API
+## API
 - `GET /api/health`
-- `GET /api/models` — simulator models only
-- `GET /api/catalog` — all catalog records, not hardware compatibility
-- `GET /api/capabilities` — capability roadmap and statuses
+- `GET /api/models` — models with simulator profiles
+- `GET /api/catalog` — catalog records and compatibility status
+- `GET /api/capabilities` — feature status matrix
 - `GET /api/adapters`
 - `GET /api/state/{model-id}`
-- `POST /api/action/{model-id}` — simulator actions only
+- `POST /api/action/{model-id}` — simulator-only operations
 
-## Tests
+## Tests / تست‌ها
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Compatibility status
-| Status | Meaning |
-|---|---|
-| Catalog-only | Documentation/catalog record only |
-| Simulator-only | Local synthetic data only |
-| Documented | Reliable model/firmware documentation |
-| Implemented | Adapter code exists and is tested |
-| Verified | Tested on exact model and firmware |
+## Security boundary / مرز امنیتی
+The server binds to loopback only. Do not expose it to LAN or the public internet. Do not enter real router passwords. POST requests require JSON and reject cross-origin browser requests. Real hardware support requires documented vendor interfaces, authenticated sessions, CSRF defenses, secret protection, strict target validation, capability negotiation, explicit confirmation, audit logging, and repeatable tests against exact hardware and firmware.
 
-## Security
-The development server binds to loopback only. Do not expose it to the public internet or enter real router passwords. Use only equipment you own or are authorized to administer. Real-device writes require authentication, CSRF defenses, strict target validation, secret handling, explicit confirmation, and audit logging.
-
-See [SECURITY.md](SECURITY.md), [Adapter guide](docs/ADAPTERS.md), [Capability matrix](docs/CAPABILITY-MATRIX.md), and [Device guides](docs/DEVICE-GUIDES.md).
+سرور فقط روی loopback اجرا می‌شود. آن را در اینترنت یا شبکه عمومی منتشر نکنید و رمز واقعی مودم را وارد نکنید. درخواست‌های POST باید JSON باشند و درخواست‌های مرورگر از مبدأ دیگر رد می‌شوند. اتصال واقعی به API مستند سازنده، نشست احراز هویت‌شده، محافظت CSRF، نگهداری امن رمزها، اعتبارسنجی مقصد، تشخیص قابلیت، تأیید کاربر، گزارش ممیزی و آزمایش روی مدل و Firmware دقیق نیاز دارد.
 
 **Maintainer:** AHMDEV · **Copyright:** C-2026 · **License:** MIT
