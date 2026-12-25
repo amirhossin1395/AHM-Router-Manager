@@ -1,4 +1,8 @@
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from ahm_router_manager.core.registry import AdapterRegistry, default_registry
 from ahm_router_manager.adapters.base import AdapterInfo, RouterAdapter
