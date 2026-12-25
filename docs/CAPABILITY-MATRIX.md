@@ -29,6 +29,12 @@ The catalog contains **63 model records across 21 brands**. All 63 models receiv
 | implemented | Adapter code exists and is tested |
 | verified | Tested on exact hardware revision and firmware |
 
+## Live write status / وضعیت نوشتن زنده
+
+- MikroTik RouterOS REST: system identity and DNS only; all other writes are not implemented.
+- OpenWrt ubus, FRITZ!Box TR-064 and UniFi Network: live reads/discovery only; writes are not implemented.
+- The full target scope and staged delivery criteria are in [WRITE-ROADMAP.md](WRITE-ROADMAP.md).
+
 ## Real adapter requirements / الزامات آداپتور واقعی
 1. Use documented vendor APIs or supported protocols; do not scrape login pages as the default.
 2. Begin read-only and require explicit target selection and authenticated session.
