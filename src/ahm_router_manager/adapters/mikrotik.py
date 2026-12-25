@@ -121,6 +121,19 @@ class MikroTikRouterOSAdapter(RouterAdapter):
                    "comment":comment}
         return self._request("POST", "/rest/ip/firewall/nat/add", payload)
 
+    def get_filter_rules(self):
+        return self._get("ip/firewall/filter")
+
+    def add_firewall_block(self, name: str, source_ip: str, anchor_id: str):
+        name = self._validate_comment_name(name)
+        source_ip = self._validate_lan_ipv4(source_ip, "Blocked device address")
+        if not isinstance(anchor_id, str) or not re.fullmatch(r"\*[A-Fa-f0-9]+", anchor_id):
+            raise ValueError("Invalid RouterOS firewall anchor identifier.")
+        payload = {"chain":"forward", "action":"drop", "src-address":source_ip,
+                   "out-interface-list":"WAN", "comment":"AHM-RM:FW:" + name,
+                   "place-before":anchor_id}
+        return self._request("POST", "/rest/ip/firewall/filter/add", payload)
+
     def get_simple_queues(self):
         return self._get("queue/simple")
 

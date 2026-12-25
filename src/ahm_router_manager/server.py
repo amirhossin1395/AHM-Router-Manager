@@ -25,7 +25,7 @@ MODEL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,100}$")
 PROTOCOLS = {
     "mikrotik": {"name": "MikroTik RouterOS REST",
                  "operations": ("system_resource", "interfaces", "ip_addresses"),
-                 "write_operations": ("set_identity", "set_dns", "add_port_forward", "add_simple_queue", "add_dhcp_reservation")},
+                 "write_operations": ("set_identity", "set_dns", "add_port_forward", "add_firewall_block", "add_simple_queue", "add_dhcp_reservation")},
     "openwrt": {"name": "OpenWrt ubus",
                 "operations": ("system_board", "system_info", "network_interfaces"),
                 "write_operations": ("set_wifi", "set_dhcp_range")},
@@ -52,7 +52,7 @@ LIVE_CAPABILITY_DOMAINS = {
     "nat_port_forwarding": {"status": "partial", "protocols": {"mikrotik": ["add_port_forward"]}},
     "client_access": {"status": "simulator_only", "protocols": {}},
     "parental_controls": {"status": "simulator_only", "protocols": {}},
-    "qos": {"status": "partial", "protocols": {"mikrotik": ["add_simple_queue"]}},
+    "qos": {"status": "partial", "protocols": {"mikrotik": ["add_simple_queue"]}},\n    "firewall": {"status": "partial", "protocols": {"mikrotik": ["add_firewall_block"]}},
     "vpn": {"status": "simulator_only", "protocols": {}},
     "mesh": {"status": "simulator_only", "protocols": {}},
     "backup_restore": {"status": "not_implemented", "protocols": {}},
@@ -212,6 +212,24 @@ def _mikrotik_write_spec(adapter, operation: str, data: dict):
         if before: raise ValueError('A port-forward rule with this AHM rule name already exists.')
         payload = {'name':name,'protocol':protocol,'external_port':external,'internal_ip':ip,'internal_port':internal}
         return payload, before, expected, getter, lambda: adapter.add_port_forward(**payload), expected, 'WARNING: this opens a port to the internet. Forward only an updated service protected by authentication and encryption; never expose router administration.'
+    if operation == 'add_firewall_block':
+        name = adapter._validate_comment_name(data.get('name'))
+        ip = adapter._validate_lan_ipv4(data.get('source_ip'), 'Blocked device address')
+        rules = adapter.get_filter_rules()
+        if not isinstance(rules, list): raise RuntimeError('RouterOS returned an unexpected firewall filter list.')
+        anchors = [r for r in rules if isinstance(r, dict) and r.get('chain') == 'forward' and r.get('action') == 'fasttrack-connection' and r.get('disabled') != 'true' and r.get('disabled') is not True and r.get('.id')]
+        if not anchors: raise ValueError('No active forward-chain FastTrack anchor was found; refusing to guess firewall rule order.')
+        anchor_id = str(anchors[0]['.id'])
+        comment = 'AHM-RM:FW:' + name
+        expected = {'chain':'forward','action':'drop','src-address':ip,'out-interface-list':'WAN','comment':comment}
+        def getter():
+            current = adapter.get_filter_rules()
+            if not isinstance(current, list): raise RuntimeError('RouterOS returned an unexpected firewall filter list.')
+            return [r for r in current if isinstance(r, dict) and r.get('comment') == comment]
+        before = getter()
+        if before: raise ValueError('A firewall block with this AHM rule name already exists.')
+        payload = {'name':name,'source_ip':ip,'anchor_id':anchor_id}
+        return payload, before, expected, getter, lambda: adapter.add_firewall_block(**payload), expected, 'Blocks this IPv4 device from forwarding traffic to the WAN. It does not block IPv6 or traffic to the router/LAN. Rule is inserted before FastTrack; no automatic removal is provided.'
     if operation == 'add_simple_queue':
         name = adapter._validate_comment_name(data.get('name'))
         ip = adapter._validate_lan_ipv4(data.get('target_ip'), 'QoS target')
