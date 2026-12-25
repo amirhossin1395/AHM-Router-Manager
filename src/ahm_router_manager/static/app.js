@@ -44,7 +44,8 @@ function protocolPanel(){return '<article class="panel protocol-panel"><h2>Live 
 '<label class="field">QoS upload Mbps<input id="proto-write-qos-up" type="number" min="1" max="1000"></label>'+
 '<label class="field">QoS download Mbps<input id="proto-write-qos-down" type="number" min="1" max="1000"></label>'+
 '<label class="field">DHCP reservation MAC<input id="proto-write-mac" placeholder="AA:BB:CC:DD:EE:FF"></label>'+
-'<label class="field">DHCP server name<input id="proto-write-server" placeholder="dhcp1"></label>'+\n'<label class="field">Firewall source IPv4<input id="proto-write-firewall-ip" placeholder="192.168.88.50"></label>'+
+'<label class="field">DHCP server name<input id="proto-write-server" placeholder="dhcp1"></label>'+
+'<label class="field">Firewall source IPv4<input id="proto-write-firewall-ip" placeholder="192.168.88.50"></label>'+
 '<label class="check"><input id="proto-write-confirm" type="checkbox"> I confirm this is my router, the target address is correct, and I understand this changes a real device.</label>'+
 '</div><button class="danger" data-action="protocol-write">Preview and apply to physical router</button><div id="proto-write-result" class="protocol-result"><p>No change has been sent.</p></div></article>'}
 function render(){
