@@ -755,6 +755,25 @@ HARDWARE_PROFILES = {
         "source_name": "eero official mesh Wi-Fi product comparison",
         "source_url": "https://prod.eero.com/support/articles/eero-mesh-wifi-product-comparison"
     },
+
+    "titan-kn-1811": {
+        "status":"manufacturer_specs_found","manufacturer":"Keenetic",
+        "hardware_revision_note":"Titan KN-1811 only; do not merge newer KN-1812 Wi-Fi 7 specifications.",
+        "specs":{"cpu":"MediaTek MT7622B dual-core 1.35 GHz","ram_mb":512,"ram_type":"DDR3","flash_mb":256,"wifi_class":"AX3200","wifi_max_theoretical_mbps":{"2.4GHz":800,"5GHz":2402},"ethernet":"5x Gigabit Ethernet + 1x 2.5GbE","usb":"1x USB 2.0 + 1x USB 3.0","vpn":["WireGuard","OpenVPN","IPsec","SSTP"],"features":["Mesh","Multi-WAN","DHCP","NAT","SPI firewall","QoS"]},
+        "source_name":"Keenetic Titan KN-1811 official specifications","source_url":"https://keenetic.com/en/keenetic-titan-kn-1811"
+    },
+    "wsr-5400ax6s": {
+        "status":"manufacturer_specs_found","manufacturer":"Buffalo",
+        "hardware_revision_note":"Japan-market WSR-5400AX6S series; regional suffixes and firmware feature support may vary.",
+        "specs":{"wifi_standard":"Wi-Fi 6 (IEEE 802.11ax)","wifi_max_theoretical_mbps":{"5GHz":4803,"2.4GHz":573},"mimo":{"5GHz":"4x4","2.4GHz":"2x2"},"ethernet":"1x Gigabit WAN + 4x Gigabit LAN","mesh":"Wi-Fi EasyMesh","features":["MU-MIMO","OFDMA","Beamforming","IPv6","Advanced QoS","SPI firewall"]},
+        "source_name":"Buffalo WSR-5400AX6S official announcement and specifications","source_url":"https://www.buffalo.jp/press/detail/20210603-02.html"
+    },
+    "x5000r": {
+        "status":"manufacturer_specs_found","manufacturer":"TOTOLINK",
+        "hardware_revision_note":"X5000R product page; check device label and hardware revision before firmware or compatibility decisions.",
+        "specs":{"wifi_standard":"Wi-Fi 6 (IEEE 802.11ax)","wifi_class":"AX1800","wifi_max_theoretical_mbps":{"5GHz":1201,"2.4GHz":573.5},"mimo":{"5GHz":"2x2","2.4GHz":"2x2"},"ethernet":"1x Gigabit WAN + 4x Gigabit LAN","usb":"1x USB 3.0","features":["WPA3","DHCP","VPN server","Smart QoS","Guest network","Parental controls"]},
+        "source_name":"TOTOLINK X5000R official product specifications","source_url":"https://m.totolink.net/portal/article/index/id/393/cid/16.html"
+    },
 }
 
 
