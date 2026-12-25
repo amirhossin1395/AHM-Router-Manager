@@ -8,7 +8,14 @@ AHM Router Manager is intended to manage every configuration category that a sel
 
 هدف AHM Router Manager مدیریت همه دسته‌های تنظیماتی است که دستگاه فیزیکی انتخاب‌شده واقعاً از طریق رابط مدیریتی مستند و احراز هویت‌شده ارائه می‌کند. پنل یکپارچه است، اما این به معنی وجود همه قابلیت‌ها در تمام برندها و مدل‌ها نیست.
 
-## Implemented live write scope / دامنه نوشتن زنده پیاده‌سازی‌شده\n\n- MikroTik RouterOS REST: `set_identity`, `set_dns`, `add_port_forward`, `add_firewall_block`, `add_simple_queue`, `add_dhcp_reservation`, and `add_wireguard_peer`. The creation operations use fixed REST paths and typed allow-listed payloads; the commit re-reads matching rules/leases and verifies the new record.\n- OpenWrt ubus UCI: `set_wifi` on an existing `wifi-iface` section and `set_dhcp_range` on the existing `lan` DHCP section. UCI changes use `apply` with a 90-second rollback window and are confirmed only after the configuration is read back. Wi-Fi passphrases are masked in previews and audit logs.\n- The write UI exposes only operations for the selected protocol. The direct legacy `/write` route remains disabled.\n- These are protocol implementations, not hardware certification. No physical router has been tested. Firewall support is limited to adding an IPv4 forward-chain rule that blocks one client from WAN, placed before the detected FastTrack rule. WireGuard support adds a peer only to an existing interface; it does not provision interface addresses, routes, firewall rules or a client profile. FRITZ!Box and UniFi writes, general firewall policy editing, generic LAN/other VPN/mesh/firmware actions remain unimplemented.\n\n## Non-negotiable behavior / اصول قطعی
+## Implemented live write scope / دامنه نوشتن زنده پیاده‌سازی‌شده
+
+- MikroTik RouterOS REST: `set_identity`, `set_dns`, `add_port_forward`, `add_firewall_block`, `add_simple_queue`, `add_dhcp_reservation`, and `add_wireguard_peer`. The creation operations use fixed REST paths and typed allow-listed payloads; the commit re-reads matching rules/leases and verifies the new record.
+- OpenWrt ubus UCI: `set_wifi` on an existing `wifi-iface` section and `set_dhcp_range` on the existing `lan` DHCP section. UCI changes use `apply` with a 90-second rollback window and are confirmed only after the configuration is read back. Wi-Fi passphrases are masked in previews and audit logs.
+- The write UI exposes only operations for the selected protocol. The direct legacy `/write` route remains disabled.
+- These are protocol implementations, not hardware certification. No physical router has been tested. Firewall support is limited to adding an IPv4 forward-chain rule that blocks one client from WAN, placed before the detected FastTrack rule. WireGuard support adds a peer only to an existing interface; it does not provision interface addresses, routes, firewall rules or a client profile. FRITZ!Box and UniFi writes, general firewall policy editing, generic LAN/other VPN/mesh/firmware actions remain unimplemented.
+
+## Non-negotiable behavior / اصول قطعی
 
 1. A capability is enabled only after protocol, model identity, firmware, API/service availability, and permissions are checked.
 2. Never send a generic simulator payload directly to a router. Each vendor adapter maps typed intent to documented vendor-specific operations.
@@ -68,7 +75,15 @@ Unsupported domains must be disabled per device, not simulated as real operation
 - Read the resource before update, preserve required fields, validate response, then GET the resource again. Use API keys with minimum required permissions.
 - Do not assume the cloud Site Manager API and local Network application API expose identical write capabilities.
 
-## Implemented in current main / پیاده‌سازی‌شده در شاخه اصلی\n\n- RouterOS identity and DNS writes now use a server-side 90-second single-use preview token. The token binds driver, target, port, operation and normalized payload; it is consumed before device I/O.\n- Commit re-reads the exact pre-change state and rejects stale previews. The UI shows before/after values and asks for a separate confirmation.\n- After write, the adapter reads the changed setting back. A bounded metadata-only audit endpoint is available at `GET /api/audit`; secrets and tokens are excluded.\n- The legacy direct `/write` route is disabled.\n- Scope remains only the two existing MikroTik writes. No Wi-Fi/LAN/DHCP/firewall/NAT/VPN/QoS writes were added by this safety-core change.\n\n## Implemented in main / پیاده‌سازی‌شده در شاخه اصلی
+## Implemented in current main / پیاده‌سازی‌شده در شاخه اصلی
+
+- RouterOS identity and DNS writes now use a server-side 90-second single-use preview token. The token binds driver, target, port, operation and normalized payload; it is consumed before device I/O.
+- Commit re-reads the exact pre-change state and rejects stale previews. The UI shows before/after values and asks for a separate confirmation.
+- After write, the adapter reads the changed setting back. A bounded metadata-only audit endpoint is available at `GET /api/audit`; secrets and tokens are excluded.
+- The legacy direct `/write` route is disabled.
+- Scope remains only the two existing MikroTik writes. No Wi-Fi/LAN/DHCP/firewall/NAT/VPN/QoS writes were added by this safety-core change.
+
+## Implemented in main / پیاده‌سازی‌شده در شاخه اصلی
 
 - RouterOS identity and DNS writes use a server-side 90-second, single-use preview token.
 - The token is bound to the exact protocol, target host, port, operation and normalized payload; it is consumed before device I/O.
