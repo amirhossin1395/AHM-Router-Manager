@@ -532,6 +532,105 @@ HARDWARE_PROFILES = {
         "source_url": "https://www.zyxel.com/service-provider/sites/default/files/2024-02/qsg_5g_nr_4g_lte_cpe_emea_240202_a4.pdf"
     },
 
+
+    "archer-mr200": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "TP-Link",
+        "hardware_revision_note": "Specifications below are for Archer MR200 EU V7.20; other hardware revisions and regional SKUs may differ.",
+        "specs": {
+            "cellular": "4G LTE Cat 4, up to 150 Mbps downlink and 50 Mbps uplink",
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac/n)",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 300, "5GHz": 433},
+            "ethernet": "3x 10/100 LAN + 1x 10/100 LAN/WAN",
+            "sim": "Nano SIM",
+            "antennas": "2 detachable external LTE antennas",
+            "other": "12V/1A power supply"
+        },
+        "source_name": "TP-Link Archer MR200 V7.20 official datasheet",
+        "source_url": "https://www.tp-link.com/ae/document/126640/"
+    },
+    "dwr-920": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "D-Link",
+        "hardware_revision_note": "DWR-920 Revision A1 datasheet; frequency bands and interfaces vary by region/revision.",
+        "specs": {
+            "cellular": "LTE Cat 4, up to 150 Mbps downlink and 50 Mbps uplink",
+            "wifi_standard": "Wi-Fi 4 (802.11b/g/n), 2.4 GHz",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 300},
+            "ethernet": "2x Gigabit Ethernet; one configurable WAN/LAN",
+            "sim": "Standard Mini-SIM/UICC",
+            "antennas": "2 detachable 3G/4G antennas",
+            "security": ["WPA", "WPA2", "SPI firewall", "NAT"]
+        },
+        "source_name": "D-Link DWR-920 Revision A1 official datasheet",
+        "source_url": "https://www.dlink.com/en/-/media/consumer_products/dwr/dwr-920/datasheet/dwr_920_datasheet_eu_en.pdf"
+    },
+    "rb2011uias": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "MikroTik",
+        "hardware_revision_note": "Profile is based on RB2011UiAS-IN (without the 2HnD wireless suffix). Do not apply these radio specs to RB2011UiAS-2HnD variants.",
+        "specs": {
+            "cpu": "Qualcomm Atheros AR9344, single core, 600 MHz",
+            "ram_mb": 128,
+            "flash_mb": 128,
+            "storage_type": "NAND",
+            "ethernet": "5x 10/100 + 5x Gigabit Ethernet",
+            "sfp": "1x SFP cage",
+            "usb": "1x USB Type-A",
+            "poe": "Passive PoE-in; passive PoE-out on Ether10 (variant-dependent)"
+        },
+        "source_name": "MikroTik RB2011UiAS-IN official product specifications",
+        "source_url": "https://mikrotik.com/product/RB2011UiAS-IN"
+    },
+    "mc801a": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "ZTE",
+        "hardware_revision_note": "MC801A regional/operator variants differ. ZTE's published feature brief is not a guarantee of every carrier firmware's band support.",
+        "specs": {
+            "cellular": "5G NR NSA/SA and 4G compatibility; published peak 5G data rate up to 5.36 Gbps under EN-DC conditions",
+            "wifi_standard": "Wi-Fi 6 (802.11ax)",
+            "mimo": "4x4 cellular MIMO (manufacturer product announcement)",
+            "ethernet": "Dual Gigabit Ethernet ports",
+            "max_wifi_clients": 128,
+            "other": "Smart ANT antenna selection"
+        },
+        "source_name": "ZTE official MC801A product announcement and specifications",
+        "source_url": "https://www.zte.com.cn/global/about/news/20200709e2.html"
+    },
+    "rx9-pro": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Tenda",
+        "hardware_revision_note": "Specifications are from the official RX9 Pro product datasheet; region and firmware may affect feature availability.",
+        "specs": {
+            "wifi_class": "AX3000",
+            "wifi_standard": "Dual-band Wi-Fi 6 (802.11ax)",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 574, "5GHz": 2402},
+            "ethernet": "1x Gigabit WAN + 3x Gigabit LAN",
+            "antennas": "4x external 6 dBi antennas",
+            "wifi_security": ["WPA-PSK", "WPA2-PSK", "WPA3-SAE/WPA2-PSK"],
+            "other": "DHCP server, bandwidth control, virtual server/port forwarding, IPv6"
+        },
+        "source_name": "Tenda RX9 Pro official product datasheet",
+        "source_url": "https://www.tendacn.com/prod/api/download/500024"
+    },
+    "rv160": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Cisco",
+        "hardware_revision_note": "Wired RV160 only; do not merge RV160W wireless specifications. Cisco announced end-of-sale in 2021.",
+        "specs": {
+            "cpu": "Dual-core processor (exact model/frequency not specified in datasheet)",
+            "ethernet_wan": "1x RJ-45/SFP Gigabit Ethernet combo WAN",
+            "ethernet_lan": "4x RJ-45 Gigabit Ethernet",
+            "console": "1x RJ-45 console",
+            "firewall": "SPI firewall, DoS prevention, IP ACL",
+            "vpn": ["IPsec", "PPTP", "OpenVPN server"],
+            "qos": "4 queues; 802.1p, DSCP and WAN application-based priority",
+            "nat_throughput_mbps": 600
+        },
+        "source_name": "Cisco RV160 official data sheet",
+        "source_url": "https://www.cisco.com/c/en/us/products/collateral/routers/rv160-vpn-router/datasheet-c78-741410.html"
+    },
+
 }
 
 
