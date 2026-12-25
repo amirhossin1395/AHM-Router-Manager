@@ -8,7 +8,7 @@
 - Catalog listing is not proof of hardware compatibility.
 
 ## Hardware research status / وضعیت پژوهش سخت‌افزار
-Manufacturer-published hardware specification profiles currently exist for 43 models:
+Manufacturer-published hardware specification profiles currently exist for 49 models:
 - ASUS: RT-AX58U, RT-AX86U, RT-AX88U
 - MikroTik: RB941-2nD
 - Xiaomi: AX3000T
@@ -34,11 +34,11 @@ Manufacturer-published hardware specification profiles currently exist for 43 mo
 - ZTE: MF286C (regional/carrier variant caveat)
 - NETIS: N6
 - Buffalo: WXR-6000AX12S (Japan-market model)
-- Zyxel: NR5103E (not NR5103EV2)\n- TP-Link: Archer MR200 EU V7.20\n- D-Link: DWR-920 Revision A1\n- MikroTik: RB2011UiAS-IN (without wireless suffix)\n- ZTE: MC801A (regional/operator variant caveat)\n- Tenda: RX9 Pro\n- Cisco: RV160 (wired model)\n- Nokia: WiFi Beacon 6\n- NETGEAR: Orbi RBK752 (RBR750 + RBS750 kit)
+- Zyxel: NR5103E (not NR5103EV2)\n- TP-Link: Archer MR200 EU V7.20\n- D-Link: DWR-920 Revision A1\n- MikroTik: RB2011UiAS-IN (without wireless suffix)\n- ZTE: MC801A (regional/operator variant caveat)\n- Tenda: RX9 Pro\n- Cisco: RV160 (wired model)\n- Nokia: WiFi Beacon 6\n- NETGEAR: Orbi RBK752 (RBR750 + RBS750 kit)\n- Cisco: RV340 and RV345 (RV345 wired variant; RV345P/340W excluded)\n- AVM: FRITZ!Box 6690 Cable\n- eero: Pro 6E, Max 7, and 6+ (gateway specifications)
 
-The remaining 50 catalog records are explicitly marked `not_researched`; no CPU, RAM, flash, radio, LTE category, or port layout is guessed. Regional variants and hardware revisions must be checked against the physical label.
+The remaining 44 catalog records are explicitly marked `not_researched`; no CPU, RAM, flash, radio, LTE category, or port layout is guessed. Regional variants and hardware revisions must be checked against the physical label.
 
-مشخصات منتشرشده سازنده فعلاً برای ۴۳ مدل ثبت شده است. ۵۰ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
+مشخصات منتشرشده سازنده فعلاً برای ۴۹ مدل ثبت شده است. ۴۴ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
 
 Manufacturer specs are model-level public facts, not proof that the user's exact device or firmware matches them. Every profile keeps `hardware_verified: false`.
 

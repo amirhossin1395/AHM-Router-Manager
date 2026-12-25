@@ -663,6 +663,98 @@ HARDWARE_PROFILES = {
         "source_name": "NETGEAR Orbi RBK752 official datasheet",
         "source_url": "https://www.downloads.netgear.com/files/GDC/RBK752/RBK752_DS.pdf"
     },
+
+    "rv340": {
+        "status": "manufacturer_specs_found", "manufacturer": "Cisco",
+        "hardware_revision_note": "RV340 wired model; do not apply RV340W Wi-Fi specifications.",
+        "specs": {
+            "cpu": "Dual-core ARM, 900 MHz",
+            "ram_mb": 1024, "flash_mb": 256,
+            "ethernet": "2x Gigabit WAN + 4x Gigabit LAN",
+            "usb": "2x USB (USB 3.0 and USB 2.0)",
+            "firewall": "Stateful packet inspection",
+            "vpn": ["IPsec", "PPTP", "Cisco SSL VPN/AnyConnect"]
+        },
+        "source_name": "Cisco RV340/RV345 official data sheet",
+        "source_url": "https://www.cisco.com/c/en/us/products/collateral/routers/small-business-rv-series-routers/datasheet-c78-742350.html"
+    },
+    "rv345": {
+        "status": "manufacturer_specs_found", "manufacturer": "Cisco",
+        "hardware_revision_note": "RV345 wired 16-port model; RV345P has PoE and is a distinct variant.",
+        "specs": {
+            "cpu": "Dual-core ARM, 900 MHz",
+            "ram_mb": 1024, "flash_mb": 256,
+            "ethernet": "2x Gigabit WAN + 16x Gigabit LAN",
+            "usb": "2x USB (USB 3.0 and USB 2.0)",
+            "firewall": "Stateful packet inspection",
+            "vpn": ["IPsec", "PPTP", "Cisco SSL VPN/AnyConnect"]
+        },
+        "source_name": "Cisco RV340/RV345 official data sheet",
+        "source_url": "https://www.cisco.com/c/en/us/products/collateral/routers/small-business-rv-series-routers/datasheet-c78-742350.html"
+    },
+    "fritzbox-6690-cable": {
+        "status": "manufacturer_specs_found", "manufacturer": "AVM",
+        "hardware_revision_note": "Cable DOCSIS model; regional cable-provider provisioning may affect service availability.",
+        "specs": {
+            "cable": "DOCSIS 3.1, backward compatible with EuroDOCSIS 3.0",
+            "wifi_standard": "Wi-Fi 6 (802.11ax), tri-band",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 1200, "5GHz": 4800},
+            "mimo": "4x4",
+            "ethernet": "1x 2.5GbE LAN + 3x Gigabit LAN",
+            "usb": "2x USB 3.0",
+            "security": ["WPA3/WPA2", "Firewall", "NAT"],
+            "vpn": ["WireGuard", "IPsec"]
+        },
+        "source_name": "AVM FRITZ!Box 6690 Cable official technical specifications",
+        "source_url": "https://fritz.com/en/products/fritz-box-6690-cable-20002965"
+    },
+    "eero-pro-6e": {
+        "status": "manufacturer_specs_found", "manufacturer": "eero",
+        "hardware_revision_note": "Cloud-managed eero gateway/extender; management and feature availability depend on eero account and service.",
+        "specs": {
+            "wifi_standard": "Wi-Fi 6E (802.11ax), tri-band",
+            "mimo": "2x2 on 2.4 GHz, 5 GHz and 6 GHz",
+            "wifi_channel_width_mhz": [20, 40, 80, 160],
+            "ethernet": "1x 2.5GbE + 1x Gigabit Ethernet, auto-sensing WAN/LAN",
+            "cpu": "1 GHz dual-core",
+            "ram_mb": 1024,
+            "flash_mb": 4096,
+            "security": ["WPA2", "WPA3 (eero Labs feature)", "TLS 1.2+"]
+        },
+        "source_name": "eero Pro 6E official technical specifications",
+        "source_url": "https://www.eero.com/shop/eero-pro-6e"
+    },
+    "eero-max-7": {
+        "status": "manufacturer_specs_found", "manufacturer": "eero",
+        "hardware_revision_note": "Cloud-managed mesh gateway/extender; specifications are vendor-stated maximums.",
+        "specs": {
+            "wifi_standard": "Wi-Fi 7 (802.11be), tri-band",
+            "mimo": "2x2 at 2.4 GHz; 4x4 at 5 GHz and 6 GHz",
+            "wifi_channel_width_mhz": [20, 40, 80, 160, 240, 320],
+            "ethernet": "Four Ethernet ports; up to 9.4 Gbps wired speed (vendor stated)",
+            "wireless_speed_gbps": 4.3,
+            "coverage_sqft": 2500,
+            "max_supported_devices": 200
+        },
+        "source_name": "eero official mesh Wi-Fi product comparison",
+        "source_url": "https://prod.eero.com/support/articles/eero-mesh-wifi-product-comparison"
+    },
+    "eero-6-plus": {
+        "status": "manufacturer_specs_found", "manufacturer": "eero",
+        "hardware_revision_note": "Gateway and extender versions differ; this profile describes the gateway/router variant.",
+        "specs": {
+            "wifi_standard": "Dual-band Wi-Fi 6 (802.11ax)",
+            "mimo": "2x2 at 2.4 GHz and 5 GHz",
+            "wifi_channel_width_mhz": [20, 40, 80, 160],
+            "ethernet": "2x Ethernet ports",
+            "wired_speed_mbps": 940,
+            "wireless_speed_mbps": 940,
+            "coverage_sqft": 1500,
+            "max_supported_devices": 75
+        },
+        "source_name": "eero official mesh Wi-Fi product comparison",
+        "source_url": "https://prod.eero.com/support/articles/eero-mesh-wifi-product-comparison"
+    },
 }
 
 
