@@ -472,7 +472,44 @@ def get_hardware_profile(model_id: str) -> dict:
         "manufacturer_specs_found": True,
         "hardware_verified": False,
         "note": "Manufacturer-published model-level specifications; verify regional SKU, hardware revision and label on the actual device.",
-    }
+    
+    "dwr-953": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "D-Link",
+        "hardware_revision_note": "These specifications are for DWR-953 B1. A1/A2 and regional variants differ; check the device label.",
+        "specs": {
+            "product_code": "DWR-953 B1",
+            "cellular": "LTE Cat 4; up to 150 Mbps downlink and 50 Mbps uplink",
+            "wifi_standard": "802.11ac (Wi-Fi 5), simultaneous dual-band",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 300, "5GHz": 867},
+            "ethernet": "1x Gigabit WAN + 4x Gigabit LAN",
+            "cpu": "Realtek RTL8685PB, 1 GHz",
+            "ram_mb": 128,
+            "flash_mb": 16,
+            "cellular_modem": "BroadMobi BM806U-E1"
+        },
+        "source_name": "D-Link DWR-953 B1 official product page",
+        "source_url": "https://www.dlinkmea.com/index.php/product/details?det=S2YzL01wZ1N6WS9lZCtWMjZLVndIZz09"
+    },
+    "mf286c": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "ZTE",
+        "hardware_revision_note": "Regional/carrier variants may differ; verify the exact label and operator firmware.",
+        "specs": {
+            "product_code": "MF286C",
+            "cellular": "LTE Advanced; up to 300 Mbps download using carrier aggregation",
+            "wifi_standard": "802.11ac (Wi-Fi 5), dual-band",
+            "wifi_max_theoretical_mbps": {"5GHz": 867},
+            "mimo": "2x2 Wi-Fi MIMO",
+            "ethernet": "4x Gigabit Ethernet",
+            "usb": "1x USB 2.0",
+            "sim": "Mini-SIM",
+            "other": "Telephone port and two external LTE antenna connectors"
+        },
+        "source_name": "ZTE corporate announcement for MF286C/MF286R family",
+        "source_url": "https://companies.mybroadband.co.za/zte/2021/03/24/zte-lte-router-mf286-series-support-irdetos-trusted-home-solution/"
+    },
+}
 
 
 def all_hardware_profiles(model_ids: list[str]) -> list[dict]:
