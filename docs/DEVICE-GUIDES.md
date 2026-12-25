@@ -43,9 +43,9 @@ All model records are bilingual catalog entries. Listing a model does not imply 
 **Total / مجموع:** 31 brands · 93 model records.
 
 ## Hardware research / پژوهش سخت‌افزار
-Manufacturer-published specifications are currently indexed for 27 models: ASUS RT-AX58U, RT-AX86U, RT-AX88U; MikroTik RB941-2nD; Xiaomi AX3000T; GL.iNet Flint 2 (GL-MT6000) and Slate AX (GL-AXT1800); MERCUSYS MR70X; Ubiquiti UniFi Dream Router and EdgeRouter X; Linksys MR7350; NETGEAR Nighthawk M6 Pro MR6550; Synology RT6600ax, WRX560 and RT2600ac. The remaining 66 models are marked not researched.
+Manufacturer-published specifications are currently indexed for 30 models: ASUS RT-AX58U, RT-AX86U, RT-AX88U; MikroTik RB941-2nD; Xiaomi AX3000T; GL.iNet Flint 2 (GL-MT6000) and Slate AX (GL-AXT1800); MERCUSYS MR70X; Ubiquiti UniFi Dream Router and EdgeRouter X; Linksys MR7350; NETGEAR Nighthawk M6 Pro MR6550; Synology RT6600ax, WRX560 and RT2600ac. The remaining 63 models are marked not researched.
 
-مشخصات رسمی سازنده فعلاً برای ۲۷ مدل ثبت شده است. ۶۶ مدل دیگر تا زمان یافتن منبع معتبر، بدون حدس‌زدن CPU، RAM، حافظه، مودم سلولی یا پورت‌ها، بررسی‌نشده باقی می‌مانند.
+مشخصات رسمی سازنده فعلاً برای ۳۰ مدل ثبت شده است. ۶۳ مدل دیگر تا زمان یافتن منبع معتبر، بدون حدس‌زدن CPU، RAM، حافظه، مودم سلولی یا پورت‌ها، بررسی‌نشده باقی می‌مانند.
 
 Use `GET /api/hardware` for all profiles and `GET /api/hardware/{model_id}` for one model.
 
