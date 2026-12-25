@@ -29,7 +29,7 @@ PROTOCOLS = {
                  "write_operations": ("set_identity", "set_dns", "add_port_forward", "add_firewall_block", "add_simple_queue", "add_dhcp_reservation", "add_wireguard_peer")},
     "openwrt": {"name": "OpenWrt ubus",
                 "operations": ("system_board", "system_info", "network_interfaces"),
-                "write_operations": ("set_wifi", "set_dhcp_range")},
+                "write_operations": ("set_wifi", "set_dhcp_range", "add_firewall_block", "add_port_forward", "add_dhcp_reservation")},
     "fritz": {"name": "FRITZ!Box TR-064",
               "operations": ("device_description", "services"),
               "write_operations": ()},
@@ -46,11 +46,11 @@ LIVE_CAPABILITY_DOMAINS = {
     "guest_wifi": {"status": "simulator_only", "protocols": {}},
     "lan": {"status": "simulator_only", "protocols": {}},
     "wan": {"status": "simulator_only", "protocols": {}},
-    "dhcp": {"status": "partial", "protocols": {"openwrt": ["set_dhcp_range"], "mikrotik": ["add_dhcp_reservation"]}},
+    "dhcp": {"status": "partial", "protocols": {"openwrt": ["set_dhcp_range", "add_dhcp_reservation"], "mikrotik": ["add_dhcp_reservation"]}},
     "cellular_apn": {"status": "simulator_only", "protocols": {}},
     "ipv6": {"status": "simulator_only", "protocols": {}},
-    "firewall": {"status": "partial", "protocols": {"mikrotik": ["add_firewall_block"]}},
-    "nat_port_forwarding": {"status": "partial", "protocols": {"mikrotik": ["add_port_forward"]}},
+    "firewall": {"status": "partial", "protocols": {"mikrotik": ["add_firewall_block"], "openwrt": ["add_firewall_block"]}},
+    "nat_port_forwarding": {"status": "partial", "protocols": {"mikrotik": ["add_port_forward"], "openwrt": ["add_port_forward"]}},
     "client_access": {"status": "simulator_only", "protocols": {}},
     "parental_controls": {"status": "simulator_only", "protocols": {}},
     "qos": {"status": "partial", "protocols": {"mikrotik": ["add_simple_queue"]}},
@@ -371,10 +371,17 @@ def _protocol_plan(driver: str, data: dict):
         if operation == "set_wifi":
             safe_before["key"] = "••••••••" if before["key"] else "(not set)"
             safe_after["key"] = "••••••••"
+        warnings = {
+            "set_wifi": "Changes the selected existing Wi-Fi interface. Clients may disconnect; keep wired access and an independent backup.",
+            "set_dhcp_range": "Changes the LAN DHCP pool. Ensure the new range does not overlap static addresses.",
+            "add_firewall_block": "Blocks one IPv4 LAN client from WAN. It does not block IPv6 or traffic to the router/LAN.",
+            "add_port_forward": "WARNING: opens an internet-facing port. Forward only an updated service protected by authentication and encryption; never expose router administration.",
+            "add_dhcp_reservation": "Check active DHCP leases and ensure the reserved IP is not already in use."
+        }
         return {"ok": True, "plan_token": token, "expires_in_seconds": 90,
                 "target": host, "operation": operation, "section": section,
                 "before": safe_before, "after": safe_after,
-                "warning": "OpenWrt applies this change with a 90-second automatic rollback window. Keep wired/local access and an independent backup."}
+                "warning": warnings.get(operation, "OpenWrt applies this change with a 90-second automatic rollback window.") + " UCI rollback window: 90 seconds. Keep wired/local access and an independent backup."}
     if driver != "mikrotik":
         raise ValueError("Live write preview is not implemented for this protocol.")
     host, user, password = data.get("host",""), data.get("username",""), data.get("password","")
