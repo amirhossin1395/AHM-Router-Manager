@@ -1227,25 +1227,7 @@ HARDWARE_PROFILES = {
         "source_name": "ARRIS SBG8300 original manufacturer datasheet (hosted by ISP)",
         "source_url": "https://www.sparklight.com/~/media/sharepoint/Documents/help-center/sbg8300_data_sheet-_rev_d.pdf"
     },
-    "rt1900a": {
-        "status": "manufacturer_specs_found",
-        "manufacturer": "Synology",
-        "hardware_revision_note": "Profile is for Synology Router RT1900ac; hardware revision and SRM version should be checked.",
-        "specs": {
-            "cpu": "Dual-core 1.0 GHz processor",
-            "ram_mb": 256,
-            "ram_type": "DDR3",
-            "wifi_class": "AC1900",
-            "wifi_max_theoretical_mbps": {"2.4GHz":600,"5GHz":1300},
-            "mimo": "3T3R dual-band antenna system",
-            "ethernet": "1x Gigabit WAN + 4x Gigabit LAN",
-            "usb": "1x USB 3.0",
-            "storage": "1x SDXC/SDHC card slot",
-            "other": ["Application Layer QoS","VPN Server package","DHCP reservation","Firewall/SPI","3G/4G USB modem support"]
-        },
-        "source_name": "Synology RT1900ac official datasheet",
-        "source_url": "https://global.download.synology.com/download/Document/Hardware/DataSheet/Router/16-year/RT1900ac/enu/Synology_RT1900ac_Data_Sheet_enu.pdf"
-    },
+
 }
 
 
