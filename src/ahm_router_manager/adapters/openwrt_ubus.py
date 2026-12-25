@@ -15,7 +15,7 @@ def _ubus_payload(response: Any) -> Any:
         if code != 0:
             raise RuntimeError("OpenWrt ubus returned a non-zero status.")
         return payload
-    except (TypeError, KeyError, IndexError):
+    except (TypeError, KeyError, IndexError, ValueError):
         raise RuntimeError("OpenWrt returned an unexpected ubus response.") from None
 
 
