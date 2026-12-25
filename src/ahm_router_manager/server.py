@@ -231,7 +231,9 @@ class Handler(BaseHTTPRequestHandler):
                         "mode": "simulator+limited-live-writes", "hardware_connected": False})
         elif path == "/api/protocols":
             self._json({"protocols": PROTOCOLS, "hardware_verified": False, "model_firmware_verified": False})
-        elif path == "/api/live-capabilities":\n            self._json(_live_capability_report())\n        elif path == "/api/adapters":
+        elif path == "/api/live-capabilities":
+            self._json(_live_capability_report())
+        elif path == "/api/adapters":
             self._json({"adapters": [a.info().__dict__ for a in default_registry().all()]})
         elif path.startswith("/api/adapter/"):
             model_id = path.rsplit("/", 1)[-1]
