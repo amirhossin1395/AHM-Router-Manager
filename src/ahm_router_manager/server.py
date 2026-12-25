@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import ipaddress
 import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -25,7 +26,7 @@ MODEL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,100}$")
 PROTOCOLS = {
     "mikrotik": {"name": "MikroTik RouterOS REST",
                  "operations": ("system_resource", "interfaces", "ip_addresses"),
-                 "write_operations": ("set_identity", "set_dns", "add_port_forward", "add_firewall_block", "add_simple_queue", "add_dhcp_reservation")},
+                 "write_operations": ("set_identity", "set_dns", "add_port_forward", "add_firewall_block", "add_simple_queue", "add_dhcp_reservation", "add_wireguard_peer")},
     "openwrt": {"name": "OpenWrt ubus",
                 "operations": ("system_board", "system_info", "network_interfaces"),
                 "write_operations": ("set_wifi", "set_dhcp_range")},
@@ -53,7 +54,7 @@ LIVE_CAPABILITY_DOMAINS = {
     "client_access": {"status": "simulator_only", "protocols": {}},
     "parental_controls": {"status": "simulator_only", "protocols": {}},
     "qos": {"status": "partial", "protocols": {"mikrotik": ["add_simple_queue"]}},
-    "vpn": {"status": "simulator_only", "protocols": {}},
+    "vpn": {"status": "partial", "protocols": {"mikrotik": ["add_wireguard_peer"]}},
     "mesh": {"status": "simulator_only", "protocols": {}},
     "backup_restore": {"status": "not_implemented", "protocols": {}},
     "firmware_update": {"status": "not_implemented", "protocols": {}},
@@ -230,6 +231,41 @@ def _mikrotik_write_spec(adapter, operation: str, data: dict):
         if before: raise ValueError('A firewall block with this AHM rule name already exists.')
         payload = {'name':name,'source_ip':ip,'anchor_id':anchor_id}
         return payload, before, expected, getter, lambda: adapter.add_firewall_block(**payload), expected, 'Blocks this IPv4 device from forwarding traffic to the WAN. It does not block IPv6 or traffic to the router/LAN. Rule is inserted before FastTrack; no automatic removal is provided.'
+    if operation == 'add_wireguard_peer':
+        name = adapter._validate_comment_name(data.get('name'))
+        interface = data.get('interface')
+        public_key = data.get('public_key')
+        allowed_address = data.get('allowed_address')
+        endpoint_address = data.get('endpoint_address') or ''
+        endpoint_port = data.get('endpoint_port') or 0
+        keepalive = data.get('persistent_keepalive', 25)
+        payload = adapter._wireguard_peer_payload(interface, public_key, allowed_address, keepalive, endpoint_address, endpoint_port, name)
+        interfaces = adapter.get_wireguard_interfaces()
+        if not isinstance(interfaces, list) or not any(isinstance(x, dict) and x.get('name') == interface for x in interfaces):
+            raise ValueError('The selected existing WireGuard interface was not found. Create and configure the interface first.')
+        peers = adapter.get_wireguard_peers()
+        if not isinstance(peers, list): raise RuntimeError('RouterOS returned an unexpected WireGuard peer list.')
+        desired_networks = [ipaddress.ip_network(x.strip(), strict=False) for x in payload['allowed-address'].split(',')]
+        for peer in peers:
+            if not isinstance(peer, dict) or peer.get('interface') != interface: continue
+            if peer.get('public-key') == public_key: raise ValueError('This WireGuard public key is already registered on the interface.')
+            current_allowed = peer.get('allowed-address', '')
+            if isinstance(current_allowed, list): current_items = current_allowed
+            else: current_items = str(current_allowed).split(',') if current_allowed else []
+            for item in current_items:
+                try: existing_network = ipaddress.ip_network(str(item).strip(), strict=False)
+                except ValueError: raise ValueError('An existing peer has an unreadable Allowed Address; refusing to risk an overlapping route.') from None
+                if any(existing_network.overlaps(n) for n in desired_networks):
+                    raise ValueError('Allowed Address overlaps an existing WireGuard peer on this interface.')
+        comment = payload['comment']
+        def getter():
+            current = adapter.get_wireguard_peers()
+            if not isinstance(current, list): raise RuntimeError('RouterOS returned an unexpected WireGuard peer list.')
+            return [x for x in current if isinstance(x, dict) and x.get('comment') == comment]
+        before = getter()
+        if before: raise ValueError('A WireGuard peer with this AHM rule name already exists.')
+        setter = lambda: adapter.add_wireguard_peer(interface, public_key, allowed_address, keepalive, endpoint_address, endpoint_port, name)
+        return payload, before, payload, getter, setter, payload, 'Adds one peer to an existing WireGuard interface only. It does not create interface IPs, routes, firewall allowances, NAT or a client configuration. Keep the peer private key on the remote device; only its public key is sent here.'
     if operation == 'add_simple_queue':
         name = adapter._validate_comment_name(data.get('name'))
         ip = adapter._validate_lan_ipv4(data.get('target_ip'), 'QoS target')
