@@ -822,6 +822,40 @@ HARDWARE_PROFILES = {
         "source_name": "TOTOLINK A3002RU official specifications",
         "source_url": "https://m.totolink.net/portal/article/index/id/114/cid/18.html"
     },
+    "4g09": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Tenda",
+        "hardware_revision_note": "4G09 AC1200 LTE Cat 6; LTE bands are region-specific.",
+        "specs": {
+            "cellular": "LTE Cat 6, up to 300 Mbps downlink and 50 Mbps uplink",
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac/b/g/n)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300,"5GHz":867},
+            "ethernet": "1x Gigabit LAN/WAN + 1x Gigabit LAN",
+            "sim": "2FF SIM card slot",
+            "cellular_bands": "FDD-LTE B1/B3/B5/B7/B8/B20/B28; TDD-LTE B38/B40/B41 (regional band combinations)",
+            "antennas": "2 detachable 4G/3G antennas + 2 internal Wi-Fi antennas",
+            "other": ["Auto APN","SMS/USSD","wired WAN failover"]
+        },
+        "source_name": "Tenda 4G09 official datasheet",
+        "source_url": "https://www.tendacn.com/prod/api/download/3588"
+    },
+    "mb110-4g": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "MERCUSYS",
+        "hardware_revision_note": "MB110-4G V1/V2/V2.20 variants exist; regional LTE bands differ. Profile summarizes manufacturer-listed common specifications.",
+        "specs": {
+            "cellular": "LTE Cat 4, up to 150 Mbps downlink and 50 Mbps uplink",
+            "wifi_standard": "Wi-Fi 4 (802.11b/g/n), 2.4 GHz",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300},
+            "ethernet": "1x 10/100 LAN/WAN + 1x 10/100 LAN",
+            "sim": "Nano SIM",
+            "max_wifi_clients": 32,
+            "cellular_bands": "EU and UN versions have different LTE/UMTS bands; check the regional label",
+            "other": ["DHCP server and address reservation","IPv4/IPv6","SPI firewall","OpenVPN/L2TP/PPTP features listed by manufacturer"]
+        },
+        "source_name": "MERCUSYS MB110-4G official product specifications",
+        "source_url": "https://www.mercusys.com/en/product/5g-4g-router/mb110-4g/v2.20/"
+    },
 }
 
 
