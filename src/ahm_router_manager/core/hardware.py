@@ -955,6 +955,40 @@ HARDWARE_PROFILES = {
         "source_name": "NETIS WF2780 official product specifications",
         "source_url": "https://www.netis-systems.com/products/WF2780.html"
     },
+    "b612": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Huawei",
+        "hardware_revision_note": "Profile is for Huawei B612s-25d product-description revision 02; other B612 suffixes may differ.",
+        "specs": {
+            "cellular": "LTE FDD up to 300 Mbps downlink / 50 Mbps uplink; LTE TDD up to 210/10 Mbps",
+            "cellular_mimo": "4x4 MIMO on supported LTE bands",
+            "wifi_standard": "Wi-Fi 4 (802.11b/g/n), 2.4 GHz",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300},
+            "ethernet": "3x Ethernet LAN + 1x configurable LAN/WAN",
+            "sim": "Micro-SIM",
+            "phone": "1x RJ11; VoLTE/CS voice depends on variant and carrier",
+            "antennas": "2x external LTE antenna ports (SMA)"
+        },
+        "source_name": "Huawei B612s-25d official product description (Huawei proprietary document)",
+        "source_url": "https://cdn.rfwel.com/legwdi/techdocs/B612.pdf"
+    },
+    "b622": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Huawei / OEM CPE variant",
+        "hardware_revision_note": "Profile is for B622-335 product-description Issue 01 (2021); other B622 suffixes and operator firmware may differ.",
+        "specs": {
+            "cellular": "LTE Cat 6+, 3GPP Release 11; up to 400 Mbps downlink / 75 Mbps uplink (256QAM/64QAM conditions)",
+            "cellular_bands": "B1/B3/B7/B8/B20/B38/B40/B41/B42/B43; UMTS B1/B8",
+            "wifi_standard": "Dual-band 802.11b/g/n + 802.11a/n/ac/ax",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300,"5GHz":1200},
+            "mimo": {"2.4GHz":"2x2","5GHz":"2x2"},
+            "ethernet": "1x Gigabit LAN/WAN + 3x Gigabit LAN",
+            "max_wifi_clients": 64,
+            "vpn": ["L2TP client","PPTP client (optional)"]
+        },
+        "source_name": "B622-335 LTE CPE product description, Issue 01 (OEM document)",
+        "source_url": "https://mikrotech.co.za/wp-content/uploads/2022/08/HW-B622-335.pdf"
+    },
 }
 
 
