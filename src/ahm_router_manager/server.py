@@ -25,7 +25,7 @@ MODEL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,100}$")
 PROTOCOLS = {
     "mikrotik": {"name": "MikroTik RouterOS REST",
                  "operations": ("system_resource", "interfaces", "ip_addresses"),
-                 "write_operations": ("set_identity", "set_dns")},
+                 "write_operations": ("set_identity", "set_dns", "add_port_forward", "add_simple_queue", "add_dhcp_reservation")},
     "openwrt": {"name": "OpenWrt ubus",
                 "operations": ("system_board", "system_info", "network_interfaces"),
                 "write_operations": ("set_wifi", "set_dhcp_range")},
@@ -45,14 +45,14 @@ LIVE_CAPABILITY_DOMAINS = {
     "guest_wifi": {"status": "simulator_only", "protocols": {}},
     "lan": {"status": "simulator_only", "protocols": {}},
     "wan": {"status": "simulator_only", "protocols": {}},
-    "dhcp": {"status": "partial", "protocols": {"openwrt": ["set_dhcp_range"]}},
+    "dhcp": {"status": "partial", "protocols": {"openwrt": ["set_dhcp_range"], "mikrotik": ["add_dhcp_reservation"]}},
     "cellular_apn": {"status": "simulator_only", "protocols": {}},
     "ipv6": {"status": "simulator_only", "protocols": {}},
     "firewall": {"status": "simulator_only", "protocols": {}},
-    "nat_port_forwarding": {"status": "simulator_only", "protocols": {}},
+    "nat_port_forwarding": {"status": "partial", "protocols": {"mikrotik": ["add_port_forward"]}},
     "client_access": {"status": "simulator_only", "protocols": {}},
     "parental_controls": {"status": "simulator_only", "protocols": {}},
-    "qos": {"status": "simulator_only", "protocols": {}},
+    "qos": {"status": "partial", "protocols": {"mikrotik": ["add_simple_queue"]}},
     "vpn": {"status": "simulator_only", "protocols": {}},
     "mesh": {"status": "simulator_only", "protocols": {}},
     "backup_restore": {"status": "not_implemented", "protocols": {}},
@@ -184,6 +184,70 @@ def _openwrt_write_snapshot(adapter, operation: str, data: dict):
     raise ValueError("Unsupported OpenWrt write operation.")
 
 
+def _mikrotik_write_spec(adapter, operation: str, data: dict):
+    if operation == 'set_identity':
+        value = data.get('name')
+        adapter._validate_identity(value)
+        payload = {'name': value}
+        return payload, adapter.get_identity(), {'name': value}, adapter.get_identity, lambda: adapter.set_identity(value), {'name': value}, 'Router identity changes are immediate; keep local access.'
+    if operation == 'set_dns':
+        value = adapter._validate_dns(data.get('servers'))
+        payload = {'servers': value}
+        return payload, adapter.get_dns(), {'servers': value}, adapter.get_dns, lambda: adapter.set_dns(value), {'servers': value}, 'DNS changes can affect name resolution for every client.'
+    if operation == 'add_port_forward':
+        name = adapter._validate_comment_name(data.get('name'))
+        protocol = data.get('protocol')
+        if not isinstance(protocol, str) or protocol.lower() not in ('tcp', 'udp'): raise ValueError('Port-forward protocol must be TCP or UDP.')
+        protocol = protocol.lower()
+        external = adapter._validate_port(data.get('external_port'), 'External port')
+        internal = adapter._validate_port(data.get('internal_port'), 'Internal port')
+        ip = adapter._validate_lan_ipv4(data.get('internal_ip'))
+        comment = 'AHM-RM:PF:' + name
+        expected = {'chain':'dstnat','action':'dst-nat','protocol':protocol,'dst-port':str(external),'in-interface-list':'WAN','to-addresses':ip,'to-ports':str(internal),'comment':comment}
+        def getter():
+            rules = adapter.get_nat_rules()
+            if not isinstance(rules, list): raise RuntimeError('RouterOS returned an unexpected NAT rule list.')
+            return [r for r in rules if isinstance(r, dict) and r.get('comment') == comment]
+        before = getter()
+        if before: raise ValueError('A port-forward rule with this AHM rule name already exists.')
+        payload = {'name':name,'protocol':protocol,'external_port':external,'internal_ip':ip,'internal_port':internal}
+        return payload, before, expected, getter, lambda: adapter.add_port_forward(**payload), expected, 'WARNING: this opens a port to the internet. Forward only an updated service protected by authentication and encryption; never expose router administration.'
+    if operation == 'add_simple_queue':
+        name = adapter._validate_comment_name(data.get('name'))
+        ip = adapter._validate_lan_ipv4(data.get('target_ip'), 'QoS target')
+        try: up, down = int(data.get('upload_mbps')), int(data.get('download_mbps'))
+        except (TypeError, ValueError): raise ValueError('QoS rates must be integer Mbps values.') from None
+        if not 1 <= up <= 1000 or not 1 <= down <= 1000: raise ValueError('QoS upload and download limits must be 1–1000 Mbps.')
+        comment = 'AHM-RM:QOS:' + name
+        expected = {'name':'AHM-'+name,'target':ip+'/32','max-limit':str(up)+'M/'+str(down)+'M','comment':comment}
+        def getter():
+            queues = adapter.get_simple_queues()
+            if not isinstance(queues, list): raise RuntimeError('RouterOS returned an unexpected simple queue list.')
+            return [q for q in queues if isinstance(q, dict) and q.get('comment') == comment]
+        before = getter()
+        if before: raise ValueError('A QoS queue with this AHM rule name already exists.')
+        payload = {'name':name,'target_ip':ip,'upload_mbps':up,'download_mbps':down}
+        return payload, before, expected, getter, lambda: adapter.add_simple_queue(**payload), expected, 'Simple queues may not limit FastTracked traffic. Review the router FastTrack rules and queue order.'
+    if operation == 'add_dhcp_reservation':
+        name = adapter._validate_comment_name(data.get('name'))
+        mac = data.get('mac_address')
+        if not isinstance(mac, str) or not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', mac): raise ValueError('A valid six-octet MAC address is required.')
+        mac = mac.upper()
+        ip = adapter._validate_lan_ipv4(data.get('address'), 'Reserved address')
+        dhcp_server = data.get('server')
+        if not isinstance(dhcp_server, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,31}', dhcp_server): raise ValueError('A valid existing DHCP server name is required.')
+        comment = 'AHM-RM:DHCP:' + name
+        def getter():
+            leases = adapter.get_dhcp_leases()
+            if not isinstance(leases, list): raise RuntimeError('RouterOS returned an unexpected DHCP lease list.')
+            return [x for x in leases if isinstance(x, dict) and (x.get('comment') == comment or str(x.get('mac-address','')).upper() == mac or x.get('address') == ip)]
+        before = getter()
+        if before: raise ValueError('A DHCP lease already uses this MAC address, IP address, or AHM rule name.')
+        expected = {'address':ip,'mac-address':mac,'server':dhcp_server,'comment':comment}
+        payload = {'name':name,'mac_address':mac,'address':ip,'server':dhcp_server}
+        return payload, before, expected, getter, lambda: adapter.add_dhcp_reservation(**payload), expected, 'RouterOS does not probe static reservation addresses for conflicts. Verify the address is unused and belongs to the intended LAN.'
+    raise ValueError('Unsupported RouterOS operation.')
+
 def _protocol_plan(driver: str, data: dict):
     if driver == "openwrt":
         host, user, password = data.get("host", ""), data.get("username", ""), data.get("password", "")
@@ -220,19 +284,12 @@ def _protocol_plan(driver: str, data: dict):
         raise ValueError("Verified HTTPS and a valid port are mandatory.")
     op = data.get("operation")
     adapter = MikroTikRouterOSAdapter(host,user,password,port=port,verify_tls=True)
-    if op == "set_identity":
-        value=data.get("name"); adapter._validate_identity(value)
-        payload={"name":value}; before=adapter.get_identity(); after={"name":value}
-    elif op == "set_dns":
-        value=adapter._validate_dns(data.get("servers"))
-        payload={"servers":value}; before=adapter.get_dns(); after={"servers":value}
-    else:
-        raise ValueError("Unsupported RouterOS operation.")
+    payload,before,after,getter,setter,expected,warning = _mikrotik_write_spec(adapter,op,data)
     from ahm_router_manager.core.write_safety import issue
     token=issue(driver,host,port,op,payload,before)
     return {"ok":True,"plan_token":token,"expires_in_seconds":90,
             "target":host,"operation":op,"before":before,"after":after,
-            "warning":"Model and firmware are not physically certified. Keep an independent backup."}
+            "warning":warning + " Exact model and firmware remain unverified."}
 
 
 def _protocol_commit(driver: str, data: dict):
@@ -289,14 +346,7 @@ def _protocol_commit(driver: str, data: dict):
         raise ValueError("Verified HTTPS and a valid port are mandatory.")
     op=data.get("operation")
     adapter=MikroTikRouterOSAdapter(host,user,password,port=port,verify_tls=True)
-    if op=="set_identity":
-        payload={"name":data.get("name")}; adapter._validate_identity(payload["name"])
-        getter=adapter.get_identity; setter=lambda:adapter.set_identity(payload["name"])
-    elif op=="set_dns":
-        payload={"servers":adapter._validate_dns(data.get("servers"))}
-        getter=adapter.get_dns; setter=lambda:adapter.set_dns(payload["servers"])
-    else:
-        raise ValueError("Unsupported RouterOS operation.")
+    payload,before,after,getter,setter,expected,warning=_mikrotik_write_spec(adapter,op,data)
     from ahm_router_manager.core.write_safety import consume, record
     plan=consume(data.get("plan_token",""),driver,host,port,op,payload)
     if getter() != plan["before"]:
@@ -304,9 +354,13 @@ def _protocol_commit(driver: str, data: dict):
         raise ValueError("Router state changed since preview. No change was sent; preview again.")
     try:
         result=setter()
-        current=result.get("current") if isinstance(result,dict) else None
-        expected={"name":payload["name"]} if op=="set_identity" else {"servers":payload["servers"]}
-        if not isinstance(current,dict) or any(str(current.get(k,"")) != str(v) for k,v in expected.items()):
+        current=getter()
+        if isinstance(expected,dict):
+            matches = current if isinstance(current,list) else [current]
+            verified = any(isinstance(item,dict) and all(str(item.get(k,"")) == str(v) for k,v in expected.items()) for item in matches)
+        else:
+            verified = current == expected
+        if not verified:
             record(driver,op,host,"verification-failed")
             raise RuntimeError("RouterOS read-back did not match the preview.")
     except Exception:
@@ -314,6 +368,7 @@ def _protocol_commit(driver: str, data: dict):
         raise
     record(driver,op,host,"applied-and-read-back")
     return {"ok":True,"driver":driver,"operation":op,"result":result,
+            "read_back":current if op in ("set_identity","set_dns") else expected,
             "hardware_verified":False,"note":"Read-back succeeded; model/firmware remain unverified."}
 
 
