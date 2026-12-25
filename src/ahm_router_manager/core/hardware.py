@@ -450,29 +450,6 @@ HARDWARE_PROFILES = {
         "source_name": "Linksys MR7500 official support specifications",
         "source_url": "https://support.linksys.com/kb/article/8033-kr/",
     },
-}
-
-
-def get_hardware_profile(model_id: str) -> dict:
-    profile = HARDWARE_PROFILES.get(model_id)
-    if profile is None:
-        return {
-            "model_id": model_id,
-            "status": "not_researched",
-            "manufacturer_specs_found": False,
-            "hardware_verified": False,
-            "specs": {},
-            "source_name": None,
-            "source_url": None,
-            "note": "No verified manufacturer specification has been added to this catalog record yet.",
-        }
-    return {
-        "model_id": model_id,
-        **profile,
-        "manufacturer_specs_found": True,
-        "hardware_verified": False,
-        "note": "Manufacturer-published model-level specifications; verify regional SKU, hardware revision and label on the actual device.",
-    
     "dwr-953": {
         "status": "manufacturer_specs_found",
         "manufacturer": "D-Link",
@@ -509,6 +486,30 @@ def get_hardware_profile(model_id: str) -> dict:
         "source_name": "ZTE corporate announcement for MF286C/MF286R family",
         "source_url": "https://companies.mybroadband.co.za/zte/2021/03/24/zte-lte-router-mf286-series-support-irdetos-trusted-home-solution/"
     },
+}
+
+
+def get_hardware_profile(model_id: str) -> dict:
+    profile = HARDWARE_PROFILES.get(model_id)
+    if profile is None:
+        return {
+            "model_id": model_id,
+            "status": "not_researched",
+            "manufacturer_specs_found": False,
+            "hardware_verified": False,
+            "specs": {},
+            "source_name": None,
+            "source_url": None,
+            "note": "No verified manufacturer specification has been added to this catalog record yet.",
+        }
+    return {
+        "model_id": model_id,
+        **profile,
+        "manufacturer_specs_found": True,
+        "hardware_verified": False,
+        "note": "Manufacturer-published model-level specifications; verify regional SKU, hardware revision and label on the actual device.",
+    
+
 }
 
 
