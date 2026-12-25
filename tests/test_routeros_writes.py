@@ -28,7 +28,7 @@ class RouterOSWriteTests(unittest.TestCase):
     def test_plan_and_commit_reject_stale_state(self):
         a=self.make_adapter()
         with patch("ahm_router_manager.server.MikroTikRouterOSAdapter",return_value=a):
-            with patch.object(a,"get_identity",side_effect=[{"name":"old"},{"name":"changed"}]):
+            with patch.object(a,"get_identity",side_effect=[{"name":"old"},{"name":"old"},{"name":"changed"}]):
                 preview=_protocol_plan("mikrotik",{"host":"192.168.1.1","port":443,"username":"ahm","password":"secret","verify_tls":True,"operation":"set_identity","name":"new"})
                 with self.assertRaisesRegex(ValueError,"changed since preview"):
                     _protocol_commit("mikrotik",{"host":"192.168.1.1","port":443,"username":"ahm","password":"secret","verify_tls":True,"operation":"set_identity","name":"new","plan_token":preview["plan_token"],"confirm":True})
