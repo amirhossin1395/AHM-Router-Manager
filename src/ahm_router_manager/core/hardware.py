@@ -1111,6 +1111,102 @@ HARDWARE_PROFILES = {
         "source_name": "ARRIS SURFboard G36 official product specifications",
         "source_url": "https://arris.my.salesforce-sites.com/consumers/ConsumerProductDetail?c=SURFboard+Gateways&p=a0h4Q00000ZuW2ZQAV&pageIdentifier=specs"
     },
+    "fritzbox-6850-5g": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "AVM",
+        "hardware_revision_note": "FRITZ!Box 6850 5G; distinguish the 5G model from the 6850 LTE and 6860 5G.",
+        "specs": {
+            "cellular": "5G NR 3GPP Release 16; LTE Advanced Pro Cat 20; UMTS/HSPA+",
+            "cellular_peak_mbps": {"5G_downlink": 1300, "5G_uplink": 600, "LTE_downlink": 1300, "LTE_uplink": 211},
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac) and Wi-Fi 4 (802.11n)",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 400, "5GHz": 866},
+            "ethernet": "4x Gigabit LAN",
+            "usb": "1x USB 3.0",
+            "sim": "Mini-SIM",
+            "vpn": ["WireGuard", "IPsec"]
+        },
+        "source_name": "AVM FRITZ!Box 6850 5G official technical specifications",
+        "source_url": "https://fritz.com/en/products/fritz-box-6850-5g-20003180"
+    },
+    "ac10u": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Tenda",
+        "hardware_revision_note": "AC10U AC1200 variant; do not merge with AC10U V2 or similarly named regional revisions without checking the label.",
+        "specs": {
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac Wave 2)",
+            "wifi_class": "AC1200",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 300, "5GHz": 867},
+            "ethernet": "1x Gigabit WAN + 3x Gigabit LAN",
+            "usb": "1x USB 2.0",
+            "antennas": "4x external dual-band antennas",
+            "cpu": "1GHz CPU (model not specified in cited datasheet)",
+            "features": ["MU-MIMO", "Beamforming", "VPN client/server"]
+        },
+        "source_name": "Tenda AC10U official datasheet",
+        "source_url": "https://www.tenda.cz/sites/Upload/AC10U/AC10U_DS.pdf"
+    },
+    "airport-express-a1392": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Apple",
+        "hardware_revision_note": "AirPort Express 802.11n (2nd Generation), model A1392.",
+        "specs": {
+            "wifi_standard": "Dual-band 802.11a/b/g/n",
+            "wifi_bands": ["2.4GHz", "5GHz"],
+            "ethernet": "1x 10/100BASE-T WAN + 1x 10/100BASE-T LAN",
+            "usb": "1x USB 2.0 printer port",
+            "audio": "3.5mm analog/optical digital audio output",
+            "network_features": ["NAT", "DHCP", "PPPoE", "IPv6", "NAT firewall"]
+        },
+        "source_name": "Apple AirPort Express 802.11n (2nd Generation) technical specifications",
+        "source_url": "https://support.apple.com/en-ae/112421"
+    },
+    "airport-time-capsule-a1470": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Apple",
+        "hardware_revision_note": "AirPort Time Capsule 802.11ac tower model A1470; internal storage capacity varies by SKU (2TB or 3TB).",
+        "specs": {
+            "wifi_standard": "Dual-band 802.11a/b/g/n/ac",
+            "wifi_bands": ["2.4GHz", "5GHz"],
+            "antennas": "Six-element beamforming antenna array",
+            "ethernet": "1x Gigabit WAN + 3x Gigabit LAN",
+            "usb": "1x USB 2.0",
+            "storage": ["2TB HDD", "3TB HDD"],
+            "network_features": ["NAT", "DHCP", "PPPoE", "IPv6", "NAT firewall"]
+        },
+        "source_name": "Apple AirPort Time Capsule 802.11ac technical specifications",
+        "source_url": "https://support.apple.com/en-mt/112420"
+    },
+    "g36": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "ARRIS / SURFboard",
+        "hardware_revision_note": "SURFboard G36 DOCSIS 3.1 cable gateway; provider compatibility is region-specific.",
+        "specs": {
+            "modem": "DOCSIS 3.1 cable modem",
+            "wifi_standard": "Dual-concurrent Wi-Fi 6 (802.11ax)",
+            "wifi_class": "AX3000",
+            "ethernet": "1x 2.5GbE + 4x Gigabit Ethernet",
+            "docsis_channels": {"DOCSIS_3_0": "32 downstream x 8 upstream", "DOCSIS_3_1": "2 downstream x 2 upstream OFDM"},
+            "provider_compatibility": "Major US cable providers; verify ISP qualification before use"
+        },
+        "source_name": "SURFboard G36 official product specifications",
+        "source_url": "https://www.surfboard.com/products/cable-modems-with-wifi/g36/"
+    },
+    "n4": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "NETIS",
+        "hardware_revision_note": "NETIS N4 AC1200; cited manufacturer page lists hardware package N4 v3. Confirm exact hardware revision.",
+        "specs": {
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac)",
+            "wifi_class": "AC1200",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 300, "5GHz": 867},
+            "ethernet": "1x 10/100 WAN + 2x 10/100 LAN",
+            "antennas": "4x external 5dBi antennas",
+            "wireless_modes": ["AP", "Repeater", "WISP", "Client"],
+            "features": ["Multi-SSID", "Bandwidth control", "Access control", "VPN pass-through"]
+        },
+        "source_name": "NETIS N4 official product specification page",
+        "source_url": "https://www.netisru.com/products/N4.html"
+    },
 }
 
 
