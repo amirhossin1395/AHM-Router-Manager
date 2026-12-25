@@ -631,6 +631,38 @@ HARDWARE_PROFILES = {
         "source_url": "https://www.cisco.com/c/en/us/products/collateral/routers/rv160-vpn-router/datasheet-c78-741410.html"
     },
 
+    "wifi-beacon-g6": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Nokia",
+        "hardware_revision_note": "Nokia WiFi Beacon 6; ISP-supplied variants and firmware can differ.",
+        "specs": {
+            "wifi_class": "AX4200",
+            "wifi_standard": "Tri-band Wi-Fi 6 (802.11ax)",
+            "mimo": {"2.4GHz":"2x2","5.2GHz":"2x2","5.8GHz":"4x4"},
+            "ethernet": "1x Gigabit WAN + 2x Gigabit LAN",
+            "mesh": "Nokia WiFi mesh; up to 6 units in one network",
+            "coverage": "Up to 185 m² per unit (manufacturer claim)"
+        },
+        "source_name": "Nokia WiFi Beacon 6 official specifications",
+        "source_url": "https://www.nokia.com/broadband-access/in-home-connectivity/home-wi-fi/wi-fi-beacon-6/"
+    },
+    "orbi-rbk752": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "NETGEAR",
+        "hardware_revision_note": "RBK752 is a kit containing RBR750 router and RBS750 satellite; specifications describe both units.",
+        "specs": {
+            "wifi_class": "AX4200",
+            "wifi_standard": "Tri-band Wi-Fi 6 (802.11ax)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":600,"5GHz_primary":1200,"5GHz_backhaul":2400},
+            "cpu": "Quad-core 1.4 GHz (router and satellite)",
+            "ram_mb": 1024,
+            "flash_mb": 512,
+            "ethernet": "Router: 1x Gigabit WAN + 3x Gigabit LAN; satellite: 2x Gigabit LAN",
+            "mesh": "Dedicated tri-band wireless backhaul"
+        },
+        "source_name": "NETGEAR Orbi RBK752 official datasheet",
+        "source_url": "https://www.downloads.netgear.com/files/GDC/RBK752/RBK752_DS.pdf"
+    },
 }
 
 
