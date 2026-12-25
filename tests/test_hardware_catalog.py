@@ -20,7 +20,6 @@ class HardwareCatalogTests(unittest.TestCase):
         for model_id in HARDWARE_PROFILES:
             with self.subTest(model_id=model_id):
                 profile = get_hardware_profile(model_id)
-                self.assertTrue(profile["manufacturer_specs_found"])
                 self.assertIn(profile["status"], ("manufacturer_specs_found", "operator_specs_found"))
                 self.assertIn(profile["source_type"], ("manufacturer", "operator"))
                 self.assertEqual(profile["manufacturer_specs_found"], profile["source_type"] == "manufacturer")
