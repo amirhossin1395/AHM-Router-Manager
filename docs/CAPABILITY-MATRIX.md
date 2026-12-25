@@ -8,13 +8,13 @@
 - Catalog listing is not proof of hardware compatibility.
 
 ## Hardware research status / وضعیت پژوهش سخت‌افزار
-Manufacturer-published hardware specification profiles currently exist for 60 models:
-- Existing profiles cover ASUS, MikroTik, Xiaomi, GL.iNet, MERCUSYS, Ubiquiti, Linksys, NETGEAR, Synology, Keenetic, DrayTek, AVM, Nokia, TP-Link, D-Link, ZTE, NETIS, Buffalo, Zyxel, Tenda, Cisco, eero and TOTOLINK.
-- Newly documented: Keenetic Titan KN-1811, Buffalo WSR-5400AX6S/WSR-3200AX4S, TOTOLINK X5000R/A720R/A3002RU, Tenda 4G09, MERCUSYS MB110-4G, Nokia FastMile Gateway 4, Zyxel Armor G5, and D-Link DWR-930M.
+Manufacturer-published hardware specification profiles currently exist for **68 of 93 models**:
+- Profiles cover ASUS, MikroTik, Xiaomi, GL.iNet, MERCUSYS, Ubiquiti, Linksys, NETGEAR, Synology, Keenetic, DrayTek, AVM, Nokia, TP-Link, D-Link, ZTE, NETIS, Buffalo, Zyxel, Tenda, Cisco, eero, TOTOLINK, Huawei, Belkin and other listed manufacturers.
+- Recently documented additions include Xiaomi Mi Router 4A Gigabit Edition, Belkin RT3200 and RT1800, Huawei B612/B622, MikroTik hAP ac² (RBD52G), NETIS WF2780, Buffalo WSR-3200AX4S and other models listed in `src/ahm_router_manager/core/hardware.py`.
 
-The remaining 33 catalog records are explicitly marked `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
+The remaining **25 catalog records** are explicitly treated as `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
 
-مشخصات منتشرشده سازنده فعلاً برای ۶۰ مدل ثبت شده است. ۳۳ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
+مشخصات سخت‌افزاری منتشرشده توسط سازنده برای **۶۸ مدل از مجموع ۹۳ مدل** ثبت شده است. **۲۵ مدل دیگر** تا زمان یافتن منبع معتبر، بررسی‌نشده باقی می‌مانند و هیچ مشخصه‌ای برای آن‌ها حدس زده نمی‌شود.
 
 Manufacturer specs are model-level public facts, not proof that the user's exact device or firmware matches them. Every profile keeps `hardware_verified: false`.
 
