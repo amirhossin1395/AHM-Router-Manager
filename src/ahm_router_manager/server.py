@@ -354,7 +354,7 @@ def _protocol_commit(driver: str, data: dict):
         raise ValueError("Router state changed since preview. No change was sent; preview again.")
     try:
         result=setter()
-        current=getter()
+        current=result.get("current") if op in ("set_identity","set_dns") and isinstance(result,dict) else getter()
         if isinstance(expected,dict):
             matches = current if isinstance(current,list) else [current]
             verified = any(isinstance(item,dict) and all(str(item.get(k,"")) == str(v) for k,v in expected.items()) for item in matches)

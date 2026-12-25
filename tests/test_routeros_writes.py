@@ -35,7 +35,7 @@ class RouterOSWriteTests(unittest.TestCase):
     def test_plan_and_commit_apply_after_confirm_and_verify(self):
         a=self.make_adapter()
         with patch("ahm_router_manager.server.MikroTikRouterOSAdapter",return_value=a):
-            with patch.object(a,"get_identity",side_effect=[{"name":"old"},{"name":"old"},{"name":"old"},{"name":"new"}]):
+            with patch.object(a,"get_identity",side_effect=[{"name":"old"},{"name":"old"},{"name":"old"},{"name":"old"},{"name":"new"}]):
                 with patch.object(a,"_request",return_value=[]) as req:
                     data={"host":"192.168.1.1","port":443,"username":"ahm","password":"secret","verify_tls":True,"operation":"set_identity","name":"new"}
                     preview=_protocol_plan("mikrotik",data)
