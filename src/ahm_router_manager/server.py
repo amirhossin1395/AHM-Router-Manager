@@ -137,10 +137,9 @@ def _read_json_body(headers, stream, limit: int):
 
 def _openwrt_write_snapshot(adapter, operation: str, data: dict):
     import re
-    section = data.get('section', '')
-    if not isinstance(section, str) or not re.fullmatch(r'[A-Za-z0-9_]{1,32}', section):
-        raise ValueError('A valid existing OpenWrt UCI section name is required.')
     if operation == 'set_wifi':
+        section = data.get('section', '')
+        if not isinstance(section, str) or not re.fullmatch(r'[A-Za-z0-9_]{1,32}', section): raise ValueError('A valid existing OpenWrt Wi-Fi UCI section name is required.')
         package = 'wireless'
         values = adapter.get_uci_config(package)
         sections = values.get('values') if isinstance(values, dict) else None
@@ -159,6 +158,7 @@ def _openwrt_write_snapshot(adapter, operation: str, data: dict):
         after = {'ssid': ssid, 'key': key, 'encryption': encryption}
         return package, section, before, after, {'ssid': ssid, 'key': key}
     if operation == 'set_dhcp_range':
+        section = data.get('section', 'lan')
         if section != 'lan': raise ValueError('Only the existing OpenWrt DHCP section named lan is supported.')
         package = 'dhcp'; values = adapter.get_uci_config(package)
         sections = values.get('values') if isinstance(values, dict) else None
@@ -176,7 +176,7 @@ def _openwrt_write_snapshot(adapter, operation: str, data: dict):
         after = {'start': str(start), 'limit': str(limit), 'leasetime': lease}
         return package, section, before, after, after
     if operation in ('add_firewall_block', 'add_port_forward', 'add_dhcp_reservation'):
-        if not isinstance(data.get('name'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,23}', data['name']):
+        if not isinstance(data.get('name'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,19}', data['name']):
             raise ValueError('Rule name must be 1–24 letters, digits, underscores or hyphens.')
         values = adapter.get_uci_config('firewall' if operation in ('add_firewall_block', 'add_port_forward') else 'dhcp')
         sections = values.get('values') if isinstance(values, dict) else None
@@ -217,7 +217,7 @@ def _openwrt_write_snapshot(adapter, operation: str, data: dict):
             mac=data.get('mac_address'); ip=data.get('address')
             if not isinstance(mac,str) or not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',mac): raise ValueError('A valid six-octet MAC address is required.')
             try: address=ipaddress.ip_address(ip)
-            except ValueError: raise ValueError('A valid private IPv4 reservation address is required.') from None
+            except (TypeError, ValueError): raise ValueError('A valid private IPv4 reservation address is required.') from None
             if not isinstance(address,ipaddress.IPv4Address) or not address.is_private or address.is_loopback or address.is_link_local: raise ValueError('A valid private IPv4 reservation address is required.')
             package='dhcp'; values=adapter.get_uci_config(package); sections=values.get('values',{})
             conflicts=[v for v in sections.values() if isinstance(v,dict) and v.get('.type')=='host' and (str(v.get('mac','')).upper()==mac.upper() or v.get('ip')==str(address))]
@@ -417,12 +417,21 @@ def _protocol_commit(driver: str, data: dict):
             record(driver, operation, host, "rejected-stale-state")
             raise ValueError("Router state changed since preview. No change was applied; preview again.")
         try:
-            adapter.set_uci_config(package, section, payload)
+            if operation in ("add_firewall_block", "add_port_forward", "add_dhcp_reservation"):
+                adapter.add_uci_section(package, payload["section_type"], section, payload["values"])
+            else:
+                adapter.set_uci_config(package, section, payload)
             adapter.apply_uci(timeout=90, rollback=True)
             config_after = adapter.get_uci_config(package)
             check_values = config_after.get("values", {}).get(section, {})
-            fields = ("ssid", "key") if operation == "set_wifi" else ("start", "limit", "leasetime")
-            if any(str(check_values.get(k, "")) != str(after[k]) for k in fields):
+            if operation in ("set_wifi", "set_dhcp_range"):
+                fields = ("ssid", "key") if operation == "set_wifi" else ("start", "limit", "leasetime")
+                verified = all(str(check_values.get(k, "")) == str(after[k]) for k in fields)
+            else:
+                verified = check_values.get(".type") == payload["section_type"] and all(
+                    str(check_values.get(k, "")) == str(v) for k, v in payload["values"].items()
+                )
+            if not verified:
                 record(driver, operation, host, "verification-failed-rollback-pending")
                 raise RuntimeError("OpenWrt read-back did not match the preview. Automatic rollback remains enabled.")
             adapter.confirm_uci()
