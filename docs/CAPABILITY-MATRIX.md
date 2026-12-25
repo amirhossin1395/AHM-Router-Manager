@@ -8,13 +8,21 @@
 - Catalog listing is not proof of hardware compatibility.
 
 ## Hardware research status / وضعیت پژوهش سخت‌افزار
-Manufacturer-published hardware specification profiles currently exist for **68 of 93 models**:
-- Profiles cover ASUS, MikroTik, Xiaomi, GL.iNet, MERCUSYS, Ubiquiti, Linksys, NETGEAR, Synology, Keenetic, DrayTek, AVM, Nokia, TP-Link, D-Link, ZTE, NETIS, Buffalo, Zyxel, Tenda, Cisco, eero, TOTOLINK, Huawei, Belkin and other listed manufacturers.
-- Recently documented additions include Xiaomi Mi Router 4A Gigabit Edition, Belkin RT3200 and RT1800, Huawei B612/B622, MikroTik hAP ac² (RBD52G), NETIS WF2780, Buffalo WSR-3200AX4S and other models listed in `src/ahm_router_manager/core/hardware.py`.
+Manufacturer-published hardware specification profiles currently exist for **78 of 93 models**:
+- Profiles cover ASUS, MikroTik, Xiaomi, GL.iNet, MERCUSYS, Ubiquiti, Linksys, NETGEAR, Synology, Keenetic, DrayTek, AVM, Nokia, TP-Link, D-Link, ZTE, NETIS, Buffalo, Zyxel, Tenda, Cisco, eero, TOTOLINK, Huawei, Belkin, Apple, ARRIS and Motorola.
+- Latest additions documented from manufacturer product pages or datasheets: AVM FRITZ!Box 6850 5G, Tenda AC10U, Apple AirPort Express A1392, Apple AirPort Time Capsule A1470, ARRIS SURFboard G36 and NETIS N4.
 
-The remaining **25 catalog records** are explicitly treated as `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
+The remaining **15 catalog records** are explicitly treated as `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
 
-مشخصات سخت‌افزاری منتشرشده توسط سازنده برای **۶۸ مدل از مجموع ۹۳ مدل** ثبت شده است. **۲۵ مدل دیگر** تا زمان یافتن منبع معتبر، بررسی‌نشده باقی می‌مانند و هیچ مشخصه‌ای برای آن‌ها حدس زده نمی‌شود.
+مشخصات سخت‌افزاری منتشرشده توسط سازنده برای **۷۸ مدل از مجموع ۹۳ مدل** ثبت شده است. **۱۵ مدل دیگر** تا زمان یافتن منبع معتبر، بررسی‌نشده باقی می‌مانند و هیچ مشخصه‌ای برای آن‌ها حدس زده نمی‌شود.
+
+### Sources for the latest profiles / منابع پروفایل‌های تازه
+- AVM FRITZ!Box 6850 5G: https://fritz.com/en/products/fritz-box-6850-5g-20003180
+- Tenda AC10U datasheet: https://www.tenda.cz/sites/Upload/AC10U/AC10U_DS.pdf
+- Apple AirPort Express A1392: https://support.apple.com/en-ae/112421
+- Apple AirPort Time Capsule A1470: https://support.apple.com/en-mt/112420
+- ARRIS SURFboard G36: https://www.surfboard.com/products/cable-modems-with-wifi/g36/
+- NETIS N4: https://www.netisru.com/products/N4.html
 
 Manufacturer specs are model-level public facts, not proof that the user's exact device or firmware matches them. Every profile keeps `hardware_verified: false`.
 
