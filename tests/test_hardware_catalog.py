@@ -16,7 +16,9 @@ class HardwareCatalogTests(unittest.TestCase):
         for model_id in ("rt-ax58u", "rt-ax86u", "rt-ax88u", "rb941-2nd",
                          "ax3000t", "gl-mt6000", "gl-axt1800", "mr70x",
                          "unifi-dream-router", "edgerouter-x", "mr7350", "nighthawk-mr6550",
-                         "rt6600ax", "wrx560", "rt2600ac", "hopper-kn-3811",\n                         "hero-4g-plus-kn-2311", "vigor-2865", "vigor-2927",\n                         "vigor-2765", "fritzbox-7590-ax", "fastmile-5g-gateway-3-2"):
+                         "rt6600ax", "wrx560", "rt2600ac", "hopper-kn-3811",
+                         "hero-4g-plus-kn-2311", "vigor-2865", "vigor-2927",
+                         "vigor-2765", "fritzbox-7590-ax", "fastmile-5g-gateway-3-2"):
             profile = get_hardware_profile(model_id)
             self.assertTrue(profile["manufacturer_specs_found"])
             self.assertTrue(profile["source_url"].startswith("https://"))
