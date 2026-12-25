@@ -9,7 +9,7 @@ AHM Router Manager is an open-source, local-first router management project by *
 - Simulator support is separate from physical-device compatibility.
 - Four protocol integrations: MikroTik RouterOS REST, OpenWrt ubus JSON-RPC, FRITZ!Box TR-064 discovery, and the UniFi Network integration API.
 - MikroTik live writes currently cover only router identity and DNS. OpenWrt, FRITZ!Box and UniFi writes are not implemented yet.
-- Manufacturer specification profiles researched for 30 models; 63 other catalog records are explicitly marked not researched.
+- Manufacturer specification profiles researched for 32 models; 61 other catalog records are explicitly marked not researched.
 - No physical router model/firmware combination has been certified by this project.
 
 ## Run
@@ -22,7 +22,7 @@ Open the local address printed by the application (default: `http://127.0.0.1:80
 
 ## Live protocol connections
 
-The protocol workspace supports live reads. The limited RouterOS write endpoint currently accepts only two allow-listed operations: system identity and DNS. It requires verified HTTPS and explicit confirmation. Do not treat other simulator controls as physical-device controls.
+The protocol workspace supports live reads. The limited RouterOS write flow currently accepts only two allow-listed operations: system identity and DNS. It requires verified HTTPS, a server-side 90-second single-use preview token, exact target/payload binding, stale-state re-read, separate confirmation, and post-write read-back. The old direct write endpoint is disabled. Do not treat other simulator controls as physical-device controls.
 
 - **MikroTik:** RouterOS v7 REST over HTTPS; dedicated least-privilege REST/API user.
 - **OpenWrt:** ubus JSON-RPC over HTTPS; current adapter is read-only.
@@ -49,8 +49,8 @@ No generic write operation is exposed. Never expose the management server to the
 - ۹۳ فایل ورودی آداپتور اختصاصی؛ بیشتر آن‌ها پروفایل کاتالوگ هستند، نه درایور اتصال زنده.
 - شبیه‌ساز از سازگاری سخت‌افزاری واقعی جداست.
 - چهار اتصال پروتکلی: MikroTik RouterOS REST، رابط ubus در OpenWrt، کشف TR-064 در FRITZ!Box و API رسمی UniFi Network.
-- نوشتن زنده در MikroTik فعلاً فقط تغییر نام روتر و DNS را پوشش می‌دهد. نوشتن برای OpenWrt، FRITZ!Box و UniFi هنوز پیاده‌سازی نشده است.
-- برای ۳۰ مدل، مشخصات منتشرشده سازنده گردآوری شده و ۶۳ مدل دیگر صریحاً «بررسی‌نشده» هستند.
+- نوشتن زنده در MikroTik فعلاً فقط تغییر نام روتر و DNS را پوشش می‌دهد و از پیش‌نمایش یک‌بارمصرف ۹۰ثانیه‌ای سمت سرور، تطبیق مقصد و داده، بررسی تغییرنکردن وضعیت، تأیید جداگانه و بازخوانی پس از اعمال استفاده می‌کند. نوشتن برای OpenWrt، FRITZ!Box و UniFi هنوز پیاده‌سازی نشده است.
+- برای ۳۲ مدل، مشخصات منتشرشده سازنده گردآوری شده و ۶۱ مدل دیگر صریحاً «بررسی‌نشده» هستند.
 - هیچ ترکیب مدل/نسخه Firmware مودم فیزیکی هنوز توسط این پروژه تأیید نشده است.
 
 ## اجرا

@@ -68,7 +68,7 @@ Unsupported domains must be disabled per device, not simulated as real operation
 - Read the resource before update, preserve required fields, validate response, then GET the resource again. Use API keys with minimum required permissions.
 - Do not assume the cloud Site Manager API and local Network application API expose identical write capabilities.
 
-## Delivery sequence / ترتیب تحویل
+## Implemented in current main / پیاده‌سازی‌شده در شاخه اصلی\n\n- RouterOS identity and DNS writes now use a server-side 90-second single-use preview token. The token binds driver, target, port, operation and normalized payload; it is consumed before device I/O.\n- Commit re-reads the exact pre-change state and rejects stale previews. The UI shows before/after values and asks for a separate confirmation.\n- After write, the adapter reads the changed setting back. A bounded metadata-only audit endpoint is available at `GET /api/audit`; secrets and tokens are excluded.\n- The legacy direct `/write` route is disabled.\n- Scope remains only the two existing MikroTik writes. No Wi-Fi/LAN/DHCP/firewall/NAT/VPN/QoS writes were added by this safety-core change.\n\n## Delivery sequence / ترتیب تحویل
 
 1. **Write safety core:** capability discovery, operation schemas, plan/preview/commit lifecycle, one-time confirmation token, stale-state detection, audit redaction, and tests.
 2. **Wi-Fi across supported adapters:** SSID, password, security, enable/disable, channel/band only when each adapter reports support. Verify after apply and warn about client disconnection.
