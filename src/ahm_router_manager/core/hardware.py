@@ -1209,23 +1209,7 @@ HARDWARE_PROFILES = {
         "source_name": "ARRIS NVG468MQ Ethernet Voice Gateway official datasheet",
         "source_url": "https://www.arris.com/globalassets/resources/data-sheets/nvg468mq.pdf"
     },
-    "vmg8825-t50": {
-        "status": "manufacturer_specs_found",
-        "manufacturer": "Zyxel",
-        "hardware_revision_note": "VMG8825-T50 VDSL2 gateway; ISP firmware and regional configurations can differ.",
-        "specs": {
-            "dsl": "VDSL2/ADSL2+ modem with Ethernet WAN fallback",
-            "wifi_standard": "Dual-band 802.11ac/n Wi-Fi",
-            "ethernet": "4x Gigabit Ethernet LAN + 1x Gigabit Ethernet WAN",
-            "dsl_port": "1x RJ11 DSL",
-            "usb": "1x USB 2.0 + 1x USB 3.0",
-            "voice": "2x RJ11 phone ports",
-            "mesh": "MPro Mesh supported extenders (firmware/operator dependent)",
-            "other": ["Parental control schedule","Wake-on-LAN","IPv4/IPv6"]
-        },
-        "source_name": "Zyxel VMG8825-T50 official user guide and device comparison table",
-        "source_url": "https://download.zyxel.com/VMG3625-T50B/user_guide/VMG3625-T50B_2.pdf"
-    },
+
     "sbg8300": {
         "status": "manufacturer_specs_found",
         "manufacturer": "ARRIS / SURFboard",
