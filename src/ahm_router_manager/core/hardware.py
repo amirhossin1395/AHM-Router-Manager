@@ -903,6 +903,40 @@ HARDWARE_PROFILES = {
         "source_name": "D-Link DWR-930M official product page and datasheet",
         "source_url": "https://www.dlink.com/middle-east/en/products/dwr-930m-4g-lte-mobile-router"
     },
+    "rbd52g": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "MikroTik",
+        "hardware_revision_note": "hAP ac² product code RBD52G-5HacD2HnD-TC; US and international radio frequency ranges differ.",
+        "specs": {
+            "cpu": "Qualcomm Atheros IPQ-4018, quad-core 488–896 MHz (auto)",
+            "ram_mb": 128,
+            "flash_mb": 16,
+            "wifi_class": "AC1200",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300,"5GHz":867},
+            "mimo": {"2.4GHz":"2x2","5GHz":"2x2"},
+            "ethernet": "5x Gigabit Ethernet",
+            "usb": "1x USB Type-A",
+            "poe": "Passive PoE-in (18–28V); DC jack 12–30V"
+        },
+        "source_name": "MikroTik hAP ac² official product specifications",
+        "source_url": "https://mikrotik.com/product/hap_ac2"
+    },
+    "airport-extreme-a1521": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Apple",
+        "hardware_revision_note": "AirPort Extreme 802.11ac tower, model A1521; this profile does not apply to older flat AirPort Extreme models.",
+        "specs": {
+            "wifi_standard": "Simultaneous dual-band 802.11a/b/g/n/ac",
+            "spatial_streams": "Six-element beamforming antenna array; 802.11ac 3-stream design",
+            "ethernet": "1x Gigabit WAN + 3x Gigabit LAN",
+            "usb": "1x USB 2.0 for printer or storage sharing",
+            "power": "Built-in power supply, 100–240V AC",
+            "max_users": 50,
+            "features": ["NAT","DHCP","PPPoE","IPv6","NAT firewall","VPN passthrough"]
+        },
+        "source_name": "Apple AirPort Extreme 802.11ac official technical specifications",
+        "source_url": "https://support.apple.com/en-gb/112419"
+    },
 }
 
 
