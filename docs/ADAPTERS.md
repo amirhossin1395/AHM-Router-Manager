@@ -81,3 +81,16 @@ Never mark a device verified because another device from the same vendor uses th
 5. Only after independent review, design any configuration-write feature with explicit user confirmation, rollback and backups.
 
 **AHMDEV · C-2026**
+
+
+## Configuration writes — limited and explicit | نوشتن تنظیمات — محدود و شفاف
+
+The first live write implementation is RouterOS-only and currently supports:
+- Set system identity (router name).
+- Set DNS resolver addresses (1–4 IPv4/IPv6 addresses).
+
+Each operation reads the previous state, sends one documented RouterOS REST command, then reads the state again. The API requires an explicit confirmation flag and verified HTTPS. It does not expose arbitrary RouterOS console commands or generic URL/path writes.
+
+OpenWrt, FRITZ!Box and UniFi remain read-only in this release. Their write paths require separate vendor-specific implementation, ACL/service discovery, per-firmware capability checks and rollback behavior. The dashboard must not report a write as successful for those protocols. Wi-Fi, LAN, DHCP, firewall, NAT, VPN, QoS, mesh, cellular and reboot controls remain simulator-only unless a future driver explicitly advertises and implements that exact capability.
+
+Never use a full administrator account for routine dashboard writes. Create a dedicated RouterOS user with only the required read/write/API/REST API policies, restrict it to the local management host, and keep HTTPS certificate verification enabled.

@@ -79,6 +79,42 @@ def _read_json_body(headers, stream, limit: int):
     return data
 
 
+def _protocol_write(driver: str, data: dict):
+    """Execute only explicitly supported RouterOS settings writes."""
+    if driver != "mikrotik":
+        raise ValueError("Write operations are not yet implemented for this protocol. No changes were sent.")
+    if data.get("confirm") is not True:
+        raise ValueError("Explicit confirmation is required before changing router settings.")
+    host = data.get("host", "")
+    if not isinstance(host, str) or len(host) > 253:
+        raise ValueError("A valid local router host is required.")
+    try:
+        port = int(data.get("port") or 443)
+    except (TypeError, ValueError):
+        raise ValueError("Port must be an integer.") from None
+    if not 1 <= port <= 65535:
+        raise ValueError("Port must be between 1 and 65535.")
+    username, password = data.get("username", ""), data.get("password", "")
+    if not isinstance(username, str) or not isinstance(password, str) or not username or not password:
+        raise ValueError("RouterOS username and password are required.")
+    if len(username) > 128 or len(password) > 1024:
+        raise ValueError("Credential length exceeds the allowed limit.")
+    verify_tls = data.get("verify_tls", True)
+    if not isinstance(verify_tls, bool) or not verify_tls:
+        raise ValueError("TLS certificate verification must remain enabled for configuration changes.")
+    adapter = MikroTikRouterOSAdapter(host, username, password, port=port, verify_tls=True)
+    operation = data.get("operation")
+    if operation == "set_identity":
+        result = adapter.set_identity(data.get("name"))
+    elif operation == "set_dns":
+        result = adapter.set_dns(data.get("servers"))
+    else:
+        raise ValueError("Unsupported RouterOS write operation.")
+    return {"ok": True, "driver": driver, "operation": operation, "result": result,
+            "hardware_verified": False,
+            "note": "The router returned the updated configuration. This does not certify every model or firmware."}
+
+
 def _protocol_read(driver: str, data: dict):
     if driver not in PROTOCOLS:
         raise ValueError("Unknown protocol driver.")
@@ -180,6 +216,25 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if not _same_origin(self):
             return self._json({"error": "Same-origin loopback browser request required."}, 403)
+
+        if path.startswith("/api/protocol/") and path.endswith("/write"):
+            try:
+                data = _read_json_body(self.headers, self.rfile, MAX_PROTOCOL_BODY)
+                parts = path.strip("/").split("/")
+                if len(parts) != 4 or parts[0:2] != ["api", "protocol"] or parts[3] != "write":
+                    return self._json({"error": "Invalid protocol route."}, 404)
+                result = _protocol_write(parts[2], data)
+                return self._json(result)
+            except TypeError as error:
+                return self._json({"error": str(error)}, 415)
+            except OverflowError as error:
+                return self._json({"error": str(error)}, 413)
+            except (ValueError, KeyError) as error:
+                return self._json({"error": str(error)}, 400)
+            except RuntimeError as error:
+                return self._json({"error": str(error)}, 502)
+            except Exception:
+                return self._json({"error": "Router configuration write failed; verify API permissions and firmware."}, 502)
 
         if path.startswith("/api/protocol/") and path.endswith("/read"):
             try:
