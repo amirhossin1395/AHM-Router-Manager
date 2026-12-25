@@ -48,4 +48,22 @@ class OpenWrtExtendedWritesTests(unittest.TestCase):
   with patch.object(a,'_rpc',return_value={'section':'ahm_block_camera'}) as rpc:
    a.add_uci_section('firewall','rule','ahm_block_camera',{'src':'lan','target':'REJECT'})
    rpc.assert_called_once_with('uci','add',{'config':'firewall','type':'rule','name':'ahm_block_camera','values':{'src':'lan','target':'REJECT'}})
+ def test_uci_add_section_rejects_unapproved_package(self):
+  a=self.adapter()
+  with patch.object(a,'_rpc') as rpc:
+   with self.assertRaisesRegex(ValueError,'not allowed'):
+    a.add_uci_section('system','command','ahm_x',{'command':'reboot'})
+   rpc.assert_not_called()
+ def test_uci_add_section_rejects_unapproved_option(self):
+  a=self.adapter()
+  with patch.object(a,'_rpc') as rpc:
+   with self.assertRaisesRegex(ValueError,'outside the write allow-list'):
+    a.add_uci_section('firewall','rule','ahm_x',{'src':'lan','target':'REJECT','extra_option':'unsafe'})
+   rpc.assert_not_called()
+ def test_uci_add_section_rejects_mismatched_package_and_type(self):
+  a=self.adapter()
+  with patch.object(a,'_rpc') as rpc:
+   with self.assertRaisesRegex(ValueError,'not allowed'):
+    a.add_uci_section('dhcp','redirect','ahm_x',{'name':'x'})
+   rpc.assert_not_called()
 if __name__=='__main__': unittest.main()

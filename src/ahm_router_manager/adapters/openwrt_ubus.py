@@ -8,6 +8,13 @@ _UCI_WRITE_FIELDS = {
     "wireless": frozenset({"ssid", "key"}),
     "dhcp": frozenset({"start", "limit", "leasetime"}),
 }
+# UCI section creation is deliberately narrower than generic ubus UCI access.
+# Keep these protocol/type/option combinations in sync with server-side plans.
+_UCI_ADD_SECTION_FIELDS = {
+    ("firewall", "rule"): frozenset({"name", "src", "src_ip", "dest", "family", "target"}),
+    ("firewall", "redirect"): frozenset({"name", "src", "src_dport", "dest", "dest_ip", "dest_port", "proto", "family"}),
+    ("dhcp", "host"): frozenset({"name", "mac", "ip"}),
+}
 
 
 def _ubus_payload(response: Any) -> Any:
@@ -38,8 +45,8 @@ class OpenWrtUbusAdapter(RouterAdapter):
 
     def info(self) -> AdapterInfo:
         return AdapterInfo(self.key, "OpenWrt ubus",
-            "Documented ubus JSON-RPC reads plus guarded UCI SSID/passphrase and LAN DHCP-range writes; exact device/firmware compatibility remains unverified.",
-            "protocol-implemented-unverified", ("system-board", "system-info", "network-interfaces", "set-wifi", "set-dhcp-range"))
+            "Documented ubus reads and allow-listed UCI writes for existing Wi-Fi/DHCP settings and named firewall, redirect and host sections; exact device/firmware compatibility remains unverified.",
+            "protocol-implemented-unverified", ("system-board", "system-info", "network-interfaces", "set-wifi", "set-dhcp-range", "add-firewall-block", "add-port-forward", "add-dhcp-reservation"))
 
     def _rpc(self, obj: str, method: str, params: dict[str, Any]) -> Any:
         if not self.session_id:
@@ -89,11 +96,16 @@ class OpenWrtUbusAdapter(RouterAdapter):
         config = self._validate_uci_name(config, "UCI config name")
         section = self._validate_uci_name(section, "UCI section")
         section_type = self._validate_uci_name(section_type, "UCI section type")
+        allowed_fields = _UCI_ADD_SECTION_FIELDS.get((config, section_type))
+        if allowed_fields is None:
+            raise ValueError("OpenWrt UCI section creation is not allowed for this package and section type.")
         if not isinstance(values, dict) or not values or any(
             not isinstance(k, str) or not k.isidentifier() or not isinstance(v, str)
             for k, v in values.items()
         ):
             raise ValueError("Invalid OpenWrt UCI section values.")
+        if not set(values).issubset(allowed_fields):
+            raise ValueError("OpenWrt UCI section option is outside the write allow-list.")
         return self._rpc("uci", "add", {"config": config, "type": section_type,
                                         "name": section, "values": values})
 
