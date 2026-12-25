@@ -3,13 +3,11 @@
 **AHMDEV · C-2026**
 
 ## Current implementation boundary / محدوده فعلی
+The catalog contains **63 model records across 21 brands**. All 63 models receive an independent in-memory simulator state. Three Irancell profiles retain their dedicated simulator identity; the other 60 use a generic simulator profile. No profile proves hardware compatibility or contacts a physical router.
 
-The catalog contains 33 model records across 11 brands. Every catalog model can now be opened in the generic local simulator. Three Irancell profiles retain their dedicated simulator identity; all other models use a **generic simulator profile**, not a device-specific firmware implementation. The simulator never contacts a physical router and never proves compatibility.
+کاتالوگ شامل **۶۳ مدل از ۲۱ برند** است. هر ۶۳ مدل وضعیت شبیه‌ساز مستقل در حافظه دارند. سه مدل ایرانسل پروفایل شبیه‌ساز اختصاصی و ۶۰ مدل دیگر پروفایل عمومی دارند. هیچ‌یک سازگاری سخت‌افزاری را اثبات نمی‌کند و با مودم واقعی ارتباط برقرار نمی‌کند.
 
-کاتالوگ فعلی شامل ۳۳ مدل از ۱۱ برند است. اکنون همه مدل‌های ثبت‌شده در شبیه‌ساز محلی باز می‌شوند. سه مدل ایرانسل پروفایل شبیه‌ساز اختصاصی خود را حفظ کرده‌اند؛ بقیه از پروفایل **شبیه‌ساز عمومی** استفاده می‌کنند، نه پیاده‌سازی اختصاصی Firmware. شبیه‌ساز هیچ ارتباطی با مودم واقعی برقرار نمی‌کند و سازگاری سخت‌افزاری را اثبات نمی‌کند.
-
-## Implemented simulator sections / بخش‌های پیاده‌سازی‌شده در شبیه‌ساز
-
+## Simulator sections / بخش‌های شبیه‌ساز
 - Overview and synthetic telemetry / نمای کلی و داده‌های ساختگی
 - Wi-Fi, guest Wi-Fi and LAN/DHCP / وای‌فای، شبکه مهمان و LAN/DHCP
 - WAN/APN/DNS fields / فیلدهای WAN و APN و DNS
@@ -19,34 +17,19 @@ The catalog contains 33 model records across 11 brands. Every catalog model can 
 - Port forwarding / انتقال پورت
 - Synthetic SMS inbox / صندوق پیامک ساختگی
 - System settings, simulated reboot/reset / تنظیمات سیستم و راه‌اندازی مجدد/بازنشانی آزمایشی
-- QoS configuration fields / فیلدهای تنظیم QoS
-- VPN client/server configuration placeholders / فیلدهای اولیه VPN
-- IPv6 configuration placeholders / فیلدهای اولیه IPv6
-- DNS mode, encrypted DNS and filtering flags / حالت DNS، DNS رمزگذاری‌شده و فیلتر
-- Mesh role and state placeholders / نقش و وضعیت اولیه Mesh
-- Synthetic diagnostics / عیب‌یابی ساختگی
-- Security review checklist simulation / شبیه‌سازی بررسی امنیت
-- Automation schedule fields / فیلدهای زمان‌بندی خودکار
-- Monitoring and retention settings / تنظیمات پایش و نگهداری
-- In-memory simulator snapshot / نسخه پشتیبان داخل حافظه شبیه‌ساز
-- Event log / گزارش رویداد
+- QoS, VPN, IPv6, DNS, Mesh, diagnostics, security, automation, monitoring and in-memory backup simulation.
 
-**Important:** fields and simulated actions above are not equivalent to functioning VPN tunnels, live ping/traceroute, real QoS, mesh pairing, live monitoring, actual firmware flashing, or physical backup/restore. Those require vendor-specific adapters and hardware tests.
-
-**مهم:** فیلدها و عملیات شبیه‌سازی‌شده به معنی ایجاد تونل VPN، Ping/Traceroute واقعی، QoS واقعی، اتصال Mesh، پایش زنده، نصب Firmware یا پشتیبان‌گیری فیزیکی نیستند. این قابلیت‌ها به آداپتور اختصاصی سازنده و آزمایش روی دستگاه واقعی نیاز دارند.
+**Important:** these are simulator operations, not functioning VPN tunnels, live ping/traceroute, real QoS, mesh pairing, live monitoring, actual firmware flashing, or physical backup/restore. Those require vendor-specific adapters and hardware tests.
 
 ## Status definitions / تعریف وضعیت‌ها
-
 | Status | Meaning |
 |---|---|
-| `catalog-only` | Model and guide record |
-| `simulated-generic` | Generic synthetic profile, not hardware support |
-| `simulated-dedicated` | Dedicated synthetic model profile, not hardware support |
-| `implemented` | Adapter code exists and is tested |
-| `verified` | Tested on exact hardware revision and firmware |
+| simulated-dedicated | Dedicated synthetic model profile, not hardware support |
+| simulated-generic | Generic synthetic profile, not hardware support |
+| implemented | Adapter code exists and is tested |
+| verified | Tested on exact hardware revision and firmware |
 
 ## Real adapter requirements / الزامات آداپتور واقعی
-
 1. Use documented vendor APIs or supported protocols; do not scrape login pages as the default.
 2. Begin read-only and require explicit target selection and authenticated session.
 3. Validate private-network targets and block arbitrary URLs / SSRF.
@@ -57,21 +40,3 @@ The catalog contains 33 model records across 11 brands. Every catalog model can 
 8. Firmware updates, reboot and factory reset require extra warnings and explicit confirmation.
 9. Add adapter tests with recorded, sanitized fixtures before connecting physical devices.
 10. Do not mark a model verified without repeatable physical test evidence.
-
-۱. از API رسمی یا پروتکل پشتیبانی‌شده استفاده شود. ۲. اتصال ابتدا فقط‌خواندنی باشد. ۳. مقصد خصوصی اعتبارسنجی و درخواست‌های SSRF مسدود شوند. ۴. حدس رمز یا دورزدن ورود انجام نشود. ۵. رمز، توکن، کلید Wi-Fi، سریال و IMEI در گزارش ثبت نشوند. ۶. هر تغییر نیازمند تشخیص قابلیت، تأیید و ثبت رویداد باشد. ۷. سازگاری به Revision و Firmware دقیق محدود شود. ۸. به‌روزرسانی Firmware، راه‌اندازی مجدد و بازنشانی کارخانه‌ای هشدار و تأیید جداگانه داشته باشند. ۹. پیش از اتصال واقعی، تست آداپتور با داده‌های نمونه پاک‌سازی‌شده نوشته شود. ۱۰. بدون شواهد تست تکرارپذیر، مدل تأییدشده اعلام نشود.
-
-## Remaining roadmap / ادامه مسیر
-
-- Vendor-specific read-only adapters for ASUS, Nokia, TP-Link, Huawei, ZTE, D-Link, MikroTik, Apple, Samsung and carrier gateways.
-- Auth/session management, CSRF, secure credential storage and role-based permissions.
-- Real diagnostics, monitoring, QoS, VPN, IPv6, mesh and firmware inventory where supported by the exact device.
-- Signed firmware validation, staged upgrade and recovery plan.
-- Encrypted backup export/import with secrets excluded by default.
-- Cross-platform packaging and installation.
-
-- آداپتورهای فقط‌خواندنی اختصاصی برای برندها و مودم‌های اپراتوری.
-- مدیریت نشست، CSRF، نگهداری امن اعتبارنامه و سطح دسترسی.
-- عیب‌یابی، پایش، QoS، VPN، IPv6، Mesh و اطلاعات Firmware واقعی در مدل‌های پشتیبانی‌شده.
-- اعتبارسنجی امضای Firmware و برنامه بازیابی.
-- خروجی/ورودی پشتیبان رمزگذاری‌شده با حذف پیش‌فرض رمزها.
-- بسته‌بندی و نصب چندسکویی.

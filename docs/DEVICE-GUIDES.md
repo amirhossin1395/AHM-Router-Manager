@@ -1,31 +1,48 @@
 # راهنمای راه‌اندازی مدل‌ها | Device Setup Guides
 
-تمام صفحات مدل در این فهرست به فارسی و انگلیسی هستند. وجود راهنما به معنی اتصال یا پشتیبانی سخت‌افزاری نیست.
+تمام صفحات مدل به فارسی و انگلیسی هستند. وجود یک مدل در کاتالوگ به معنی اتصال یا پشتیبانی سخت‌افزاری نیست.
 
-All model pages are bilingual. A catalog entry does not imply live connectivity or verified hardware support.
+All model records are bilingual catalog entries. Listing a model does not imply live connectivity or verified hardware support.
 
-## اپراتورها | Carrier devices
-- **Irancell (ایرانسل):** [FD-i40 B1](../devices/irancell/fd-i40-b1/README.md) · [FD-i40 B2](../devices/irancell/fd-i40-b2/README.md) · [TF-i60 H1](../devices/irancell/tf-i60-h1/README.md)
-- **Hamrah-e Aval (همراه اول / MCI):** [HA4100-R](../devices/hamrah-aval/ha4100-r/README.md) · [HA4200](../devices/hamrah-aval/ha4200/README.md) · [HA4400](../devices/hamrah-aval/ha4400/README.md)
+## برندها | Brands and models
 
-## سایر برندها | Other brands
 | Brand | Models |
 |---|---|
-| TP-Link | [Archer MR200](../devices/tp-link/archer-mr200/README.md), [Archer MR600](../devices/tp-link/archer-mr600/README.md), [TL-MR6400](../devices/tp-link/tl-mr6400/README.md) |
-| Huawei | [B315s-607](../devices/huawei/b315s-607/README.md), [B612](../devices/huawei/b612/README.md), [B622](../devices/huawei/b622/README.md) |
-| ZTE | [MC801A](../devices/zte/mc801a/README.md), [MF253S](../devices/zte/mf253s/README.md), [MF286C](../devices/zte/mf286c/README.md) |
-| D-Link | [DWR-920](../devices/d-link/dwr-920/README.md), [DWR-930M](../devices/d-link/dwr-930m/README.md), [DWR-953](../devices/d-link/dwr-953/README.md) |
-| MikroTik | [RB2011UiAS](../devices/mikrotik/rb2011uias/README.md), [RB941-2nD](../devices/mikrotik/rb941-2nd/README.md), [RBD52G](../devices/mikrotik/rbd52g/README.md) |
-| Samsung | [GT-B3800](../devices/samsung/gt-b3800/README.md), [SM-V100T](../devices/samsung/sm-v100t/README.md), [SM-V101F](../devices/samsung/sm-v101f/README.md) |
-| Apple | [AirPort Express A1392](../devices/apple/airport-express-a1392/README.md), [AirPort Extreme A1521](../devices/apple/airport-extreme-a1521/README.md), [Time Capsule A1470](../devices/apple/airport-time-capsule-a1470/README.md) |
-| ASUS | [RT-AX86U](../devices/asus/rt-ax86u/README.md), [RT-AX58U](../devices/asus/rt-ax58u/README.md), [RT-AX88U](../devices/asus/rt-ax88u/README.md) |
-| Nokia | [WiFi Beacon G6](../devices/nokia/wifi-beacon-g6/README.md), [FastMile 5G Gateway 3.2](../devices/nokia/fastmile-5g-gateway-3-2/README.md), [FastMile Gateway 4](../devices/nokia/fastmile-gateway-4/README.md) |
+| Irancell (ایرانسل) | FD-i40 B1, FD-i40 B2, TF-i60 H1 |
+| Hamrah-e Aval (همراه اول / MCI) | HA4100-R, HA4200, HA4400 |
+| TP-Link | Archer MR200, Archer MR600, TL-MR6400 |
+| Huawei | B315s-607, B612, B622 |
+| ZTE | MC801A, MF253S, MF286C |
+| D-Link | DWR-920, DWR-930M, DWR-953 |
+| MikroTik | RB2011UiAS, RB941-2nD, RBD52G |
+| Samsung | GT-B3800, SM-V100T, SM-V101F |
+| Apple | AirPort Express A1392, AirPort Extreme A1521, Time Capsule A1470 |
+| ASUS | RT-AX58U, RT-AX86U, RT-AX88U |
+| Nokia | FastMile 5G Gateway 3.2, FastMile Gateway 4, WiFi Beacon 6 |
+| NETGEAR | Nighthawk M6 Pro MR6550, Nighthawk RAX50, Orbi RBK752 |
+| Linksys | MR7350, MR7500, Velop MX4200 |
+| Tenda | RX9 Pro, AC10U, 4G09 |
+| Mercusys | MR70X, MR80X, MB110-4G |
+| Xiaomi | Router AX3000T, Router AX6000, Mi Router 4A Gigabit Edition |
+| GL.iNet | Flint 2 (GL-MT6000), Beryl AX (GL-MT3000), Slate AX (GL-AXT1800) |
+| Zyxel | NR5103E, Armor G5, VMG8825-T50 |
+| DrayTek | Vigor 2865, Vigor 2927, Vigor 2765 |
+| Ubiquiti | UniFi Dream Router (UDR), UniFi Dream Machine SE, EdgeRouter X |
+| Cisco | RV160, RV340, RV345 |
+
+**Total / مجموع:** 21 brands · 63 model records.
 
 ## وضعیت پشتیبانی | Support status
-- **Catalog-only:** documentation only / فقط راهنما
-- **Simulator-only:** synthetic local data / داده ساختگی محلی
-- **Documented:** reliable model/firmware documentation / مستند معتبر
-- **Implemented:** adapter code exists / آداپتور نوشته شده
-- **Verified:** tested on exact hardware and firmware / آزمایش روی همان سخت‌افزار و Firmware
+- **simulated-dedicated:** dedicated synthetic profile; no hardware support claim.
+- **simulated-generic:** generic local simulator profile; no hardware support claim.
+- **implemented:** adapter code exists and is tested.
+- **verified:** tested on the exact hardware revision and firmware.
 
-هیچ‌یک از مدل‌های تازه ASUS و Nokia در این commit آداپتور سخت‌افزاری ندارند. برای پشتیبانی واقعی باید هر مدل و نسخه Firmware روی دستگاه واقعی و مجاز آزمایش شود.
+## راه‌اندازی امن | Safe setup
+1. مدل و Hardware Revision را از برچسب دستگاه بررسی کنید.
+2. راهنمای رسمی سازنده و Firmware متناسب با منطقه و Revision را دریافت کنید.
+3. فقط از نشانی مدیریتی مستند سازنده یا برچسب دستگاه استفاده کنید.
+4. پیش از تغییر تنظیمات، از روش رسمی سازنده نسخه پشتیبان تهیه کنید.
+5. رمز مدیریت و کلید Wi-Fi را در این شبیه‌ساز وارد نکنید.
+
+هیچ‌یک از ۶۰ مدل جدید در این مرحله آداپتور سخت‌افزاری ندارد. هر ۶۳ مدل پروفایل شبیه‌ساز مستقل دارند؛ سه مدل ایرانسل اختصاصی و ۶۰ مدل دیگر عمومی هستند. هیچ دستگاه واقعی متصل نمی‌شود.
