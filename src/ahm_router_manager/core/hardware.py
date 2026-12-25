@@ -1228,6 +1228,19 @@ HARDWARE_PROFILES = {
         "source_url": "https://www.sparklight.com/~/media/sharepoint/Documents/help-center/sbg8300_data_sheet-_rev_d.pdf"
     },
 
+    "fd-i40-b2": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Irancell",
+        "hardware_revision_note": "FD-i40 B2 only. The official Irancell Business listing publishes only a limited feature summary; LTE category, band set, chipset, memory and Ethernet details are intentionally left unspecified.",
+        "specs": {
+            "cellular": "3G and 4G support (exact LTE category/bands not published in cited official listing)",
+            "max_wifi_clients": 16,
+            "network_service": "Irancell APN service support",
+            "other": "Wireless connectivity; no unverified radio, port or chipset specifications added"
+        },
+        "source_name": "Irancell Business official product announcement for FD-i40 B2",
+        "source_url": "https://shop.irancell.ir/fa/product/848/"
+    },
 }
 
 
