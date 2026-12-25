@@ -77,5 +77,79 @@ class MikroTikRouterOSAdapter(RouterAdapter):
         current = self.get_dns()
         return {"previous": previous, "current": current}
 
+    @staticmethod
+    def _validate_port(value: Any, label: str) -> int:
+        try:
+            port = int(value)
+        except (TypeError, ValueError):
+            raise ValueError(f"{label} must be an integer port.") from None
+        if not 1 <= port <= 65535:
+            raise ValueError(f"{label} must be between 1 and 65535.")
+        return port
+
+    @staticmethod
+    def _validate_lan_ipv4(value: str, label: str = "LAN address") -> str:
+        try:
+            address = ipaddress.ip_address(value)
+        except ValueError:
+            raise ValueError(f"{label} must be a valid private IPv4 address.") from None
+        if not isinstance(address, ipaddress.IPv4Address) or not address.is_private or address.is_loopback or address.is_link_local:
+            raise ValueError(f"{label} must be a private unicast IPv4 address.")
+        return str(address)
+
+    @staticmethod
+    def _validate_comment_name(value: str) -> str:
+        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,23}", value):
+            raise ValueError("Rule name must be 1–24 letters, digits, underscores or hyphens.")
+        return value
+
+    def get_nat_rules(self):
+        return self._get("ip/firewall/nat")
+
+    def add_port_forward(self, name: str, protocol: str, external_port: int,
+                         internal_ip: str, internal_port: int):
+        name = self._validate_comment_name(name)
+        if protocol not in ("tcp", "udp"):
+            raise ValueError("Port-forward protocol must be TCP or UDP.")
+        external_port = self._validate_port(external_port, "External port")
+        internal_port = self._validate_port(internal_port, "Internal port")
+        internal_ip = self._validate_lan_ipv4(internal_ip)
+        comment = "AHM-RM:PF:" + name
+        payload = {"chain":"dstnat", "action":"dst-nat", "protocol":protocol,
+                   "dst-port":str(external_port), "in-interface-list":"WAN",
+                   "to-addresses":internal_ip, "to-ports":str(internal_port),
+                   "comment":comment}
+        return self._request("POST", "/rest/ip/firewall/nat/add", payload)
+
+    def get_simple_queues(self):
+        return self._get("queue/simple")
+
+    def add_simple_queue(self, name: str, target_ip: str, upload_mbps: int, download_mbps: int):
+        name = self._validate_comment_name(name)
+        target_ip = self._validate_lan_ipv4(target_ip, "QoS target")
+        try:
+            up, down = int(upload_mbps), int(download_mbps)
+        except (TypeError, ValueError):
+            raise ValueError("QoS rates must be integer Mbps values.") from None
+        if not 1 <= up <= 1000 or not 1 <= down <= 1000:
+            raise ValueError("QoS upload and download limits must be 1–1000 Mbps.")
+        payload = {"name":"AHM-" + name, "target":target_ip + "/32",
+                   "max-limit":f"{up}M/{down}M", "comment":"AHM-RM:QOS:" + name}
+        return self._request("POST", "/rest/queue/simple/add", payload)
+
+    def get_dhcp_leases(self):
+        return self._get("ip/dhcp-server/lease")
+
+    def add_dhcp_reservation(self, name: str, mac_address: str, address: str, server: str):
+        name = self._validate_comment_name(name)
+        if not isinstance(mac_address, str) or not re.fullmatch(r"(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}", mac_address):
+            raise ValueError("A valid six-octet MAC address is required.")
+        address = self._validate_lan_ipv4(address, "Reserved address")
+        if not isinstance(server, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,31}", server):
+            raise ValueError("A valid existing DHCP server name is required.")
+        payload = {"mac-address":mac_address.upper(), "address":address,
+                   "server":server, "comment":"AHM-RM:DHCP:" + name}
+        return self._request("POST", "/rest/ip/dhcp-server/lease/add", payload)
+
     def connect(self, *args, **kwargs):
         return self.get_system_resource()
