@@ -1094,7 +1094,7 @@ HARDWARE_PROFILES = {
         "source_name": "Motorola MH702x official datasheet",
         "source_url": "https://en-ca.support.motorola.com/ci/fattach/get/82900576/1703022879/redirect/1/filename/MH702x-DataSheet-32320.pdf"
     },
-    "g36": {
+    "surfboard-g36": {
         "status": "manufacturer_specs_found",
         "manufacturer": "ARRIS / SURFboard",
         "hardware_revision_note": "SURFboard G36 cable modem/router; DOCSIS cable compatibility is limited to supported cable ISPs and is not suitable for DSL or fiber ONTs.",
