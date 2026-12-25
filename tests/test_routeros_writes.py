@@ -39,7 +39,7 @@ class RouterOSWriteTests(unittest.TestCase):
                 with patch.object(a,"_request",return_value=[]) as req:
                     data={"host":"192.168.1.1","port":443,"username":"ahm","password":"secret","verify_tls":True,"operation":"set_identity","name":"new"}
                     preview=_protocol_plan("mikrotik",data)
-                    result=_protocol_commit("mikrotik",{**data,"plan_token":preview["plan_token"]})
+                    result=_protocol_commit("mikrotik",{**data,"plan_token":preview["plan_token"],"confirm":True})
         self.assertTrue(result["ok"])
         req.assert_called_once_with("POST","/rest/system/identity/set",{"name":"new"})
 if __name__=="__main__": unittest.main()
