@@ -46,13 +46,13 @@ function protocolPanel(){return '<article class="panel protocol-panel"><h2>Live 
 '<label class="field">DHCP reservation MAC<input id="proto-write-mac" placeholder="AA:BB:CC:DD:EE:FF"></label>'+
 '<label class="field">DHCP server name<input id="proto-write-server" placeholder="dhcp1"></label>'+
 '<label class="field">Firewall source IPv4<input id="proto-write-firewall-ip" placeholder="192.168.88.50"></label>'+
-''<label class="field">WireGuard interface (must already exist)<input id="proto-write-wg-interface" placeholder="wireguard1"></label>'+
+'<label class="field">WireGuard interface (must already exist)<input id="proto-write-wg-interface" placeholder="wireguard1"></label>'+
 '<label class="field">Remote peer public key<input id="proto-write-wg-key" autocomplete="off"></label>'+
 '<label class="field">Allowed Address CIDR(s), comma-separated<input id="proto-write-wg-allowed" placeholder="10.8.0.2/32"></label>'+
 '<label class="field">Remote endpoint host (optional)<input id="proto-write-wg-endpoint" placeholder="vpn.example.com"></label>'+
 '<label class="field">Remote endpoint UDP port<input id="proto-write-wg-port" type="number" min="1" max="65535"></label>'+
 '<label class="field">Persistent keepalive seconds<input id="proto-write-wg-keepalive" type="number" min="0" max="120" value="25"></label>'+
-<label class="check"><input id="proto-write-confirm" type="checkbox"> I confirm this is my router, the target address is correct, and I understand this changes a real device.</label>'+
+'<label class="check"><input id="proto-write-confirm" type="checkbox"> I confirm this is my router, the target address is correct, and I understand this changes a real device.</label>'+
 '</div><button class="danger" data-action="protocol-write">Preview and apply to physical router</button><div id="proto-write-result" class="protocol-result"><p>No change has been sent.</p></div></article>'}
 function render(){
  const nav=$("#tabs");nav.innerHTML=words[lang].tabs.map((x,i)=>'<button data-tab="'+tabIds[i]+'" class="'+(tab===tabIds[i]?"active":"")+'">'+x+'</button>').join("");
