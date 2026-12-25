@@ -486,6 +486,52 @@ HARDWARE_PROFILES = {
         "source_name": "ZTE corporate announcement for MF286C/MF286R family",
         "source_url": "https://companies.mybroadband.co.za/zte/2021/03/24/zte-lte-router-mf286-series-support-irdetos-trusted-home-solution/"
     },
+
+    "n6": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "NETIS",
+        "specs": {
+            "wifi_class": "AX1800",
+            "wifi_standard": "Wi-Fi 6 (802.11ax), dual-band",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 574, "5GHz": 1201},
+            "spatial_streams": "4 total streams",
+            "ethernet": "1x Gigabit WAN + 4x Gigabit LAN",
+            "usb": "1x USB 3.0 (optional by regional package)",
+            "wifi_security": ["WPA", "WPA2", "WPA3"],
+            "other": "EasyMesh support; device QoS; DHCP reservations"
+        },
+        "source_name": "NETIS N6 official product specifications",
+        "source_url": "https://www.netis-systems.com/products/N6.html"
+    },
+    "wxr-6000ax12s": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Buffalo",
+        "specs": {
+            "wifi_standard": "Wi-Fi 6 (IEEE 802.11ax), dual-band",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 1147, "5GHz": 4803},
+            "spatial_streams": {"2.4GHz": "4x4", "5GHz": "8 streams (80MHz 8x8 / 160MHz 4x4)"},
+            "ethernet": "1x 10GbE WAN + 1x 10GbE LAN + 3x Gigabit LAN",
+            "usb": "1x USB 3.2 Gen 1",
+            "other": "Advanced QoS, EasyMesh, SPI and packet filtering"
+        },
+        "source_name": "Buffalo WXR-6000AX12S official product specifications",
+        "source_url": "https://www.buffalo.jp/product/detail/wxr-6000ax12s.html"
+    },
+    "nr5103e": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Zyxel",
+        "hardware_revision_note": "NR5103E is distinct from NR5103EV2; verify exact model suffix and operator firmware.",
+        "specs": {
+            "cellular": "5G NR 3GPP Release 15, NSA/SA, up to 4.67 Gbps downlink and 2.5 Gbps uplink (theoretical)",
+            "cellular_spectrum": "Sub-6 GHz NR 2CC, up to 200 MHz channel bandwidth",
+            "wifi_standard": "Wi-Fi 6 (802.11ax), 2x2 + 2x2",
+            "mesh": "EasyMesh R2",
+            "management": "Web GUI and TR-069 remote management"
+        },
+        "source_name": "Zyxel official 5G NR/4G LTE CPE quick sales guide",
+        "source_url": "https://www.zyxel.com/service-provider/sites/default/files/2024-02/qsg_5g_nr_4g_lte_cpe_emea_240202_a4.pdf"
+    },
+
 }
 
 

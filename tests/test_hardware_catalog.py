@@ -19,7 +19,7 @@ class HardwareCatalogTests(unittest.TestCase):
                          "rt6600ax", "wrx560", "rt2600ac", "hopper-kn-3811",
                          "hero-4g-plus-kn-2311", "vigor-2865", "vigor-2927",
                          "vigor-2765", "fritzbox-7590-ax", "fastmile-5g-gateway-3-2", "tl-mr6400", "mr80x", "rax50",
-                         "mx4200", "udm-se", "archer-mr600", "gl-mt3000", "mr7500", "dwr-953", "mf286c"):
+                         "mx4200", "udm-se", "archer-mr600", "gl-mt3000", "mr7500", "dwr-953", "mf286c", "n6", "wxr-6000ax12s", "nr5103e"):
             profile = get_hardware_profile(model_id)
             self.assertTrue(profile["manufacturer_specs_found"])
             self.assertTrue(profile["source_url"].startswith("https://"))
