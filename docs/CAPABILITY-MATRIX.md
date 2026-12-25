@@ -6,19 +6,29 @@
 - 31 brands / ۳۱ برند
 - 93 model records / ۹۳ مدل ثبت‌شده
 - Catalog listing is not proof of hardware compatibility.
-- Manufacturer hardware research is stored separately from exact-device verification.
 
 ## Hardware research status / وضعیت پژوهش سخت‌افزار
-The hardware catalog currently contains manufacturer-published specification profiles for 11 models: ASUS RT-AX58U, RT-AX86U, RT-AX88U; MikroTik RB941-2nD; Xiaomi AX3000T; GL.iNet GL-MT6000 and GL-AXT1800; MERCUSYS MR70X; Ubiquiti UniFi Dream Router and EdgeRouter X; Linksys MR7350.
+Manufacturer-published hardware specification profiles currently exist for 15 models:
+- ASUS: RT-AX58U, RT-AX86U, RT-AX88U
+- MikroTik: RB941-2nD
+- Xiaomi: AX3000T
+- GL.iNet: GL-MT6000, GL-AXT1800
+- MERCUSYS: MR70X
+- Ubiquiti: UniFi Dream Router, EdgeRouter X
+- Linksys: MR7350
+- NETGEAR: Nighthawk M6 Pro MR6550
+- Synology: RT6600ax, WRX560, RT2600ac
 
-For the other 82 catalog entries, the hardware specifications are marked `not_researched`; no CPU, RAM, flash, radio, LTE category, or port layout is guessed. Regional variants and hardware revisions must be checked against the physical label.
+The remaining 78 catalog records are explicitly marked `not_researched`; no CPU, RAM, flash, radio, LTE category, or port layout is guessed. Regional variants and hardware revisions must be checked against the physical label.
+
+مشخصات منتشرشده سازنده فعلاً برای ۱۵ مدل ثبت شده است. ۷۸ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
 
 Manufacturer specs are model-level public facts, not proof that the user's exact device or firmware matches them. Every profile keeps `hardware_verified: false`.
 
 ## API / رابط برنامه‌نویسی
 - `GET /api/hardware`: returns hardware research for all 93 models.
 - `GET /api/hardware/{model_id}`: returns one model's profile.
-- `GET /api/catalog`: each model now includes a `hardware` profile.
+- `GET /api/catalog`: each model includes its `hardware` profile.
 - `GET /api/live-capabilities`: live write allow-list and simulator/live distinction.
 
 ## Live write boundary / محدوده تغییرات زنده

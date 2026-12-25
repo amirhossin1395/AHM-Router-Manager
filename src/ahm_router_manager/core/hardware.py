@@ -188,6 +188,56 @@ HARDWARE_PROFILES = {
         "source_name": "Linksys MR7350 official support specifications",
         "source_url": "https://support.linksys.com/kb/article/947-en/",
     },
+    "nighthawk-mr6550": {
+        "status": "manufacturer_specs_found", "manufacturer": "NETGEAR",
+        "hardware_revision_note": "Radio bands and carrier support vary by regional SKU; verify the exact suffix.",
+        "specs": {
+            "product_code": "MR6550 (M6 Pro)",
+            "cellular_modem": "Qualcomm Snapdragon X65 5G Modem-RF System",
+            "cellular": "5G Sub-6 + mmWave; 4G LTE Category 20 (regional SKU dependent)",
+            "wifi": "Dual-band Wi-Fi 6E AXE3600",
+            "ethernet": "1x 2.5Gbps Ethernet",
+            "battery_mah": 5040, "display": "2.8-inch touchscreen",
+            "external_antenna_ports": "2x TS-9",
+        },
+        "source_name": "NETGEAR Nighthawk M6 Pro official product specifications",
+        "source_url": "https://www.netgear.com/mobile-wifi/hotspots/mr6550/",
+    },
+    "rt6600ax": {
+        "status": "manufacturer_specs_found", "manufacturer": "Synology",
+        "specs": {
+            "cpu": "1.8 GHz quad-core", "ram_mb": 1024,
+            "wifi_standard": "Wi-Fi 6, simultaneous tri-band",
+            "wifi_max_theoretical_mbps": {"5GHz_1": 4800, "5GHz_2": 1200, "2.4GHz": 600},
+            "ethernet": "1x 2.5GbE + 3x Gigabit LAN; Gigabit WAN + 2.5GbE dual-WAN port",
+            "usb": "1x USB 3.2 Gen 1",
+        },
+        "source_name": "Synology RT6600ax official hardware specifications",
+        "source_url": "https://www.synology.com/en-us/products/RT6600ax?tab=spec",
+    },
+    "wrx560": {
+        "status": "manufacturer_specs_found", "manufacturer": "Synology",
+        "specs": {
+            "cpu": "1.4 GHz quad-core", "ram_mb": 512, "ram_type": "DDR4",
+            "wifi_standard": "Wi-Fi 6, simultaneous dual-band",
+            "wifi_max_theoretical_mbps": {"2.4GHz": 600, "5GHz": 2400},
+            "ethernet": "1x 2.5GbE + 3x Gigabit LAN; Gigabit WAN + 2.5GbE dual-WAN port",
+            "usb": "1x USB 3.2 Gen 1",
+        },
+        "source_name": "Synology WRX560 official hardware specifications",
+        "source_url": "https://www.synology.com/en-us/products/WRX560",
+    },
+    "rt2600ac": {
+        "status": "manufacturer_specs_found", "manufacturer": "Synology",
+        "specs": {
+            "cpu": "1.7 GHz dual-core", "ram_mb": 512, "ram_type": "DDR3",
+            "wifi_standard": "Wi-Fi 5 (802.11ac), dual-band",
+            "ethernet": "4x Gigabit LAN + 1x Gigabit WAN; dual-WAN capability",
+            "usb": "1x USB 3.0 + 1x USB 2.0", "sd_card": "SDXC/SDHC card reader",
+        },
+        "source_name": "Synology official router comparison specifications",
+        "source_url": "https://www.synology.com/en-us/products/compare/routers",
+    },
 }
 
 
