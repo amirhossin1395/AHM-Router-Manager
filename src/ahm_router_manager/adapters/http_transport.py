@@ -1,31 +1,26 @@
-"""Small, safe HTTP transport shared by vendor adapters. C-2026."""
+"""Bounded HTTP transport for local router APIs. C-2026."""
 from __future__ import annotations
-
 import base64
 import ipaddress
 import json
 import socket
 import ssl
 import urllib.error
-import urllib.parse
 import urllib.request
 from typing import Any
 
 
 def validate_router_host(host: str) -> str:
-    """Accept private/local router targets only; reject URLs and public hosts."""
     value = host.strip().strip("[]")
-    if not value or any(ch in value for ch in "/\\?#@"):
-        raise ValueError("Host must be a hostname or IP address, not a URL.")
+    if not value or any(ch in value for ch in "/\\?#@") or "%" in value:
+        raise ValueError("Host must be a plain hostname or IP address.")
     try:
         address = ipaddress.ip_address(value)
     except ValueError:
-        if value.lower() == "localhost" or value.lower().endswith((".local", ".lan")):
-            return value
         try:
             records = socket.getaddrinfo(value, None, type=socket.SOCK_STREAM)
         except OSError as exc:
-            raise ValueError("Router hostname could not be resolved.") from exc
+            raise ValueError("Router hostname could not be resolved locally.") from exc
         if not records:
             raise ValueError("Router hostname did not resolve.")
         for record in records:
@@ -38,6 +33,11 @@ def validate_router_host(host: str) -> str:
     return value
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class SafeHTTP:
     def __init__(self, host: str, *, port: int | None = None, https: bool = True,
                  timeout: float = 5.0, verify_tls: bool = True):
@@ -46,6 +46,10 @@ class SafeHTTP:
         self.https = https
         self.timeout = max(1.0, min(float(timeout), 15.0))
         self.context = ssl.create_default_context() if verify_tls else ssl._create_unverified_context()
+        handlers = [_NoRedirect()]
+        if https:
+            handlers.append(urllib.request.HTTPSHandler(context=self.context))
+        self.opener = urllib.request.build_opener(*handlers)
 
     @property
     def origin(self) -> str:
@@ -70,13 +74,12 @@ class SafeHTTP:
             request_headers["Authorization"] = f"Basic {token}"
         req = urllib.request.Request(self.origin + path, data=data, headers=request_headers, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout, context=self.context) as response:
+            with self.opener.open(req, timeout=self.timeout) as response:
                 raw = response.read(2_000_001)
                 if len(raw) > 2_000_000:
                     raise ValueError("Router response exceeded the 2 MB safety limit.")
                 content_type = response.headers.get("Content-Type", "").lower()
         except urllib.error.HTTPError as exc:
-            # Do not include response bodies: they may contain sensitive router data.
             raise RuntimeError(f"Router API returned HTTP {exc.code}.") from None
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             raise RuntimeError("Could not reach the router API.") from exc

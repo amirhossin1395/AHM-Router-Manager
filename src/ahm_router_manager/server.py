@@ -1,12 +1,10 @@
 """Loopback-only local dashboard, simulator, and opt-in read-only protocol API."""
 from __future__ import annotations
-
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
-
 from ahm_router_manager import __version__
 from ahm_router_manager.core.catalog import get_catalog, get_capabilities
 from ahm_router_manager.core.registry import default_registry
@@ -34,9 +32,11 @@ def _same_origin(handler):
 
 
 def _protocol_read(driver: str, data: dict):
-    """Create an ephemeral driver, execute one allow-listed read, discard credentials."""
     if driver not in PROTOCOLS:
         raise ValueError("Unknown protocol driver.")
+    operation = data.get("operation")
+    if operation not in PROTOCOLS[driver]["operations"]:
+        raise ValueError("Unsupported read operation for this protocol.")
     host = data.get("host", "")
     port = int(data.get("port") or (49000 if driver == "fritz" else 443))
     if not 1 <= port <= 65535:
@@ -67,10 +67,8 @@ def _protocol_read(driver: str, data: dict):
         if site_id:
             methods.update({"devices": lambda: adapter.get_devices(site_id),
                             "clients": lambda: adapter.get_clients(site_id)})
-
-    operation = data.get("operation")
-    if operation not in PROTOCOLS[driver]["operations"] or operation not in methods:
-        raise ValueError("Unsupported read operation for this protocol.")
+    if operation not in methods:
+        raise ValueError("Required site identifier is missing.")
     return methods[operation]()
 
 
@@ -144,7 +142,6 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"error": str(error)}, 502)
             except Exception:
                 return self._json({"error": "Protocol request failed; check router API, firmware and permissions."}, 502)
-
         if not path.startswith("/api/action/"):
             return self._json({"error": "Not found"}, 404)
         if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":

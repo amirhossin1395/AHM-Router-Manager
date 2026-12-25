@@ -5,6 +5,20 @@ from ahm_router_manager.adapters.base import AdapterInfo, RouterAdapter
 from ahm_router_manager.adapters.http_transport import SafeHTTP
 
 
+def _ubus_payload(response: Any) -> Any:
+    try:
+        envelope = response[0]
+        result = envelope["result"]
+        if not isinstance(result, list) or len(result) != 2:
+            raise ValueError
+        code, payload = result
+        if code != 0:
+            raise RuntimeError("OpenWrt ubus returned a non-zero status.")
+        return payload
+    except (TypeError, KeyError, IndexError):
+        raise RuntimeError("OpenWrt returned an unexpected ubus response.") from None
+
+
 class OpenWrtUbusAdapter(RouterAdapter):
     key = "openwrt-ubus"
 
@@ -28,24 +42,18 @@ class OpenWrtUbusAdapter(RouterAdapter):
         payload = {"jsonrpc": "2.0", "id": self._request_id, "method": "call",
                    "params": [self.session_id, obj, method, params]}
         self._request_id += 1
-        result = self.http.request("POST", "/ubus", body=payload)
-        if isinstance(result, list) and result and isinstance(result[0], dict):
-            item = result[0]
-            if item.get("error"):
-                raise RuntimeError("OpenWrt ubus rejected the request.")
-            return item.get("result", item)
-        return result
+        return _ubus_payload(self.http.request("POST", "/ubus", body=payload))
 
     def login(self) -> None:
         payload = {"jsonrpc": "2.0", "id": self._request_id, "method": "call",
                    "params": ["00000000000000000000000000000000", "session", "login",
                               {"username": self.username, "password": self.password}]}
         self._request_id += 1
-        result = self.http.request("POST", "/ubus", body=payload)
-        try:
-            self.session_id = result[0]["result"]["ubus_rpc_session"]
-        except (TypeError, KeyError, IndexError):
-            raise RuntimeError("OpenWrt authentication failed or returned an unexpected response.") from None
+        result = _ubus_payload(self.http.request("POST", "/ubus", body=payload))
+        session = result.get("ubus_rpc_session") if isinstance(result, dict) else None
+        if not isinstance(session, str) or not session:
+            raise RuntimeError("OpenWrt authentication failed or returned an unexpected response.")
+        self.session_id = session
 
     def get_system_board(self) -> Any:
         return self._rpc("system", "board", {})

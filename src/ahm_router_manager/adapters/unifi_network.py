@@ -1,5 +1,6 @@
 """Read-only official UniFi Network integration API adapter. C-2026."""
 from __future__ import annotations
+import re
 from typing import Any
 from ahm_router_manager.adapters.base import AdapterInfo, RouterAdapter
 from ahm_router_manager.adapters.http_transport import SafeHTTP
@@ -21,20 +22,23 @@ class UniFiNetworkAdapter(RouterAdapter):
             "protocol-implemented-unverified", ("sites", "devices", "clients"))
 
     def _get(self, path: str) -> Any:
-        return self.http.request("GET", "/proxy/network/integration/v1/" + path.lstrip("/"),
+        return self.http.request("GET", "/proxy/network/integration/v1/" + path,
                                  headers=self.headers)
 
     def get_sites(self) -> Any:
         return self._get("sites")
 
+    @staticmethod
+    def _validate_site_id(site_id: str):
+        if not isinstance(site_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", site_id):
+            raise ValueError("A valid UniFi site identifier is required.")
+
     def get_devices(self, site_id: str) -> Any:
-        if not site_id or "/" in site_id or ".." in site_id:
-            raise ValueError("A valid site identifier is required.")
+        self._validate_site_id(site_id)
         return self._get(f"sites/{site_id}/devices")
 
     def get_clients(self, site_id: str) -> Any:
-        if not site_id or "/" in site_id or ".." in site_id:
-            raise ValueError("A valid site identifier is required.")
+        self._validate_site_id(site_id)
         return self._get(f"sites/{site_id}/clients")
 
     def connect(self, *args, **kwargs):
