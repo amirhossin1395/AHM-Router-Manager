@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 
 from ahm_router_manager import __version__
 from ahm_router_manager.core.catalog import get_catalog, get_capabilities
+from ahm_router_manager.core.hardware import get_hardware_profile, all_hardware_profiles
 from ahm_router_manager.core.registry import default_registry
 from ahm_router_manager.core.simulator import SIMULATOR
 from ahm_router_manager.adapters.mikrotik import MikroTikRouterOSAdapter
@@ -247,8 +248,22 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"models": SIMULATOR.models()})
         elif path == "/api/catalog":
             models = get_catalog()
+            researched = sum(1 for m in models if m["hardware"]["manufacturer_specs_found"])
             self._json({"models": models, "count": len(models),
-                        "brand_count": len({m["brand_id"] for m in models}), "hardware_verified": False})
+                        "brand_count": len({m["brand_id"] for m in models}),
+                        "hardware_profiles_researched": researched, "hardware_verified": False})
+        elif path == "/api/hardware":
+            models = get_catalog()
+            profiles = all_hardware_profiles([m["id"] for m in models])
+            self._json({"profiles": profiles, "count": len(profiles),
+                        "manufacturer_specs_found": sum(1 for p in profiles if p["manufacturer_specs_found"]),
+                        "hardware_verified": False})
+        elif path.startswith("/api/hardware/"):
+            model_id = path.rsplit("/", 1)[-1]
+            if not MODEL_ID_RE.fullmatch(model_id) or model_id not in {m["id"] for m in get_catalog()}:
+                self._json({"error": "Unknown model"}, 404)
+            else:
+                self._json({"hardware": get_hardware_profile(model_id)})
         elif path == "/api/capabilities":
             self._json({"capabilities": get_capabilities()})
         elif path.startswith("/api/state/"):

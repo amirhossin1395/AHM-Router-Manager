@@ -2,47 +2,30 @@
 
 **AHMDEV · C-2026**
 
-## Current implementation boundary / محدوده فعلی
-The catalog contains **63 model records across 21 brands**. All 63 models receive an independent in-memory simulator state. Three Irancell profiles retain their dedicated simulator identity; the other 60 use a generic simulator profile. No profile proves hardware compatibility or contacts a physical router.
+## Catalog / کاتالوگ
+- 31 brands / ۳۱ برند
+- 93 model records / ۹۳ مدل ثبت‌شده
+- Catalog listing is not proof of hardware compatibility.
+- Manufacturer hardware research is stored separately from exact-device verification.
 
-کاتالوگ شامل **۶۳ مدل از ۲۱ برند** است. هر ۶۳ مدل وضعیت شبیه‌ساز مستقل در حافظه دارند. سه مدل ایرانسل پروفایل شبیه‌ساز اختصاصی و ۶۰ مدل دیگر پروفایل عمومی دارند. هیچ‌یک سازگاری سخت‌افزاری را اثبات نمی‌کند و با مودم واقعی ارتباط برقرار نمی‌کند.
+## Hardware research status / وضعیت پژوهش سخت‌افزار
+The hardware catalog currently contains manufacturer-published specification profiles for 11 models: ASUS RT-AX58U, RT-AX86U, RT-AX88U; MikroTik RB941-2nD; Xiaomi AX3000T; GL.iNet GL-MT6000 and GL-AXT1800; MERCUSYS MR70X; Ubiquiti UniFi Dream Router and EdgeRouter X; Linksys MR7350.
 
-## Simulator sections / بخش‌های شبیه‌ساز
-- Overview and synthetic telemetry / نمای کلی و داده‌های ساختگی
-- Wi-Fi, guest Wi-Fi and LAN/DHCP / وای‌فای، شبکه مهمان و LAN/DHCP
-- WAN/APN/DNS fields / فیلدهای WAN و APN و DNS
-- Connected-client list, rename/block actions / فهرست دستگاه‌ها، تغییر نام و مسدودسازی
-- Firewall, UPnP, DMZ and MAC-filter settings / فایروال، UPnP، DMZ و فیلتر MAC
-- Parental-control domain list / فهرست دامنه‌های کنترل والدین
-- Port forwarding / انتقال پورت
-- Synthetic SMS inbox / صندوق پیامک ساختگی
-- System settings, simulated reboot/reset / تنظیمات سیستم و راه‌اندازی مجدد/بازنشانی آزمایشی
-- QoS, VPN, IPv6, DNS, Mesh, diagnostics, security, automation, monitoring and in-memory backup simulation.
+For the other 82 catalog entries, the hardware specifications are marked `not_researched`; no CPU, RAM, flash, radio, LTE category, or port layout is guessed. Regional variants and hardware revisions must be checked against the physical label.
 
-**Important:** these are simulator operations, not functioning VPN tunnels, live ping/traceroute, real QoS, mesh pairing, live monitoring, actual firmware flashing, or physical backup/restore. Those require vendor-specific adapters and hardware tests.
+Manufacturer specs are model-level public facts, not proof that the user's exact device or firmware matches them. Every profile keeps `hardware_verified: false`.
 
-## Status definitions / تعریف وضعیت‌ها
-| Status | Meaning |
-|---|---|
-| simulated-dedicated | Dedicated synthetic model profile, not hardware support |
-| simulated-generic | Generic synthetic profile, not hardware support |
-| implemented | Adapter code exists and is tested |
-| verified | Tested on exact hardware revision and firmware |
+## API / رابط برنامه‌نویسی
+- `GET /api/hardware`: returns hardware research for all 93 models.
+- `GET /api/hardware/{model_id}`: returns one model's profile.
+- `GET /api/catalog`: each model now includes a `hardware` profile.
+- `GET /api/live-capabilities`: live write allow-list and simulator/live distinction.
 
-## Live write status / وضعیت نوشتن زنده
+## Live write boundary / محدوده تغییرات زنده
+- MikroTik RouterOS REST: system identity and DNS only.
+- OpenWrt, FRITZ!Box TR-064 and UniFi Network: no live writes implemented.
+- Wi-Fi, LAN, WAN, DHCP, firewall, NAT, VPN, QoS, mesh, firmware, reboot and restore remain unavailable as physical-device writes unless an adapter explicitly implements them.
+- No physical model/firmware combination has been certified.
 
-- MikroTik RouterOS REST: system identity and DNS only; all other writes are not implemented.
-- OpenWrt ubus, FRITZ!Box TR-064 and UniFi Network: live reads/discovery only; writes are not implemented.
-- The full target scope and staged delivery criteria are in [WRITE-ROADMAP.md](WRITE-ROADMAP.md).
-
-## Real adapter requirements / الزامات آداپتور واقعی
-1. Use documented vendor APIs or supported protocols; do not scrape login pages as the default.
-2. Begin read-only and require explicit target selection and authenticated session.
-3. Validate private-network targets and block arbitrary URLs / SSRF.
-4. Never guess passwords, bypass login, or scan unrelated networks.
-5. Never log credentials, tokens, Wi-Fi keys, serial numbers, or IMEI.
-6. Gate every write behind capability detection, confirmation, and audit logging.
-7. Pin compatibility to exact hardware revision and firmware; otherwise return unknown/unsupported.
-8. Firmware updates, reboot and factory reset require extra warnings and explicit confirmation.
-9. Add adapter tests with recorded, sanitized fixtures before connecting physical devices.
-10. Do not mark a model verified without repeatable physical test evidence.
+## Simulator boundary / محدوده شبیه‌ساز
+All other dashboard operations remain simulator-only. The simulator never sends its synthetic state to a physical router.

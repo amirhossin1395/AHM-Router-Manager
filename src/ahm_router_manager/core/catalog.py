@@ -1,6 +1,8 @@
 """Device catalog. Catalog presence is not proof of hardware compatibility."""
 from __future__ import annotations
 
+from ahm_router_manager.core.hardware import get_hardware_profile
+
 BRANDS = [
 ("irancell","Irancell","ایرانسل",[("fd-i40-b1","FD-i40 B1"),("fd-i40-b2","FD-i40 B2"),("tf-i60-h1","TF-i60 H1")]),
 ("hamrah-aval","Hamrah-e Aval / MCI","همراه اول / MCI",[("ha4100-r","HA4100-R"),("ha4200","HA4200"),("ha4400","HA4400")]),
@@ -71,7 +73,8 @@ def get_catalog():
          "status": "simulated-dedicated" if mid in dedicated else "simulated-generic",
          "guide": f"devices/{bid}/{mid}/README.md",
          "adapter": f"devices/{bid}/{mid}/adapter.py",
-         "hardware_verified": False}
+         "hardware_verified": False,
+         "hardware": get_hardware_profile(mid)}
         for bid, brand, brand_fa, models in BRANDS for mid, model in models
     ]
 
