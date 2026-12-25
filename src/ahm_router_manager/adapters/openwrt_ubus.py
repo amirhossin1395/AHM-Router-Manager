@@ -4,6 +4,11 @@ from typing import Any
 from ahm_router_manager.adapters.base import AdapterInfo, RouterAdapter
 from ahm_router_manager.adapters.http_transport import SafeHTTP
 
+_UCI_WRITE_FIELDS = {
+    "wireless": frozenset({"ssid", "key"}),
+    "dhcp": frozenset({"start", "limit", "leasetime"}),
+}
+
 
 def _ubus_payload(response: Any) -> Any:
     try:
@@ -69,11 +74,15 @@ class OpenWrtUbusAdapter(RouterAdapter):
     def set_uci_config(self, config: str, section: str, values: dict[str, str]) -> Any:
         config = self._validate_uci_name(config, "UCI config name")
         section = self._validate_uci_name(section, "UCI section")
+        if config not in _UCI_WRITE_FIELDS:
+            raise ValueError("OpenWrt UCI writes are limited to wireless and DHCP settings.")
         if not isinstance(values, dict) or not values or any(
             not isinstance(k, str) or not k.isidentifier() or not isinstance(v, str)
             for k, v in values.items()
         ):
             raise ValueError("Invalid OpenWrt UCI values.")
+        if not set(values).issubset(_UCI_WRITE_FIELDS[config]):
+            raise ValueError("OpenWrt UCI option is outside the write allow-list.")
         return self._rpc("uci", "set", {"config": config, "section": section, "values": values})
 
     def apply_uci(self, timeout: int = 90, rollback: bool = True) -> Any:
