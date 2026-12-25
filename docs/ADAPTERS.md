@@ -1,22 +1,22 @@
-# Router Adapter Guide
+# Model adapter architecture | معماری آداپتور مدل‌ها
 
-## Purpose
+## Current implementation status
 
-Each adapter represents one documented router-management interface. An adapter must declare its supported models, firmware versions, authentication requirements, and implemented capabilities.
+- 63 model-specific adapter source files are stored under `devices/<brand>/<model>/adapter.py`.
+- The registry dynamically loads all 63 entries and exposes them through `GET /api/adapters` and `GET /api/adapter/<model-id>`.
+- The three Irancell model entries inherit their dedicated simulator adapter profile.
+- The other 60 entries are catalog-only safe stubs. Their `connect()` method intentionally raises `NotImplementedError`.
+- No model-specific adapter performs physical network I/O. All report hardware as unverified.
 
-## Required implementation rules
+## Adding real support safely
 
-1. Use only documented interfaces and authorized credentials.
-2. Never attempt default-password guessing, brute force, or authentication bypass.
-3. Do not store credentials in source files or logs.
-4. Validate every target and restrict requests to explicitly configured private-network addresses.
-5. Start with read-only operations. Add write operations only after authentication, CSRF protection, confirmation, and audit logging are implemented.
-6. Return clear unsupported/incompatible errors rather than guessing device behavior.
+A model can move beyond catalog-only only after its exact hardware revision and firmware are recorded, vendor-supported management interfaces are documented, and authorized read-only tests pass. Never guess login routes, endpoints, credentials, or undocumented protocols. Add target allow-listing, authenticated session handling, CSRF defenses, secret redaction, audit logging, capability negotiation, timeouts, and tests before enabling writes.
 
-## OpenWrt
+## Registry API
 
-The current `OpenWrtAdapter` is a scaffold only. It makes no network requests and does not claim that a router is connected. A future integration should target a documented and authenticated OpenWrt interface and be tested against named firmware versions.
+- `GET /api/adapters`: list all loaded adapter metadata.
+- `GET /api/adapter/<model-id>`: inspect one model adapter.
+- `GET /api/catalog`: model and source-file locations.
+- `GET /api/capabilities`: dashboard capability statuses.
 
-## Adding an adapter
-
-Implement `RouterAdapter`, provide a stable lowercase `key`, and return an `AdapterInfo` record. Register it in `default_registry()` and add unit tests. Do not advertise a capability until it is implemented and tested.
+The presence of a model folder or adapter file is not proof of device compatibility.
