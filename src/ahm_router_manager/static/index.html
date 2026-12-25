@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>AHM Router Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">A</span><div><strong>AHM Router Manager</strong><small>مدیریت یکپارچه شبکه</small></div></div>
+    <span class="version">نسخه 1.0.0</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LOCAL NETWORK CONTROL CENTER</p>
+      <h1>مرکز مدیریت شبکه شما</h1>
+      <p>داشبورد محلی و ماژولار برای تجهیزات شبکه سازگار</p>
+      <div class="status-line"><span class="dot"></span><span id="health">در حال بررسی سرویس...</span></div>
+    </section>
+    <section class="grid">
+      <article class="panel wide">
+        <div class="panel-head"><div><p class="eyebrow">OVERVIEW</p><h2>وضعیت سامانه</h2></div><span class="pill">LOCAL</span></div>
+        <div class="metrics"><div class="metric"><span>وضعیت پنل</span><strong id="service-status">—</strong></div><div class="metric"><span>نسخه</span><strong>1.0.0</strong></div><div class="metric"><span>اتصال روتر</span><strong>راه‌اندازی نشده</strong></div></div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">DEVICE INTEGRATIONS</p><h2>آداپتورهای دستگاه</h2>
+        <div id="adapters" class="adapter-list"><p>در حال بارگذاری...</p></div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">NEXT MILESTONE</p><h2>مرحله بعدی توسعه</h2>
+        <p class="muted">پیاده‌سازی اتصال امن و فقط‌خواندنی به یک مدل مشخص روتر، پس از بررسی مدل و میان‌افزار.</p>
+        <span class="pill">در برنامه توسعه</span>
+      </article>
+    </section>
+    <section class="notice"><strong>نکته امنیتی</strong><p>این نسخه هنوز ورود کاربران ندارد. فقط روی دستگاه خودتان یا شبکه محلی مورد اعتماد اجرا کنید و پورت آن را در اینترنت منتشر نکنید.</p></section>
+  </main>
+  <footer>AHMDEV · C-2026 · Open Source</footer>
+</body>
+</html>

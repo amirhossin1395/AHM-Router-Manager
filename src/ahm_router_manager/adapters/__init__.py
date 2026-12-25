@@ -1,0 +1,1 @@
+"""Router vendor adapters."""
