@@ -54,6 +54,10 @@ class OpenWrtUbusAdapterTests(unittest.TestCase):
                 adapter.set_uci_config("wireless", "radio0;uci", {"ssid": "safe"})
             with self.assertRaises(ValueError):
                 adapter.set_uci_config("wireless", "radio0", {"ssid": object()})
+            with self.assertRaisesRegex(ValueError, "limited to wireless and DHCP"):
+                adapter.set_uci_config("network", "lan", {"ipaddr": "192.168.1.2"})
+            with self.assertRaisesRegex(ValueError, "outside the write allow-list"):
+                adapter.set_uci_config("wireless", "radio0", {"ssid": "safe", "hidden": "1"})
             request.assert_not_called()
 
     def test_uci_set_sends_only_validated_structured_values(self):
