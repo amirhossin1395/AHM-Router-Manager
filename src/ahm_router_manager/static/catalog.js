@@ -21,7 +21,13 @@
       button.textContent=fa()?"کاتالوگ و قابلیت‌ها":"Catalog & features"; nav.append(button);
     }
   }
-  function hardwareFacts(h) {\n    if (!h || !h.manufacturer_specs_found) return `<p class="hardware-unknown">${tr("unknownHardware")}</p>`;\n    const s=h.specs||{};\n    const facts=[["CPU",s.cpu],["RAM",s.ram_mb ? `${s.ram_mb} MB` : null],["Flash",s.flash_mb ? `${s.flash_mb} MB` : null],["Wi-Fi",s.wifi_class || s.wifi_standard],["Ethernet",s.ethernet]] .filter(x=>x[1]).slice(0,4);\n    return `<p class="hardware-label">${tr("hardware")}</p><ul class="hardware-facts">${facts.map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join("")}</ul><a href="${esc(h.source_url)}" target="_blank" rel="noopener">${tr("hardwareSource")}</a><small> · ${esc(h.hardware_revision_note || "Verify exact hardware revision")}</small>`;\n  }\n  function render() {
+  function hardwareFacts(h) {
+    if (!h || !h.manufacturer_specs_found) return `<p class="hardware-unknown">${tr("unknownHardware")}</p>`;
+    const s=h.specs||{};
+    const facts=[["CPU",s.cpu],["RAM",s.ram_mb ? `${s.ram_mb} MB` : null],["Flash",s.flash_mb ? `${s.flash_mb} MB` : null],["Wi-Fi",s.wifi_class || s.wifi_standard],["Ethernet",s.ethernet]] .filter(x=>x[1]).slice(0,4);
+    return `<p class="hardware-label">${tr("hardware")}</p><ul class="hardware-facts">${facts.map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join("")}</ul><a href="${esc(h.source_url)}" target="_blank" rel="noopener">${tr("hardwareSource")}</a><small> · ${esc(h.hardware_revision_note || "Verify exact hardware revision")}</small>`;
+  }
+  function render() {
     const content=document.querySelector("#content"); if (!content) return;
     const visible=catalog.filter(x=>!filter || (x.brand+" "+x.model).toLowerCase().includes(filter.toLowerCase()));
     content.innerHTML = `
