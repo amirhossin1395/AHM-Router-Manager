@@ -1,5 +1,6 @@
 """Read and narrowly allow-listed write operations for RouterOS REST. C-2026."""
 from __future__ import annotations
+import base64
 import ipaddress
 import re
 from typing import Any
@@ -133,6 +134,53 @@ class MikroTikRouterOSAdapter(RouterAdapter):
                    "out-interface-list":"WAN", "comment":"AHM-RM:FW:" + name,
                    "place-before":anchor_id}
         return self._request("POST", "/rest/ip/firewall/filter/add", payload)
+
+    def get_wireguard_interfaces(self):
+        return self._get('interface/wireguard')
+
+    def get_wireguard_peers(self):
+        return self._get('interface/wireguard/peers')
+
+    def add_wireguard_peer(self, interface: str, public_key: str, allowed_address: str,
+                           persistent_keepalive: int, endpoint_address: str = '', endpoint_port: int = 0, name: str = ''):
+        if not isinstance(interface, str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,32}', interface):
+            raise ValueError('Invalid WireGuard interface name.')
+        if not isinstance(public_key, str) or not re.fullmatch(r'[A-Za-z0-9+/]{43}=', public_key):
+            raise ValueError('WireGuard public key must be a 32-byte base64 key.')
+        try:
+            decoded = base64.b64decode(public_key, validate=True)
+        except Exception:
+            raise ValueError('Invalid WireGuard public key encoding.') from None
+        if len(decoded) != 32:
+            raise ValueError('WireGuard public key must decode to 32 bytes.')
+        if not isinstance(allowed_address, str) or not allowed_address:
+            raise ValueError('At least one Allowed Address CIDR is required.')
+        allowed_networks = []
+        for part in allowed_address.split(','):
+            try: network = ipaddress.ip_network(part.strip(), strict=False)
+            except ValueError: raise ValueError('Allowed Address must contain valid CIDR networks.') from None
+            if not network.is_private or network.is_link_local or network.is_multicast or network.is_unspecified:
+                raise ValueError('Allowed Address must use private IPv4 or IPv6 networks; default routes are not allowed.')
+            if any(network.overlaps(existing) for existing in allowed_networks):
+                raise ValueError('Allowed Address networks must not overlap each other.')
+            allowed_networks.append(network)
+        try: keepalive = int(persistent_keepalive)
+        except (TypeError, ValueError): raise ValueError('Persistent keepalive must be an integer.') from None
+        if not 0 <= keepalive <= 120: raise ValueError('Persistent keepalive must be 0–120 seconds.')
+        payload = {'interface':interface,'public-key':public_key,'allowed-address':','.join(str(n) for n in allowed_networks),
+                   'persistent-keepalive':str(keepalive)+'s','comment':'AHM-RM:WG:'+self._validate_comment_name(name)}
+        if endpoint_address:
+            if not isinstance(endpoint_address, str) or len(endpoint_address) > 253:
+                raise ValueError('Invalid WireGuard endpoint host.')
+            try: ipaddress.ip_address(endpoint_address)
+            except ValueError:
+                if not re.fullmatch(r'(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))*', endpoint_address):
+                    raise ValueError('Endpoint must be an IP address or DNS hostname, not a URL.')
+            payload['endpoint-address'] = endpoint_address
+            payload['endpoint-port'] = str(self._validate_port(endpoint_port, 'WireGuard endpoint port'))
+        elif endpoint_port not in (0, None, ''):
+            raise ValueError('Endpoint port cannot be set without an endpoint address.')
+        return self._request('POST','/rest/interface/wireguard/peers/add',payload)
 
     def get_simple_queues(self):
         return self._get("queue/simple")
