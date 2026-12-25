@@ -1,3 +1,4 @@
+import ast
 import sys
 import unittest
 from pathlib import Path
@@ -36,6 +37,19 @@ class HardwareCatalogTests(unittest.TestCase):
                 self.assertEqual(profile["status"], "not_researched")
                 self.assertEqual(profile["specs"], {})
                 self.assertFalse(profile["hardware_verified"])
+
+    def test_hardware_profile_dictionary_has_no_duplicate_model_ids(self):
+        source_path = Path(__file__).resolve().parents[1] / "src/ahm_router_manager/core/hardware.py"
+        module = ast.parse(source_path.read_text(encoding="utf-8"))
+        assignment = next(
+            node for node in module.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "HARDWARE_PROFILES"
+                    for target in node.targets)
+        )
+        keys = [key.value for key in assignment.value.keys
+                if isinstance(key, ast.Constant) and isinstance(key.value, str)]
+        self.assertEqual(len(keys), len(set(keys)))
 
     def test_unknown_external_model_is_explicitly_unknown(self):
         profile = get_hardware_profile("not-in-catalog")
