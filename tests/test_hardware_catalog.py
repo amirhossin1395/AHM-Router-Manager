@@ -16,7 +16,7 @@ class HardwareCatalogTests(unittest.TestCase):
         self.assertTrue(all("hardware" in model for model in models))
 
     def test_every_researched_profile_has_source_and_is_not_device_verified(self):
-        self.assertEqual(len(HARDWARE_PROFILES), 78)
+        self.assertEqual(len(HARDWARE_PROFILES), 79)
         for model_id in HARDWARE_PROFILES:
             with self.subTest(model_id=model_id):
                 profile = get_hardware_profile(model_id)
@@ -30,7 +30,7 @@ class HardwareCatalogTests(unittest.TestCase):
         catalog_ids = {model["id"] for model in get_catalog()}
         self.assertTrue(set(HARDWARE_PROFILES).issubset(catalog_ids))
         unknown_ids = catalog_ids - set(HARDWARE_PROFILES)
-        self.assertEqual(len(unknown_ids), 15)
+        self.assertEqual(len(unknown_ids), 14)
         for model_id in unknown_ids:
             with self.subTest(model_id=model_id):
                 profile = get_hardware_profile(model_id)
