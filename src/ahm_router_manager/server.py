@@ -161,6 +161,8 @@ def _protocol_plan(driver: str, data: dict):
 
 
 def _protocol_commit(driver: str, data: dict):
+    if data.get("confirm") is not True:
+        raise ValueError("Explicit confirmation is required before committing a preview.")
     if driver != "mikrotik":
         raise ValueError("Live write commit is not implemented for this protocol.")
     host,user,password=data.get("host",""),data.get("username",""),data.get("password","")
