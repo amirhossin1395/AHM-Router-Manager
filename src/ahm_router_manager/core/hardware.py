@@ -1145,37 +1145,8 @@ HARDWARE_PROFILES = {
         "source_name": "Tenda AC10U official datasheet",
         "source_url": "https://www.tenda.cz/sites/Upload/AC10U/AC10U_DS.pdf"
     },
-    "airport-express-a1392": {
-        "status": "manufacturer_specs_found",
-        "manufacturer": "Apple",
-        "hardware_revision_note": "AirPort Express 802.11n (2nd Generation), model A1392.",
-        "specs": {
-            "wifi_standard": "Dual-band 802.11a/b/g/n",
-            "wifi_bands": ["2.4GHz", "5GHz"],
-            "ethernet": "1x 10/100BASE-T WAN + 1x 10/100BASE-T LAN",
-            "usb": "1x USB 2.0 printer port",
-            "audio": "3.5mm analog/optical digital audio output",
-            "network_features": ["NAT", "DHCP", "PPPoE", "IPv6", "NAT firewall"]
-        },
-        "source_name": "Apple AirPort Express 802.11n (2nd Generation) technical specifications",
-        "source_url": "https://support.apple.com/en-ae/112421"
-    },
-    "airport-time-capsule-a1470": {
-        "status": "manufacturer_specs_found",
-        "manufacturer": "Apple",
-        "hardware_revision_note": "AirPort Time Capsule 802.11ac tower model A1470; internal storage capacity varies by SKU (2TB or 3TB).",
-        "specs": {
-            "wifi_standard": "Dual-band 802.11a/b/g/n/ac",
-            "wifi_bands": ["2.4GHz", "5GHz"],
-            "antennas": "Six-element beamforming antenna array",
-            "ethernet": "1x Gigabit WAN + 3x Gigabit LAN",
-            "usb": "1x USB 2.0",
-            "storage": ["2TB HDD", "3TB HDD"],
-            "network_features": ["NAT", "DHCP", "PPPoE", "IPv6", "NAT firewall"]
-        },
-        "source_name": "Apple AirPort Time Capsule 802.11ac technical specifications",
-        "source_url": "https://support.apple.com/en-mt/112420"
-    },
+
+
     "n4": {
         "status": "manufacturer_specs_found",
         "manufacturer": "NETIS",
