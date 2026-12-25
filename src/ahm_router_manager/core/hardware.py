@@ -856,6 +856,36 @@ HARDWARE_PROFILES = {
         "source_name": "MERCUSYS MB110-4G official product specifications",
         "source_url": "https://www.mercusys.com/en/product/5g-4g-router/mb110-4g/v2.20/"
     },
+    "fastmile-gateway-4": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Nokia",
+        "hardware_revision_note": "FastMile Gateway 4; operator-specific radio band and port configurations may vary.",
+        "specs": {
+            "cellular": "5G fixed wireless access gateway, 3GPP Release 16, 4G/5G dual connectivity and carrier aggregation",
+            "cellular_capability": "Up to 4-carrier aggregation and 300 MHz bandwidth (manufacturer announcement)",
+            "wifi_standard": "Dual-band Wi-Fi 7",
+            "wifi_capacity": "Up to 4 Gbps aggregate Wi-Fi capacity (manufacturer claim)",
+            "antennas": "High-gain antennas up to 8 dBi; 8Rx variant available on request",
+            "software": "Nokia Corteca software and mesh Wi-Fi management"
+        },
+        "source_name": "Nokia FastMile Gateway 4 official product page and launch announcement",
+        "source_url": "https://www.nokia.com/broadband-access/in-home-connectivity/fastmile-fwa/5g-gateway-4/"
+    },
+    "armor-g5": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Zyxel",
+        "specs": {
+            "wifi_class": "AX6000",
+            "wifi_standard": "Wi-Fi 6 (802.11ax), 12 spatial streams",
+            "cpu": "64-bit quad-core 2.2 GHz processor",
+            "antennas": "13 high-gain antennas (manufacturer specification)",
+            "ethernet": "10G Multi-Gig Ethernet LAN port; additional port count not stated in cited announcement",
+            "vpn": "OpenVPN support",
+            "max_connections": "30+ simultaneous connections (manufacturer claim)"
+        },
+        "source_name": "Zyxel Armor G5 official product announcement",
+        "source_url": "https://www.zyxel.com/uk/en-gb/newsroom/press-releases/zyxels-armor-g5-router-unleashes-full-power-of-wifi-6-for-home-users"
+    },
 }
 
 
