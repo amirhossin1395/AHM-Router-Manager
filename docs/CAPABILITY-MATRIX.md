@@ -8,13 +8,13 @@
 - Catalog listing is not proof of hardware compatibility.
 
 ## Hardware research status / وضعیت پژوهش سخت‌افزار
-Manufacturer-published hardware specification profiles currently exist for 52 models:
+Manufacturer-published hardware specification profiles currently exist for 56 models:
 - Existing profiles cover ASUS, MikroTik, Xiaomi, GL.iNet, MERCUSYS, Ubiquiti, Linksys, NETGEAR, Synology, Keenetic, DrayTek, AVM, Nokia, TP-Link, D-Link, ZTE, NETIS, Buffalo, Zyxel, Tenda, Cisco, eero and TOTOLINK.
-- Newly documented in this update: Keenetic Titan KN-1811, Buffalo WSR-5400AX6S, and TOTOLINK X5000R.
+- Newly documented: Keenetic Titan KN-1811, Buffalo WSR-5400AX6S and WSR-3200AX4S, TOTOLINK X5000R/A720R/A3002RU, Tenda 4G09, MERCUSYS MB110-4G, Nokia FastMile Gateway 4, and Zyxel Armor G5.
 
-The remaining 41 catalog records are explicitly marked `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
+The remaining 37 catalog records are explicitly marked `not_researched`; no hardware values are guessed. Regional variants and hardware revisions must be checked against the physical label.
 
-مشخصات منتشرشده سازنده فعلاً برای ۵۲ مدل ثبت شده است. ۴۱ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
+مشخصات منتشرشده سازنده فعلاً برای ۵۶ مدل ثبت شده است. ۳۷ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
 
 Manufacturer specs are model-level public facts, not proof that the user's exact device or firmware matches them. Every profile keeps `hardware_verified: false`.
 

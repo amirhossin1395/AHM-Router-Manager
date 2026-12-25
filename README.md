@@ -9,7 +9,7 @@ AHM Router Manager is an open-source, local-first router management project by *
 - Simulator support is separate from physical-device compatibility.
 - Four protocol integrations: MikroTik RouterOS REST, OpenWrt ubus JSON-RPC, FRITZ!Box TR-064 discovery, and the UniFi Network integration API.
 - MikroTik live writes currently cover router identity, DNS, NAT port-forward creation, IPv4 client-to-WAN firewall blocking, simple-queue QoS creation, DHCP static reservations and WireGuard peer provisioning on an existing interface. OpenWrt supports Wi-Fi SSID/passphrase and the existing LAN DHCP range through UCI with rollback-enabled apply. FRITZ!Box and UniFi remain read-only.
-- Manufacturer specification profiles researched for 52 models; 41 other catalog records are explicitly marked not researched.
+- Manufacturer specification profiles researched for 56 models; 37 other catalog records are explicitly marked not researched.
 - No physical router model/firmware combination has been certified by this project.
 
 ## Run
