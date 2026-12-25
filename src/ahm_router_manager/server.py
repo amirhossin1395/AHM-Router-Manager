@@ -28,7 +28,7 @@ PROTOCOLS = {
                  "write_operations": ("set_identity", "set_dns")},
     "openwrt": {"name": "OpenWrt ubus",
                 "operations": ("system_board", "system_info", "network_interfaces"),
-                "write_operations": ()},
+                "write_operations": ("set_wifi", "set_dhcp_range")},
     "fritz": {"name": "FRITZ!Box TR-064",
               "operations": ("device_description", "services"),
               "write_operations": ()},
@@ -41,11 +41,11 @@ PROTOCOLS = {
 LIVE_CAPABILITY_DOMAINS = {
     "identity": {"status": "partial", "protocols": {"mikrotik": ["set_identity"]}},
     "dns": {"status": "partial", "protocols": {"mikrotik": ["set_dns"]}},
-    "wifi": {"status": "simulator_only", "protocols": {}},
+    "wifi": {"status": "partial", "protocols": {"openwrt": ["set_wifi"]}},
     "guest_wifi": {"status": "simulator_only", "protocols": {}},
     "lan": {"status": "simulator_only", "protocols": {}},
     "wan": {"status": "simulator_only", "protocols": {}},
-    "dhcp": {"status": "simulator_only", "protocols": {}},
+    "dhcp": {"status": "partial", "protocols": {"openwrt": ["set_dhcp_range"]}},
     "cellular_apn": {"status": "simulator_only", "protocols": {}},
     "ipv6": {"status": "simulator_only", "protocols": {}},
     "firewall": {"status": "simulator_only", "protocols": {}},
@@ -134,7 +134,82 @@ def _read_json_body(headers, stream, limit: int):
     return data
 
 
+def _openwrt_write_snapshot(adapter, operation: str, data: dict):
+    import re
+    section = data.get("section", "")
+    if not isinstance(section, str) or not re.fullmatch(r"[A-Za-z0-9_]{1,32}", section):
+        raise ValueError("A valid existing OpenWrt UCI section name is required.")
+    if operation == "set_wifi":
+        package = "wireless"
+        values = adapter.get_uci_config(package)
+        sections = values.get("values") if isinstance(values, dict) else None
+        item = sections.get(section) if isinstance(sections, dict) else None
+        if not isinstance(item, dict) or item.get(".type") != "wifi-iface":
+            raise ValueError("The selected UCI section is not an existing Wi-Fi interface (wifi-iface).")
+        encryption = item.get("encryption")
+        if not isinstance(encryption, str) or encryption.lower() in ("none", "open", "wep", ""):
+            raise ValueError("This Wi-Fi interface must already use a supported WPA encryption mode.")
+        ssid = data.get("ssid")
+        key = data.get("wifi_password")
+        if not isinstance(ssid, str) or not 1 <= len(ssid.encode("utf-8")) <= 32 or any(ord(c) < 32 for c in ssid):
+            raise ValueError("SSID must be 1–32 UTF-8 bytes without control characters.")
+        if not isinstance(key, str) or not 8 <= len(key.encode("utf-8")) <= 63 or any(ord(c) < 32 for c in key):
+            raise ValueError("Wi-Fi passphrase must be 8–63 UTF-8 bytes without control characters.")
+        before = {"ssid": item.get("ssid", ""), "key": item.get("key", ""), "encryption": encryption}
+        after = {"ssid": ssid, "key": key, "encryption": encryption}
+        return package, section, before, after, {"ssid": ssid, "key": key}
+    if operation == "set_dhcp_range":
+        if section != "lan":
+            raise ValueError("Only the existing OpenWrt DHCP section named 'lan' is supported.")
+        package = "dhcp"
+        values = adapter.get_uci_config(package)
+        sections = values.get("values") if isinstance(values, dict) else None
+        item = sections.get(section) if isinstance(sections, dict) else None
+        if not isinstance(item, dict) or item.get(".type") != "dhcp" or item.get("interface") != "lan":
+            raise ValueError("The existing UCI 'lan' DHCP section was not found.")
+        try:
+            start = int(data.get("start"))
+            limit = int(data.get("limit"))
+        except (TypeError, ValueError):
+            raise ValueError("DHCP start and limit must be integers.") from None
+        lease = data.get("leasetime")
+        if not 2 <= start <= 253 or not 1 <= limit <= 253 or start + limit > 254:
+            raise ValueError("DHCP range must remain inside host offsets 2–254.")
+        if not isinstance(lease, str) or not re.fullmatch(r"[1-9][0-9]{0,3}[smhd]", lease):
+            raise ValueError("Lease time must use a value such as 12h, 30m, or 1d.")
+        before = {"start": str(item.get("start", "")), "limit": str(item.get("limit", "")),
+                  "leasetime": str(item.get("leasetime", ""))}
+        after = {"start": str(start), "limit": str(limit), "leasetime": lease}
+        return package, section, before, after, after
+    raise ValueError("Unsupported OpenWrt write operation.")
+
+
 def _protocol_plan(driver: str, data: dict):
+    if driver == "openwrt":
+        host, user, password = data.get("host", ""), data.get("username", ""), data.get("password", "")
+        if not all(isinstance(x, str) for x in (host, user, password)) or not user or not password:
+            raise ValueError("Router host and credentials are required.")
+        try:
+            port = int(data.get("port") or 443)
+        except (TypeError, ValueError):
+            raise ValueError("Port must be an integer.") from None
+        if not 1 <= port <= 65535 or data.get("verify_tls", True) is not True:
+            raise ValueError("Verified HTTPS and a valid port are mandatory.")
+        operation = data.get("operation")
+        adapter = OpenWrtUbusAdapter(host, user, password, port=port, verify_tls=True)
+        adapter.login()
+        package, section, before, after, payload = _openwrt_write_snapshot(adapter, operation, data)
+        from ahm_router_manager.core.write_safety import issue
+        token = issue(driver, host, port, operation, {"section": section, **payload}, before)
+        safe_before = dict(before)
+        safe_after = dict(after)
+        if operation == "set_wifi":
+            safe_before["key"] = "••••••••" if before["key"] else "(not set)"
+            safe_after["key"] = "••••••••"
+        return {"ok": True, "plan_token": token, "expires_in_seconds": 90,
+                "target": host, "operation": operation, "section": section,
+                "before": safe_before, "after": safe_after,
+                "warning": "OpenWrt applies this change with a 90-second automatic rollback window. Keep wired/local access and an independent backup."}
     if driver != "mikrotik":
         raise ValueError("Live write preview is not implemented for this protocol.")
     host, user, password = data.get("host",""), data.get("username",""), data.get("password","")
@@ -163,6 +238,47 @@ def _protocol_plan(driver: str, data: dict):
 def _protocol_commit(driver: str, data: dict):
     if data.get("confirm") is not True:
         raise ValueError("Explicit confirmation is required before committing a preview.")
+    if driver == "openwrt":
+        host, user, password = data.get("host", ""), data.get("username", ""), data.get("password", "")
+        if not all(isinstance(x, str) for x in (host, user, password)) or not user or not password:
+            raise ValueError("Router host and credentials are required.")
+        try:
+            port = int(data.get("port") or 443)
+        except (TypeError, ValueError):
+            raise ValueError("Port must be an integer.") from None
+        if not 1 <= port <= 65535 or data.get("verify_tls", True) is not True:
+            raise ValueError("Verified HTTPS and a valid port are mandatory.")
+        operation = data.get("operation")
+        adapter = OpenWrtUbusAdapter(host, user, password, port=port, verify_tls=True)
+        adapter.login()
+        package, section, before, after, payload = _openwrt_write_snapshot(adapter, operation, data)
+        from ahm_router_manager.core.write_safety import consume, record
+        plan = consume(data.get("plan_token", ""), driver, host, port, operation,
+                       {"section": section, **payload})
+        if before != plan["before"]:
+            record(driver, operation, host, "rejected-stale-state")
+            raise ValueError("Router state changed since preview. No change was applied; preview again.")
+        try:
+            adapter.set_uci_config(package, section, payload)
+            adapter.apply_uci(timeout=90, rollback=True)
+            _, _, _, _, _ = _openwrt_write_snapshot(adapter, operation, data)
+            check_values = adapter.get_uci_config(package).get("values", {}).get(section, {})
+            fields = ("ssid", "key") if operation == "set_wifi" else ("start", "limit", "leasetime")
+            if any(str(check_values.get(k, "")) != str(after[k]) for k in fields):
+                record(driver, operation, host, "verification-failed-rollback-pending")
+                raise RuntimeError("OpenWrt read-back did not match the preview. Automatic rollback remains enabled.")
+            adapter.confirm_uci()
+        except Exception:
+            record(driver, operation, host, "failed-or-rollback-pending")
+            raise
+        record(driver, operation, host, "applied-and-read-back")
+        safe_before, safe_after = dict(before), dict(after)
+        if operation == "set_wifi":
+            safe_before["key"] = "••••••••" if before["key"] else "(not set)"
+            safe_after["key"] = "••••••••"
+        return {"ok": True, "driver": driver, "operation": operation, "section": section,
+                "before": safe_before, "after": safe_after, "hardware_verified": False,
+                "note": "UCI apply/read-back/confirm succeeded; exact device model and firmware remain unverified."}
     if driver != "mikrotik":
         raise ValueError("Live write commit is not implemented for this protocol.")
     host,user,password=data.get("host",""),data.get("username",""),data.get("password","")
@@ -188,6 +304,11 @@ def _protocol_commit(driver: str, data: dict):
         raise ValueError("Router state changed since preview. No change was sent; preview again.")
     try:
         result=setter()
+        current=getter()
+        expected={"name":payload["name"]} if op=="set_identity" else {"servers":payload["servers"]}
+        if not isinstance(current,dict) or any(str(current.get(k,"")) != str(v) for k,v in expected.items()):
+            record(driver,op,host,"verification-failed")
+            raise RuntimeError("RouterOS read-back did not match the preview.")
     except Exception:
         record(driver,op,host,"failed")
         raise

@@ -55,6 +55,35 @@ class OpenWrtUbusAdapter(RouterAdapter):
             raise RuntimeError("OpenWrt authentication failed or returned an unexpected response.")
         self.session_id = session
 
+    @staticmethod
+    def _validate_uci_name(value: str, label: str) -> str:
+        import re
+        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_]{1,32}", value):
+            raise ValueError(f"Invalid OpenWrt {label}.")
+        return value
+
+    def get_uci_config(self, config: str) -> Any:
+        config = self._validate_uci_name(config, "UCI config name")
+        return self._rpc("uci", "get", {"config": config})
+
+    def set_uci_config(self, config: str, section: str, values: dict[str, str]) -> Any:
+        config = self._validate_uci_name(config, "UCI config name")
+        section = self._validate_uci_name(section, "UCI section")
+        if not isinstance(values, dict) or not values or any(
+            not isinstance(k, str) or not k.isidentifier() or not isinstance(v, str)
+            for k, v in values.items()
+        ):
+            raise ValueError("Invalid OpenWrt UCI values.")
+        return self._rpc("uci", "set", {"config": config, "section": section, "values": values})
+
+    def apply_uci(self, timeout: int = 90, rollback: bool = True) -> Any:
+        if not isinstance(timeout, int) or not 30 <= timeout <= 180 or rollback is not True:
+            raise ValueError("OpenWrt changes require rollback-enabled apply between 30 and 180 seconds.")
+        return self._rpc("uci", "apply", {"timeout": timeout, "rollback": True})
+
+    def confirm_uci(self) -> Any:
+        return self._rpc("uci", "confirm", {})
+
     def get_system_board(self) -> Any:
         return self._rpc("system", "board", {})
 
