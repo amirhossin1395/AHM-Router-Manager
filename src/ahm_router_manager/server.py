@@ -22,11 +22,65 @@ MAX_PROTOCOL_BODY = 8192
 MAX_ACTION_BODY = 32768
 MODEL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,100}$")
 PROTOCOLS = {
-    "mikrotik": {"name": "MikroTik RouterOS REST", "operations": ("system_resource", "interfaces", "ip_addresses")},
-    "openwrt": {"name": "OpenWrt ubus", "operations": ("system_board", "system_info", "network_interfaces")},
-    "fritz": {"name": "FRITZ!Box TR-064", "operations": ("device_description", "services")},
-    "unifi": {"name": "UniFi Network API", "operations": ("sites", "devices", "clients")},
+    "mikrotik": {"name": "MikroTik RouterOS REST",
+                 "operations": ("system_resource", "interfaces", "ip_addresses"),
+                 "write_operations": ("set_identity", "set_dns")},
+    "openwrt": {"name": "OpenWrt ubus",
+                "operations": ("system_board", "system_info", "network_interfaces"),
+                "write_operations": ()},
+    "fritz": {"name": "FRITZ!Box TR-064",
+              "operations": ("device_description", "services"),
+              "write_operations": ()},
+    "unifi": {"name": "UniFi Network API",
+              "operations": ("sites", "devices", "clients"),
+              "write_operations": ()},
 }
+
+# Truthful, protocol-level feature map. This is not a model compatibility claim.
+LIVE_CAPABILITY_DOMAINS = {
+    "identity": {"status": "partial", "protocols": {"mikrotik": ["set_identity"]}},
+    "dns": {"status": "partial", "protocols": {"mikrotik": ["set_dns"]}},
+    "wifi": {"status": "simulator_only", "protocols": {}},
+    "guest_wifi": {"status": "simulator_only", "protocols": {}},
+    "lan": {"status": "simulator_only", "protocols": {}},
+    "wan": {"status": "simulator_only", "protocols": {}},
+    "dhcp": {"status": "simulator_only", "protocols": {}},
+    "cellular_apn": {"status": "simulator_only", "protocols": {}},
+    "ipv6": {"status": "simulator_only", "protocols": {}},
+    "firewall": {"status": "simulator_only", "protocols": {}},
+    "nat_port_forwarding": {"status": "simulator_only", "protocols": {}},
+    "client_access": {"status": "simulator_only", "protocols": {}},
+    "parental_controls": {"status": "simulator_only", "protocols": {}},
+    "qos": {"status": "simulator_only", "protocols": {}},
+    "vpn": {"status": "simulator_only", "protocols": {}},
+    "mesh": {"status": "simulator_only", "protocols": {}},
+    "backup_restore": {"status": "not_implemented", "protocols": {}},
+    "firmware_update": {"status": "not_implemented", "protocols": {}},
+    "reboot_factory_reset": {"status": "not_implemented", "protocols": {}},
+}
+
+
+def _live_capability_report():
+    """Return explicit live-vs-simulator status without implying device certification."""
+    return {
+        "hardware_verified": False,
+        "model_firmware_verified": False,
+        "protocols": {
+            key: {
+                "name": value["name"],
+                "read_operations": list(value["operations"]),
+                "write_operations": list(value["write_operations"]),
+                "write_status": "partial" if value["write_operations"] else "not_implemented",
+            }
+            for key, value in PROTOCOLS.items()
+        },
+        "domains": LIVE_CAPABILITY_DOMAINS,
+        "status_definitions": {
+            "partial": "Only the listed live operations are implemented; all other operations remain unavailable.",
+            "simulator_only": "The dashboard may simulate this domain but sends no physical-router changes.",
+            "not_implemented": "Neither a live write nor a supported simulator-to-device bridge is implemented.",
+        },
+    }
 
 
 def _same_origin(handler):
@@ -174,10 +228,10 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/health":
             self._json({"ok": True, "app": "AHM Router Manager", "version": __version__,
-                        "mode": "simulator+read-only-protocols", "hardware_connected": False})
+                        "mode": "simulator+limited-live-writes", "hardware_connected": False})
         elif path == "/api/protocols":
-            self._json({"protocols": PROTOCOLS, "hardware_verified": False})
-        elif path == "/api/adapters":
+            self._json({"protocols": PROTOCOLS, "hardware_verified": False, "model_firmware_verified": False})
+        elif path == "/api/live-capabilities":\n            self._json(_live_capability_report())\n        elif path == "/api/adapters":
             self._json({"adapters": [a.info().__dict__ for a in default_registry().all()]})
         elif path.startswith("/api/adapter/"):
             model_id = path.rsplit("/", 1)[-1]

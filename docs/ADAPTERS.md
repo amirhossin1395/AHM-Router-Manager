@@ -94,3 +94,15 @@ Each operation reads the previous state, sends one documented RouterOS REST comm
 OpenWrt, FRITZ!Box and UniFi remain read-only in this release. Their write paths require separate vendor-specific implementation, ACL/service discovery, per-firmware capability checks and rollback behavior. The dashboard must not report a write as successful for those protocols. Wi-Fi, LAN, DHCP, firewall, NAT, VPN, QoS, mesh, cellular and reboot controls remain simulator-only unless a future driver explicitly advertises and implements that exact capability.
 
 Never use a full administrator account for routine dashboard writes. Create a dedicated RouterOS user with only the required read/write/API/REST API policies, restrict it to the local management host, and keep HTTPS certificate verification enabled.
+
+
+## Live capability endpoint | endpoint وضعیت قابلیت‌های واقعی
+
+`GET /api/live-capabilities` returns the explicit live-write allow-list and per-domain status. It distinguishes:
+- `partial`: only named, implemented operations are live (currently RouterOS identity and DNS).
+- `simulator_only`: UI simulation only; no physical-router write is sent.
+- `not_implemented`: no live implementation is available.
+
+The endpoint deliberately reports `hardware_verified: false` and `model_firmware_verified: false`. It is a protocol-level status report, not a promise that a given router model or firmware supports an operation. The UI and future clients should use this endpoint to avoid presenting unavailable controls as live.
+
+`GET /api/health` reports `simulator+limited-live-writes`; `GET /api/protocols` now separates read operations from allow-listed write operations.
