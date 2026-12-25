@@ -1242,23 +1242,7 @@ HARDWARE_PROFILES = {
         "source_name": "Irancell Business official product announcement for FD-i40 B2",
         "source_url": "https://shop.irancell.ir/fa/product/848/"
     },
-    "nvg468mq": {
-        "status": "manufacturer_specs_found",
-        "manufacturer": "ARRIS",
-        "hardware_revision_note": "NVG468MQ Ethernet Voice Gateway; service-provider firmware and provisioning may vary. Do not assume compatibility with every ISP build.",
-        "specs": {
-            "wifi_standard": "Concurrent dual-band 802.11b/g/n on 2.4GHz and 802.11ac on 5GHz",
-            "wifi_mimo": {"2.4GHz": "3x3", "5GHz": "4x4"},
-            "ethernet": "1x Gigabit Ethernet WAN + 4x Gigabit Ethernet LAN",
-            "moca": "MoCA 2.0 Profile B, up to 600Mbps",
-            "voice": "Single-port dual-line FXS",
-            "usb": "USB 3.0 network interface",
-            "security": ["Stateful packet inspection firewall", "VPN passthrough (PPTP, L2TP, IPsec)"],
-            "management": ["TR-069/TR-098", "TR-104", "TR-111", "Web UI", "TR-064", "UPnP"]
-        },
-        "source_name": "ARRIS NVG468MQ official Ethernet Voice Gateway datasheet",
-        "source_url": "https://www.arris.com/globalassets/resources/data-sheets/nvg468mq.pdf"
-    },
+
 }
 
 
