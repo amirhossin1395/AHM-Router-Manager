@@ -1041,6 +1041,76 @@ HARDWARE_PROFILES = {
         "source_name": "Belkin RT1800 official user guide specifications",
         "source_url": "https://s3.belkin.com/support/assets/belkin/userguide/RT1800_USERGUIDE_INTL_LNKPG-00761_RevC00.pdf"
     },
+    "mg8702": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Motorola",
+        "hardware_revision_note": "MG8702 DOCSIS 3.1 cable modem/router; provider certification and firmware vary.",
+        "specs": {
+            "modem": "DOCSIS 3.1; backward compatible with DOCSIS 3.0 32x8",
+            "wifi_class": "AC3200",
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":1000,"5GHz":2167},
+            "mimo": "4x4 MU-MIMO",
+            "ethernet": "4x Gigabit Ethernet LAN",
+            "usb": "1x USB 3.0 host",
+            "security": ["SPI firewall","IP/MAC/port filtering","VPN passthrough"],
+            "other": ["DHCP server/client","NAT","Port forwarding/DMZ","Guest Wi-Fi"]
+        },
+        "source_name": "Motorola MG8702 official datasheet",
+        "source_url": "https://en-us.support.motorola.com/ci/fattach/get/83435422/1708540807/redirect/1/filename/Motorola%2BMG8702%2BData%2BSheet%2B-%2B2.23.23.pdf"
+    },
+    "mg7700": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Motorola",
+        "hardware_revision_note": "MG7700 DOCSIS 3.0 cable modem/router; published datasheet revision 04018.",
+        "specs": {
+            "modem": "DOCSIS 3.0, 24 downstream x 8 upstream channel bonding",
+            "wifi_class": "AC1900",
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":600,"5GHz":1300},
+            "mimo": "3x3 MIMO",
+            "ethernet": "4x Gigabit Ethernet LAN",
+            "antennas": "3 internal dual-band antennas",
+            "security": ["SPI firewall","IP/MAC/port filtering","VPN passthrough"],
+            "other": ["DHCP server/client","NAT","Port forwarding/DMZ","Guest Wi-Fi"]
+        },
+        "source_name": "Motorola MG7700 official product guides and datasheet listing",
+        "source_url": "https://help.motorolanetwork.com/kb/mg7700/mg7700-product-guides"
+    },
+    "mh7022": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Motorola",
+        "hardware_revision_note": "MH7022 is a kit with one router and one satellite; each individual unit is model MH7021.",
+        "specs": {
+            "wifi_class": "AC2200",
+            "wifi_standard": "Tri-band Wi-Fi 5 (802.11ac Wave 2) mesh",
+            "wifi_max_theoretical_mbps": {"2.4GHz":400,"5GHz_clients":866,"5GHz_backhaul":866},
+            "mimo": "2x2 on each of three radios",
+            "ethernet": "Router: 1x Gigabit WAN + 1x Gigabit LAN; satellite: 2x Gigabit LAN",
+            "mesh": "Dedicated 5GHz wireless backhaul; kit includes one router and one satellite",
+            "security": "WPA2-AES",
+            "other": ["Band steering","Seamless AP roaming","MU-MIMO","Air-time fairness"]
+        },
+        "source_name": "Motorola MH702x official datasheet",
+        "source_url": "https://en-ca.support.motorola.com/ci/fattach/get/82900576/1703022879/redirect/1/filename/MH702x-DataSheet-32320.pdf"
+    },
+    "g36": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "ARRIS / SURFboard",
+        "hardware_revision_note": "SURFboard G36 cable modem/router; DOCSIS cable compatibility is limited to supported cable ISPs and is not suitable for DSL or fiber ONTs.",
+        "specs": {
+            "modem": "DOCSIS 3.1; up to 32x8 DOCSIS 3.0 channels plus 2x2 OFDM/OFDMA DOCSIS 3.1 channels",
+            "wifi_class": "AX3000",
+            "wifi_standard": "Dual-band Wi-Fi 6 (802.11ax)",
+            "wifi_max_theoretical_mbps": {"2.4GHz_plus_5GHz":3000},
+            "ethernet": "1x 2.5GbE + 4x 1GbE",
+            "coax": "1x F-type cable modem connector",
+            "security": ["WPA","WPA2","WPA3","AES"],
+            "other": ["IPv4/IPv6","Guest network","Parental controls via SURFboard Central"]
+        },
+        "source_name": "ARRIS SURFboard G36 official product specifications",
+        "source_url": "https://arris.my.salesforce-sites.com/consumers/ConsumerProductDetail?c=SURFboard+Gateways&p=a0h4Q00000ZuW2ZQAV&pageIdentifier=specs"
+    },
 }
 
 
