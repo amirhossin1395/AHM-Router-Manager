@@ -1,52 +1,61 @@
 # AHM Router Manager
 
-**Local-first router management dashboard** · **Version 1.0.0 (foundation)** · **C-2026**
+**Local-first, multi-model router management console** · **C-2026** · **AHMDEV**
 
-AHM Router Manager is an open-source project for bringing supported routers into one local web dashboard. It uses a modular adapter architecture so device-specific integrations can be added without pretending every router exposes the same API.
+AHM Router Manager is an open-source local dashboard with a modular, model-specific adapter architecture. The current development milestone provides a hardware-free simulator for three Irancell model profiles.
 
-> **Current status:** the first runnable foundation is available. The dashboard and local server work without external services. Router discovery, live device metrics, and configuration changes are not yet implemented. The OpenWrt adapter currently reports its integration status only; it does not change router settings.
+> **Important compatibility notice:** FD-i40 B1, FD-i40 B2 and TF-i60 H1 currently run in **SIMULATOR mode only**. The project has not been physically tested with these devices. The simulator does not discover, connect to, read from, or change any real router.
 
-## فارسی
+## وضعیت پروژه | Project status
 
-**AHM Router Manager** یک پروژه متن‌باز و محلی برای مدیریت مودم‌ها و روترهای سازگار از طریق یک داشبورد وب یکپارچه است. معماری پروژه ماژولار است و برای هر برند، آداپتور جداگانه در نظر گرفته می‌شود.
+نسخه فعلی شامل داشبورد محلی، API شبیه‌ساز و پروفایل‌های مستقل برای سه مدل ایرانسل است. تمام مقادیر شبکه و دستگاه‌ها ساختگی هستند و تغییرات فقط در حافظه برنامه اعمال می‌شوند. هیچ پروتکل یا نشانی API تأییدنشده‌ای برای مودم واقعی جعل نشده است.
 
-> **وضعیت فعلی:** زیرساخت اولیه قابل اجراست و داشبورد محلی نمایش داده می‌شود. شناسایی خودکار روتر، دریافت آمار زنده و تغییر تنظیمات روتر هنوز پیاده‌سازی نشده‌اند. آداپتور OpenWrt در این نسخه فقط وضعیت یکپارچه‌سازی را اعلام می‌کند و تنظیمات روتر را تغییر نمی‌دهد.
+Current milestone includes a local dashboard, simulator API, and separate profiles for three Irancell models. All network/device values are synthetic; changes exist only in application memory. No unverified router endpoint or protocol is fabricated.
 
-## Features in this foundation
+### Current Irancell profiles
 
-- Local HTTP dashboard; no cloud account or telemetry.
-- Modular adapter registry.
-- Initial OpenWrt adapter scaffold.
-- Health endpoint and automated unit tests.
-- No router passwords stored and no configuration changes performed.
+| Model | Development status |
+|---|---|
+| Irancell FD-i40 B1 | Simulator only · hardware unverified |
+| Irancell FD-i40 B2 | Simulator only · hardware unverified |
+| Irancell TF-i60 H1 | Simulator only · hardware unverified |
 
-## Requirements
+### Dashboard areas
 
-- Python 3.10 or newer
-- A computer on the same trusted local network as the router (for future integrations)
+- Overview and simulated radio/network metrics
+- Wi-Fi, guest Wi-Fi, SSID, security, band, channel and visibility
+- LAN addressing, DHCP range and lease duration
+- WAN mode, APN, roaming, network preference and DNS
+- Connected-device list, traffic counters and simulated block/unblock
+- Firewall, SPI, UPnP, DMZ and MAC-filter controls
+- Parental-control domain list
+- Port-forwarding rules
+- Simulated SMS inbox
+- System hostname, timezone, LEDs, scheduled reboot setting
+- Simulated reboot/factory reset and event log
+- Persian (RTL) and English (LTR) interface
 
-## Run
+All listed controls are simulator operations, not verified hardware functions.
+
+## Run locally
+
+Requirements: Python 3.10+; no third-party Python packages are required.
 
 ```bash
 python run.py
 ```
 
-Open **http://127.0.0.1:8080** on the same computer.
+Open http://127.0.0.1:8080
 
-To make the dashboard reachable from other devices on your home LAN, set `AHM_HOST=0.0.0.0` before running. Only do this on a trusted private network. The current foundation has no login system, so do not expose it to the public internet or forward port 8080 on your router.
+The server binds to loopback only. Do not expose this development simulator to a public network. All simulator state is volatile and resets when the process restarts.
 
-Windows PowerShell:
+## API
 
-```powershell
-$env:AHM_HOST="0.0.0.0"
-python run.py
-```
-
-Linux/macOS:
-
-```bash
-AHM_HOST=0.0.0.0 python run.py
-```
+- `GET /api/health` — service and mode
+- `GET /api/models` — available simulator profiles
+- `GET /api/adapters` — registered adapter metadata
+- `GET /api/state/{model-id}` — simulated model state
+- `POST /api/action/{model-id}` — apply a simulator-only action
 
 ## Tests
 
@@ -54,36 +63,27 @@ AHM_HOST=0.0.0.0 python run.py
 python -m unittest discover -s tests -v
 ```
 
-## Architecture
+## Roadmap
 
-```text
-src/ahm_router_manager/
-  server.py                 Local HTTP server and API
-  core/registry.py          Adapter registry
-  adapters/base.py          Adapter contract
-  adapters/openwrt.py       OpenWrt integration scaffold
-  static/                   Dashboard assets
-tests/                      Standard-library unit tests
-docs/                       Security and adapter documentation
-```
+1. Complete Irancell simulator UX, API contracts and offline tests for the three model profiles.
+2. Add Hamrah-e Aval model profiles and simulator coverage.
+3. Add TP-Link model profiles and simulator coverage.
+4. Expand the unified catalog to other listed brands.
+5. Implement real-device integrations only from reliable model/firmware-specific documentation, with clear capability status and authorization.
+6. Hardware verification is a separate milestone; no device is marked hardware-verified without evidence.
 
-## Compatibility
+## Capability status policy
 
-A router is supported only after its exact model, firmware, authentication flow, and documented management API have been tested. Brand names alone do not guarantee compatibility. The first planned integration target is OpenWrt. Other vendors will be added only through documented and authorized interfaces.
+- `simulated`: works only against local synthetic data.
+- `documented`: protocol/API is supported by reliable documentation.
+- `implemented`: adapter code exists for the documented interface.
+- `verified`: tested against the exact model and firmware.
+- `unsupported` / `unverified`: not available as a real-device feature.
 
 ## Security
 
-- Use only on networks and devices you own or are authorized to administer.
-- Never commit router credentials, tokens, private keys, or personal network data.
-- Do not expose this initial unauthenticated dashboard to the internet.
-- Configuration-changing operations will require authentication, CSRF protection, explicit confirmation, and audit logging before they are introduced.
+Use only devices and networks you own or are authorized to administer. The simulator is loopback-only by default and stores no router credentials. Before any real-device write operation is introduced, the project must add authenticated access, secret handling, CSRF protection where applicable, explicit destructive-action confirmation, input validation, and audit logging.
 
-See [SECURITY.md](SECURITY.md) and [adapter guide](docs/ADAPTERS.md).
+See [SECURITY.md](SECURITY.md) and [docs/ADAPTERS.md](docs/ADAPTERS.md).
 
-## Project
-
-- Developer: **AHMDEV**
-- Copyright: **C-2026**
-- License: [MIT](LICENSE)
-
-Contributions and tested device reports are welcome. Please include exact model and firmware versions, with secrets removed.
+**Developer:** AHMDEV · **Copyright:** C-2026 · **License:** MIT
