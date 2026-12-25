@@ -1,10 +1,11 @@
-"""Dependency-free local dashboard and simulator API."""
+"""Dependency-free local dashboard, simulator, and read-only catalog API."""
 from __future__ import annotations
 import json, os
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 from ahm_router_manager import __version__
+from ahm_router_manager.core.catalog import get_catalog, get_capabilities
 from ahm_router_manager.core.registry import default_registry
 from ahm_router_manager.core.simulator import SIMULATOR
 STATIC_DIR=Path(__file__).parent/"static"
@@ -12,15 +13,18 @@ class Handler(BaseHTTPRequestHandler):
     server_version="AHM-Router-Manager"
     def do_GET(self):
         path=urlparse(self.path).path
-        if path=="/api/health": self._json({"ok":True,"app":"AHM Router Manager","version":__version__,"mode":"simulator"})
+        if path=="/api/health": self._json({"ok":True,"app":"AHM Router Manager","version":__version__,"mode":"simulator+catalog"})
         elif path=="/api/adapters": self._json({"adapters":[a.info().__dict__ for a in default_registry().all()]})
         elif path=="/api/models": self._json({"models":SIMULATOR.models()})
+        elif path=="/api/catalog": self._json({"models":get_catalog(),"count":len(get_catalog()),"hardware_verified":False})
+        elif path=="/api/capabilities": self._json({"capabilities":get_capabilities()})
         elif path.startswith("/api/state/"):
             try: self._json({"model":path.rsplit("/",1)[-1],"state":SIMULATOR.state(path.rsplit("/",1)[-1])})
             except KeyError: self._json({"error":"Unknown model"},404)
         elif path in ("/","/index.html"): self._file("index.html","text/html; charset=utf-8")
         elif path=="/styles.css": self._file("styles.css","text/css; charset=utf-8")
         elif path=="/app.js": self._file("app.js","text/javascript; charset=utf-8")
+        elif path=="/catalog.js": self._file("catalog.js","text/javascript; charset=utf-8")
         else: self._json({"error":"Not found"},404)
     def do_POST(self):
         if not urlparse(self.path).path.startswith("/api/action/"): return self._json({"error":"Not found"},404)
