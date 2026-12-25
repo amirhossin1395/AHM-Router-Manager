@@ -15,7 +15,8 @@ class HardwareCatalogTests(unittest.TestCase):
     def test_researched_profiles_have_sources_and_are_not_device_verified(self):
         for model_id in ("rt-ax58u", "rt-ax86u", "rt-ax88u", "rb941-2nd",
                          "ax3000t", "gl-mt6000", "gl-axt1800", "mr70x",
-                         "unifi-dream-router", "edgerouter-x", "mr7350", "nighthawk-mr6550",\n                         "rt6600ax", "wrx560", "rt2600ac"):
+                         "unifi-dream-router", "edgerouter-x", "mr7350", "nighthawk-mr6550",
+                         "rt6600ax", "wrx560", "rt2600ac"):
             profile = get_hardware_profile(model_id)
             self.assertTrue(profile["manufacturer_specs_found"])
             self.assertTrue(profile["source_url"].startswith("https://"))
