@@ -8,7 +8,7 @@ AHM Router Manager is an open-source, local-first router management project by *
 - 93 model-specific adapter entry files; most are catalog profiles rather than live hardware drivers.
 - Simulator support is separate from physical-device compatibility.
 - Four protocol integrations: MikroTik RouterOS REST, OpenWrt ubus JSON-RPC, FRITZ!Box TR-064 discovery, and the UniFi Network integration API.
-- MikroTik live writes currently cover router identity, DNS, NAT port-forward creation, IPv4 client-to-WAN firewall blocking, simple-queue QoS creation, DHCP static reservations and WireGuard peer provisioning on an existing interface. OpenWrt supports Wi-Fi SSID/passphrase and the existing LAN DHCP range through UCI with rollback-enabled apply. FRITZ!Box and UniFi remain read-only.
+- MikroTik live writes currently cover router identity, DNS, NAT port-forward creation, IPv4 client-to-WAN firewall blocking, simple-queue QoS creation, DHCP static reservations and WireGuard peer provisioning on an existing interface. OpenWrt supports Wi-Fi SSID/passphrase, the existing LAN DHCP range, IPv4 WAN firewall blocking, NAT port forwards and static DHCP reservations through UCI with rollback-enabled apply. FRITZ!Box and UniFi remain read-only.
 - Manufacturer-published hardware profiles cover 79 models, plus one operator-sourced Irancell FD-i40 B2 profile; 13 catalog records remain explicitly marked not researched.
 - No physical router model/firmware combination has been certified by this project.
 
@@ -25,7 +25,7 @@ Open the local address printed by the application (default: `http://127.0.0.1:80
 The protocol workspace supports live reads. MikroTik writes use allow-listed operations and a server-side 90-second single-use preview token, exact target/payload binding, stale-state re-read, separate confirmation, and post-write read-back. OpenWrt UCI writes use rollback-enabled apply and confirm only after read-back. The old direct write endpoint is disabled. Do not treat other simulator controls as physical-device controls.
 
 - **MikroTik:** RouterOS v7 REST over HTTPS; dedicated least-privilege REST/API user.
-- **OpenWrt:** ubus JSON-RPC over HTTPS; guarded UCI writes for an existing Wi-Fi interface and the existing LAN DHCP range.
+- **OpenWrt:** ubus JSON-RPC over HTTPS; guarded UCI writes for existing Wi-Fi/LAN DHCP settings plus IPv4 firewall block rules, NAT redirects and static DHCP host entries.
 - **FRITZ!Box:** local TR-064 service discovery; current adapter does not invoke SOAP mutations.
 - **UniFi:** Network integration API; current adapter is read-only.
 
