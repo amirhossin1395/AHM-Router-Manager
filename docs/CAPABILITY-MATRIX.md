@@ -8,7 +8,7 @@
 - Catalog listing is not proof of hardware compatibility.
 
 ## Hardware research status / وضعیت پژوهش سخت‌افزار
-Manufacturer-published hardware specification profiles currently exist for 22 models:
+Manufacturer-published hardware specification profiles currently exist for 27 models:
 - ASUS: RT-AX58U, RT-AX86U, RT-AX88U
 - MikroTik: RB941-2nD
 - Xiaomi: AX3000T
@@ -22,10 +22,15 @@ Manufacturer-published hardware specification profiles currently exist for 22 mo
 - DrayTek: Vigor 2865, Vigor 2927, Vigor 2765
 - AVM: FRITZ!Box 7590 AX
 - Nokia: FastMile 5G Gateway 3.2
+- TP-Link: TL-MR6400
+- MERCUSYS: MR80X
+- NETGEAR: RAX50
+- Linksys: MX4200
+- Ubiquiti: UniFi Dream Machine SE (UDM-SE)
 
-The remaining 71 catalog records are explicitly marked `not_researched`; no CPU, RAM, flash, radio, LTE category, or port layout is guessed. Regional variants and hardware revisions must be checked against the physical label.
+The remaining 66 catalog records are explicitly marked `not_researched`; no CPU, RAM, flash, radio, LTE category, or port layout is guessed. Regional variants and hardware revisions must be checked against the physical label.
 
-مشخصات منتشرشده سازنده فعلاً برای ۲۲ مدل ثبت شده است. ۷۱ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
+مشخصات منتشرشده سازنده فعلاً برای ۲۷ مدل ثبت شده است. ۶۶ مدل دیگر تا یافتن منبع معتبر، بررسی‌نشده هستند و برای آن‌ها مشخصات سخت‌افزاری حدس زده نمی‌شود.
 
 Manufacturer specs are model-level public facts, not proof that the user's exact device or firmware matches them. Every profile keeps `hardware_verified: false`.
 
