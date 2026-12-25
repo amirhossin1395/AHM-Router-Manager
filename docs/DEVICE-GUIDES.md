@@ -40,7 +40,7 @@ All model records are bilingual catalog entries. Listing a model does not imply 
 | TOTOLINK (توتولینک) | X5000R, A720R, A3002RU |
 | NETIS (نتیس) | N6, N4, WF2780 |
 
-**Total / مجموع:** 31 brands · 93 model records.
+**Total / مجموع:** 31 brands · 93 model records.\n\n## Hardware research / پژوهش سخت‌افزار\nManufacturer-published specifications are currently indexed for 11 models: ASUS RT-AX58U, RT-AX86U, RT-AX88U; MikroTik RB941-2nD; Xiaomi AX3000T; GL.iNet Flint 2 (GL-MT6000) and Slate AX (GL-AXT1800); MERCUSYS MR70X; Ubiquiti UniFi Dream Router and EdgeRouter X; Linksys MR7350. The remaining 82 models are marked not researched.\n\nمشخصات رسمی سازنده فعلاً برای ۱۱ مدل ثبت شده است. ۸۲ مدل دیگر تا زمان یافتن منبع معتبر، بدون حدس‌زدن CPU، RAM، حافظه، مودم سلولی یا پورت‌ها، بررسی‌نشده باقی می‌مانند.\n\nUse `GET /api/hardware` for all profiles and `GET /api/hardware/{model_id}` for one model.
 
 ## وضعیت پشتیبانی | Support status
 - **simulated-dedicated:** dedicated synthetic profile; no hardware support claim.

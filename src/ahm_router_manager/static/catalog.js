@@ -4,8 +4,8 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let catalog = [], capabilities = [], filter = "";
   const labels = {
-    fa: {title:"کاتالوگ دستگاه‌ها و نقشه قابلیت‌ها",desc:"فهرست مدل‌ها، کد آداپتور اختصاصی و وضعیت پیاده‌سازی.",search:"جست‌وجوی برند یا مدل…",models:"مدل ثبت‌شده",features:"قابلیت‌های پنل",simstatus:"شبیه‌ساز عمومی",dedicated:"شبیه‌ساز اختصاصی",planned:"در نقشه راه",notverified:"سخت‌افزار تأیید نشده",guide:"راهنمای مدل",code:"کد مدل",notice:"برای هر مدل پوشه و فایل adapter.py اختصاصی وجود دارد. کدهای فعلی برای مدل‌های عمومی فقط نقطه شروع امن هستند و به مودم واقعی وصل نمی‌شوند."},
-    en: {title:"Device catalog & capability roadmap",desc:"Model list, dedicated adapter source and implementation status.",search:"Search brand or model…",models:"Registered models",features:"Dashboard capabilities",simstatus:"Generic simulator",dedicated:"Dedicated simulator",planned:"Planned",notverified:"Hardware not verified",guide:"Model guide",code:"Model code",notice:"Every model has its own folder and adapter.py entry. Generic model files are safe starting points only and do not connect to physical routers."}
+    fa: {title:"کاتالوگ دستگاه‌ها و نقشه قابلیت‌ها",desc:"فهرست مدل‌ها، کد آداپتور اختصاصی و وضعیت پیاده‌سازی.",search:"جست‌وجوی برند یا مدل…",models:"مدل ثبت‌شده",hardware:"اطلاعات سخت‌افزاری منتشرشده",unknownHardware:"اطلاعات رسمی هنوز بررسی نشده",hardwareSource:"منبع سازنده",features:"قابلیت‌های پنل",simstatus:"شبیه‌ساز عمومی",dedicated:"شبیه‌ساز اختصاصی",planned:"در نقشه راه",notverified:"سخت‌افزار تأیید نشده",guide:"راهنمای مدل",code:"کد مدل",notice:"برای هر مدل پوشه و فایل adapter.py اختصاصی وجود دارد. کدهای فعلی برای مدل‌های عمومی فقط نقطه شروع امن هستند و به مودم واقعی وصل نمی‌شوند."},
+    en: {title:"Device catalog & capability roadmap",desc:"Model list, dedicated adapter source and implementation status.",search:"Search brand or model…",models:"Registered models",hardware:"Published hardware specifications",unknownHardware:"Manufacturer specifications not researched yet",hardwareSource:"Manufacturer source",features:"Dashboard capabilities",simstatus:"Generic simulator",dedicated:"Dedicated simulator",planned:"Planned",notverified:"Hardware not verified",guide:"Model guide",code:"Model code",notice:"Every model has its own folder and adapter.py entry. Generic model files are safe starting points only and do not connect to physical routers."}
   };
   const tr = key => labels[fa()?"fa":"en"][key];
   async function load() {
@@ -21,7 +21,7 @@
       button.textContent=fa()?"کاتالوگ و قابلیت‌ها":"Catalog & features"; nav.append(button);
     }
   }
-  function render() {
+  function hardwareFacts(h) {\n    if (!h || !h.manufacturer_specs_found) return `<p class="hardware-unknown">${tr("unknownHardware")}</p>`;\n    const s=h.specs||{};\n    const facts=[["CPU",s.cpu],["RAM",s.ram_mb ? `${s.ram_mb} MB` : null],["Flash",s.flash_mb ? `${s.flash_mb} MB` : null],["Wi-Fi",s.wifi_class || s.wifi_standard],["Ethernet",s.ethernet]] .filter(x=>x[1]).slice(0,4);\n    return `<p class="hardware-label">${tr("hardware")}</p><ul class="hardware-facts">${facts.map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join("")}</ul><a href="${esc(h.source_url)}" target="_blank" rel="noopener">${tr("hardwareSource")}</a><small> · ${esc(h.hardware_revision_note || "Verify exact hardware revision")}</small>`;\n  }\n  function render() {
     const content=document.querySelector("#content"); if (!content) return;
     const visible=catalog.filter(x=>!filter || (x.brand+" "+x.model).toLowerCase().includes(filter.toLowerCase()));
     content.innerHTML = `
@@ -29,7 +29,7 @@
         <div class="catalog-tools"><input id="ahm-catalog-search" type="search" placeholder="${tr("search")}" value="${esc(filter)}"><span>${visible.length} / ${catalog.length} ${tr("models")}</span></div>
         <div class="catalog-grid">${visible.map(x=>`
           <div class="catalog-card"><div class="catalog-card-top"><b>${esc(x.brand)}</b><span class="status ${x.status}">${x.status==="simulated-dedicated"?tr("dedicated"):tr("simstatus")}</span></div>
-          <strong>${esc(x.model)}</strong><small>${esc(x.id)}</small><p>${tr("notverified")}</p>
+          <strong>${esc(x.model)}</strong><small>${esc(x.id)}</small><p>${tr("notverified")}</p>${hardwareFacts(x.hardware)}
           <div class="model-links"><a href="https://github.com/amirhossin1395/AHM-Router-Manager/blob/main/${esc(x.guide)}" target="_blank" rel="noopener">${tr("guide")}</a><a href="https://github.com/amirhossin1395/AHM-Router-Manager/blob/main/${esc(x.adapter)}" target="_blank" rel="noopener">${tr("code")}</a></div></div>`).join("")}</div>
         <div class="catalog-notice">${tr("notice")}</div></article>
       <article class="panel"><h2>${tr("features")}</h2><div class="capability-grid">${capabilities.map(x=>`
