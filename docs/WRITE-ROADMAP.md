@@ -77,6 +77,13 @@ Unsupported domains must be disabled per device, not simulated as real operation
 - The legacy direct write endpoint is disabled.
 - This safety flow currently protects only the two existing MikroTik writes. It does not imply Wi-Fi, LAN, DHCP, firewall, NAT, VPN or QoS writes exist.
 
+## Completed live write scope / دامنه نوشتن زنده تکمیل‌شده
+
+- MikroTik RouterOS REST: identity and DNS writes, guarded by one-time preview/commit.
+- OpenWrt ubus UCI: update an existing `wifi-iface` SSID/passphrase and the existing `lan` DHCP range. Changes use `uci apply` with rollback enabled for 90 seconds; the server confirms only after read-back matches.
+- OpenWrt Wi-Fi passphrases are masked in previews and audit logs. Only the exact existing UCI section types are accepted.
+- No physical router has been tested. LAN IP, firewall, NAT, VPN, QoS, WAN, and other features remain unimplemented for live writes.
+
 ## Delivery sequence / ترتیب تحویل
 
 1. **Write safety core:** capability discovery, operation schemas, plan/preview/commit lifecycle, one-time confirmation token, stale-state detection, audit redaction, and tests.

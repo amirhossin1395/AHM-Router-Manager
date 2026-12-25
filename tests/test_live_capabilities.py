@@ -6,16 +6,23 @@ from ahm_router_manager.server import LIVE_CAPABILITY_DOMAINS, PROTOCOLS, _live_
 
 
 class LiveCapabilityReportTests(unittest.TestCase):
-    def test_only_two_routeros_writes_are_advertised(self):
+    def test_only_allowlisted_writes_are_advertised(self):
         report = _live_capability_report()
-        self.assertEqual(report["protocols"]["mikrotik"]["write_operations"],
-                         ["set_identity", "set_dns"])
-        for driver in ("openwrt", "fritz", "unifi"):
+        self.assertEqual(report["protocols"]["mikrotik"]["write_operations"], ["set_identity", "set_dns"])
+        self.assertEqual(report["protocols"]["openwrt"]["write_operations"], ["set_wifi", "set_dhcp_range"])
+        for driver in ("fritz", "unifi"):
             self.assertEqual(report["protocols"][driver]["write_operations"], [])
+
+    def test_partial_domains_are_explicit_and_scoped(self):
+        report = _live_capability_report()
+        self.assertEqual(report["domains"]["wifi"]["status"], "partial")
+        self.assertEqual(report["domains"]["wifi"]["protocols"], {"openwrt": ["set_wifi"]})
+        self.assertEqual(report["domains"]["dhcp"]["status"], "partial")
+        self.assertEqual(report["domains"]["dhcp"]["protocols"], {"openwrt": ["set_dhcp_range"]})
 
     def test_unimplemented_domains_are_not_claimed_live(self):
         report = _live_capability_report()
-        for domain in ("wifi", "lan", "dhcp", "firewall", "vpn", "qos"):
+        for domain in ("lan", "firewall", "vpn", "qos", "nat_port_forwarding", "wan"):
             self.assertEqual(report["domains"][domain]["status"], "simulator_only")
             self.assertEqual(report["domains"][domain]["protocols"], {})
 
@@ -25,10 +32,9 @@ class LiveCapabilityReportTests(unittest.TestCase):
         self.assertFalse(report["model_firmware_verified"])
 
     def test_protocol_write_lists_match_actual_allowlist(self):
-        self.assertEqual(tuple(PROTOCOLS["mikrotik"]["write_operations"]),
-                         ("set_identity", "set_dns"))
-        self.assertTrue(all(not PROTOCOLS[d]["write_operations"]
-                            for d in ("openwrt", "fritz", "unifi")))
+        self.assertEqual(tuple(PROTOCOLS["mikrotik"]["write_operations"]), ("set_identity", "set_dns"))
+        self.assertEqual(tuple(PROTOCOLS["openwrt"]["write_operations"]), ("set_wifi", "set_dhcp_range"))
+        self.assertTrue(all(not PROTOCOLS[d]["write_operations"] for d in ("fritz", "unifi")))
 
 
 if __name__ == "__main__":
