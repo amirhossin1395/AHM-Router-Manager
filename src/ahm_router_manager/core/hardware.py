@@ -937,6 +937,24 @@ HARDWARE_PROFILES = {
         "source_name": "Apple AirPort Extreme 802.11ac official technical specifications",
         "source_url": "https://support.apple.com/en-gb/112419"
     },
+    "wf2780": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "NETIS",
+        "hardware_revision_note": "WF2780 V3 is shown in the manufacturer package contents; confirm the device hardware version before firmware decisions.",
+        "specs": {
+            "wifi_class": "AC1200",
+            "wifi_standard": "Dual-band Wi-Fi 5 (802.11ac/a/b/g/n)",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300,"5GHz":867},
+            "chipset": "Realtek RTL8197FH-VG5 + RTL8812FR-CG + RTL8367RB-VC-CG",
+            "ram_mb": 128,
+            "flash_mb": 8,
+            "ethernet": "1x Gigabit WAN + 4x Gigabit LAN",
+            "antennas": "4x external fixed 5 dBi antennas",
+            "other": ["Mesh","Multi-SSID","Bandwidth control","VPN passthrough","Virtual server/DMZ"]
+        },
+        "source_name": "NETIS WF2780 official product specifications",
+        "source_url": "https://www.netis-systems.com/products/WF2780.html"
+    },
 }
 
 
