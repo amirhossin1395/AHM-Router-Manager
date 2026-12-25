@@ -1207,6 +1207,37 @@ HARDWARE_PROFILES = {
         "source_name": "NETIS N4 official product specification page",
         "source_url": "https://www.netisru.com/products/N4.html"
     },
+    "airport-express-a1392": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Apple",
+        "hardware_revision_note": "AirPort Express 802.11n, 2nd generation (A1392).",
+        "specs": {
+            "wifi_standard": "Simultaneous dual-band 802.11a/b/g/n",
+            "ethernet": "1x 10/100BASE-T WAN + 1x 10/100BASE-T LAN",
+            "usb": "1x USB 2.0 for printer sharing",
+            "audio": "3.5mm analog/optical digital audio output",
+            "security": ["WPA/WPA2","WPA/WPA2 Enterprise","NAT firewall","MAC filtering"],
+            "features": ["DHCP","NAT","PPPoE","VPN passthrough","IPv6","AirPlay"]
+        },
+        "source_name": "Apple AirPort Express 802.11n (2nd generation) official technical specifications",
+        "source_url": "https://support.apple.com/en-ae/112421"
+    },
+    "airport-time-capsule-a1470": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Apple",
+        "hardware_revision_note": "AirPort Time Capsule 802.11ac tower (A1470); 2TB and 3TB storage configurations were sold.",
+        "specs": {
+            "wifi_standard": "Simultaneous dual-band 802.11a/b/g/n/ac",
+            "antennas": "Six-element beamforming antenna array",
+            "ethernet": "1x Gigabit WAN + 3x Gigabit LAN",
+            "usb": "1x USB 2.0 for printer or hard drive",
+            "storage": ["2TB SATA hard drive","3TB SATA hard drive"],
+            "security": ["WPA/WPA2","WPA/WPA2 Enterprise","NAT firewall","MAC filtering","Time-based access control"],
+            "features": ["DHCP","NAT","PPPoE","VPN passthrough","IPv6","Time Machine backup"]
+        },
+        "source_name": "Apple AirPort Time Capsule 802.11ac official technical specifications",
+        "source_url": "https://support.apple.com/en-mt/112420"
+    },
 }
 
 
