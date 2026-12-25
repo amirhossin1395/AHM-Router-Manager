@@ -989,6 +989,58 @@ HARDWARE_PROFILES = {
         "source_name": "B622-335 LTE CPE product description, Issue 01 (OEM document)",
         "source_url": "https://mikrotech.co.za/wp-content/uploads/2022/08/HW-B622-335.pdf"
     },
+    "4a-gigabit": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Xiaomi",
+        "hardware_revision_note": "Mi Router 4A Gigabit Edition; do not merge specifications for the non-Gigabit 4A or 4A 100M variants.",
+        "specs": {
+            "cpu": "MediaTek MT7621A dual-core 880 MHz",
+            "ram_mb": 128,
+            "ram_type": "DDR3",
+            "flash_mb": 16,
+            "storage_type": "NOR flash",
+            "wifi_class": "AC1200",
+            "wifi_max_theoretical_mbps": {"2.4GHz":300,"5GHz":867},
+            "mimo": {"2.4GHz":"2x2","5GHz":"2x2"},
+            "ethernet": "1x Gigabit WAN + 2x Gigabit LAN",
+            "antennas": "4 external antennas: 2x 2.4GHz 5dBi + 2x 5GHz 6dBi",
+            "software": "MiWiFi ROM based on customized OpenWrt"
+        },
+        "source_name": "Xiaomi Mi Router 4A Gigabit Edition official specifications",
+        "source_url": "https://www.mi.com/global/product/mi-router-4a-gigabit-edition/specs/"
+    },
+    "rt3200": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Belkin",
+        "hardware_revision_note": "Belkin RT3200 AX3200 model; hardware revision and region may affect firmware support.",
+        "specs": {
+            "wifi_class": "AX3200",
+            "wifi_standard": "Dual-band Wi-Fi 6 (802.11ax)",
+            "ethernet": "Gigabit Ethernet ports: 1x Internet/WAN + 4x LAN",
+            "antennas": "4 internal antennas",
+            "usb": "1x USB 2.0",
+            "security": ["WPA2 Personal","WPA3 Personal","WPA2/WPA3 mixed","WPA2/WPA3 Enterprise"],
+            "other": ["UPnP","EasyMesh (with supported firmware)"]
+        },
+        "source_name": "Belkin RT3200 official user guide specifications",
+        "source_url": "https://s3.belkin.com/support/assets/belkin/userguide/RT3200_USERGUIDE_LNKPG-00736%20RevB00.pdf"
+    },
+    "rt1800": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Belkin",
+        "hardware_revision_note": "Belkin RT1800 AX1800 model; confirm hardware revision before firmware or compatibility decisions.",
+        "specs": {
+            "wifi_class": "AX1800",
+            "wifi_standard": "Dual-band Wi-Fi 6 (802.11ax)",
+            "ethernet": "Gigabit Ethernet ports: 1x Internet/WAN + 4x LAN",
+            "antennas": "4 internal antennas",
+            "usb": "1x USB 3.0",
+            "security": ["WPA2 Personal","WPA3 Personal","WPA2/WPA3 mixed"],
+            "other": ["UPnP","EasyMesh (with supported firmware)"]
+        },
+        "source_name": "Belkin RT1800 official user guide specifications",
+        "source_url": "https://s3.belkin.com/support/assets/belkin/userguide/RT1800_USERGUIDE_INTL_LNKPG-00761_RevC00.pdf"
+    },
 }
 
 
