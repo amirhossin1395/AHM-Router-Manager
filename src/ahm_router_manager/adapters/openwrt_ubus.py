@@ -1,4 +1,4 @@
-"""Read-only OpenWrt ubus JSON-RPC adapter. C-2026."""
+"""OpenWrt ubus JSON-RPC adapter with bounded UCI writes. C-2026."""
 from __future__ import annotations
 from typing import Any
 from ahm_router_manager.adapters.base import AdapterInfo, RouterAdapter
