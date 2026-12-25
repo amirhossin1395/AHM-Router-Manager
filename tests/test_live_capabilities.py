@@ -23,6 +23,6 @@ class LiveCapabilityReportTests(unittest.TestCase):
  def test_hardware_never_claimed_verified(self):
   r=_live_capability_report(); self.assertFalse(r['hardware_verified']); self.assertFalse(r['model_firmware_verified'])
  def test_protocol_allowlists_match(self):
-  self.assertEqual(tuple(PROTOCOLS['mikrotik']['write_operations']),('set_identity','set_dns','add_port_forward','add_firewall_block','add_simple_queue','add_dhcp_reservation'))
+  self.assertEqual(tuple(PROTOCOLS['mikrotik']['write_operations']),('set_identity','set_dns','add_port_forward','add_firewall_block','add_simple_queue','add_dhcp_reservation','add_wireguard_peer'))
   self.assertEqual(tuple(PROTOCOLS['openwrt']['write_operations']),('set_wifi','set_dhcp_range'))
 if __name__=='__main__': unittest.main()
