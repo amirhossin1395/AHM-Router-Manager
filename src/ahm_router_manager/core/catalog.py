@@ -13,16 +13,16 @@ BRANDS = [
 ("apple","Apple","اپل",[("airport-express-a1392","AirPort Express A1392"),("airport-extreme-a1521","AirPort Extreme A1521"),("airport-time-capsule-a1470","Time Capsule A1470")]),
 ("asus","ASUS","ایسوس",[("rt-ax58u","RT-AX58U"),("rt-ax86u","RT-AX86U"),("rt-ax88u","RT-AX88U")]),
 ("nokia","Nokia","نوکیا",[("fastmile-5g-gateway-3-2","FastMile 5G Gateway 3.2"),("fastmile-gateway-4","FastMile Gateway 4"),("wifi-beacon-g6","WiFi Beacon 6")]),
-    ("netgear", "NETGEAR", "نت‌گیر", [("nighthawk-mr6550", "Nighthawk M6 Pro MR6550"), ("rax50", "Nighthawk RAX50"), ("orbi-rbk752", "Orbi RBK752")]),
-    ("linksys", "Linksys", "لینک‌سیس", [("mr7350", "MR7350"), ("mr7500", "MR7500"), ("mx4200", "Velop MX4200")]),
-    ("tenda", "Tenda", "تندا", [("rx9-pro", "RX9 Pro"), ("ac10u", "AC10U"), ("4g09", "4G09")]),
-    ("mercusys", "Mercusys", "مرکوسیس", [("mr70x", "MR70X"), ("mr80x", "MR80X"), ("mb110-4g", "MB110-4G")]),
-    ("xiaomi", "Xiaomi", "شیائومی", [("ax3000t", "Router AX3000T"), ("ax6000", "Router AX6000"), ("4a-gigabit", "Mi Router 4A Gigabit Edition")]),
-    ("gl-inet", "GL.iNet", "جی‌ال.آی‌نت", [("gl-mt6000", "Flint 2 (GL-MT6000)"), ("gl-mt3000", "Beryl AX (GL-MT3000)"), ("gl-axt1800", "Slate AX (GL-AXT1800)")]),
-    ("zyxel", "Zyxel", "زایکسل", [("nr5103e", "NR5103E"), ("armor-g5", "Armor G5"), ("vmg8825-t50", "VMG8825-T50")]),
-    ("draytek", "DrayTek", "درایتک", [("vigor-2865", "Vigor 2865"), ("vigor-2927", "Vigor 2927"), ("vigor-2765", "Vigor 2765")]),
-    ("ubiquiti", "Ubiquiti", "یوبیکویتی", [("unifi-dream-router", "UniFi Dream Router (UDR)"), ("udm-se", "UniFi Dream Machine SE"), ("edgerouter-x", "EdgeRouter X")]),
-    ("cisco", "Cisco", "سیسکو", [("rv160", "RV160"), ("rv340", "RV340"), ("rv345", "RV345")]),
+("netgear","NETGEAR","نت‌گیر",[("nighthawk-mr6550","Nighthawk M6 Pro MR6550"),("rax50","Nighthawk RAX50"),("orbi-rbk752","Orbi RBK752")]),
+("linksys","Linksys","لینک‌سیس",[("mr7350","MR7350"),("mr7500","MR7500"),("mx4200","Velop MX4200")]),
+("tenda","Tenda","تندا",[("rx9-pro","RX9 Pro"),("ac10u","AC10U"),("4g09","4G09")]),
+("mercusys","Mercusys","مرکوسیس",[("mr70x","MR70X"),("mr80x","MR80X"),("mb110-4g","MB110-4G")]),
+("xiaomi","Xiaomi","شیائومی",[("ax3000t","Router AX3000T"),("ax6000","Router AX6000"),("4a-gigabit","Mi Router 4A Gigabit Edition")]),
+("gl-inet","GL.iNet","جی‌ال.آی‌نت",[("gl-mt6000","Flint 2 (GL-MT6000)"),("gl-mt3000","Beryl AX (GL-MT3000)"),("gl-axt1800","Slate AX (GL-AXT1800)")]),
+("zyxel","Zyxel","زایکسل",[("nr5103e","NR5103E"),("armor-g5","Armor G5"),("vmg8825-t50","VMG8825-T50")]),
+("draytek","DrayTek","درایتک",[("vigor-2865","Vigor 2865"),("vigor-2927","Vigor 2927"),("vigor-2765","Vigor 2765")]),
+("ubiquiti","Ubiquiti","یوبیکویتی",[("unifi-dream-router","UniFi Dream Router (UDR)"),("udm-se","UniFi Dream Machine SE"),("edgerouter-x","EdgeRouter X")]),
+("cisco","Cisco","سیسکو",[("rv160","RV160"),("rv340","RV340"),("rv345","RV345")]),
 ]
 
 CAPABILITIES = [
@@ -57,8 +57,11 @@ def get_catalog():
     dedicated = {"fd-i40-b1", "fd-i40-b2", "tf-i60-h1"}
     return [
         {"id": mid, "brand_id": bid, "brand": brand, "brand_fa": brand_fa,
-         "model": model, "status": "simulated-dedicated" if mid in dedicated else "simulated-generic",
-         "guide": "docs/DEVICE-GUIDES.md", "hardware_verified": False}
+         "model": model,
+         "status": "simulated-dedicated" if mid in dedicated else "simulated-generic",
+         "guide": f"devices/{bid}/{mid}/README.md",
+         "adapter": f"devices/{bid}/{mid}/adapter.py",
+         "hardware_verified": False}
         for bid, brand, brand_fa, models in BRANDS for mid, model in models
     ]
 

@@ -4,8 +4,8 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let catalog = [], capabilities = [], filter = "";
   const labels = {
-    fa: {title:"کاتالوگ دستگاه‌ها و نقشه قابلیت‌ها",desc:"فهرست مدل‌های ثبت‌شده و وضعیت پیاده‌سازی قابلیت‌ها.",search:"جست‌وجوی برند یا مدل…",models:"مدل ثبت‌شده",features:"قابلیت‌های پنل",simstatus:"شبیه‌ساز عمومی",dedicated:"شبیه‌ساز اختصاصی",planned:"در نقشه راه",notverified:"سخت‌افزار تأیید نشده",guide:"راهنمای مدل",notice:"تمام ۶۳ مدل در شبیه‌ساز محلی قابل انتخاب‌اند؛ سه مدل ایرانسل پروفایل اختصاصی و ۶۰ مدل دیگر پروفایل عمومی دارند. هیچ دستگاه واقعی متصل نمی‌شود."},
-    en: {title:"Device catalog & capability roadmap",desc:"Registered model list and implementation status for each capability.",search:"Search brand or model…",models:"Registered models",features:"Dashboard capabilities",simstatus:"Generic simulator",dedicated:"Dedicated simulator",planned:"Planned",notverified:"Hardware not verified",guide:"Model guide",notice:"All 63 models are selectable in the local simulator: three Irancell models have dedicated profiles and 60 models have generic profiles. No physical device is connected."}
+    fa: {title:"کاتالوگ دستگاه‌ها و نقشه قابلیت‌ها",desc:"فهرست مدل‌ها، کد آداپتور اختصاصی و وضعیت پیاده‌سازی.",search:"جست‌وجوی برند یا مدل…",models:"مدل ثبت‌شده",features:"قابلیت‌های پنل",simstatus:"شبیه‌ساز عمومی",dedicated:"شبیه‌ساز اختصاصی",planned:"در نقشه راه",notverified:"سخت‌افزار تأیید نشده",guide:"راهنمای مدل",code:"کد مدل",notice:"برای هر مدل پوشه و فایل adapter.py اختصاصی وجود دارد. کدهای فعلی برای مدل‌های عمومی فقط نقطه شروع امن هستند و به مودم واقعی وصل نمی‌شوند."},
+    en: {title:"Device catalog & capability roadmap",desc:"Model list, dedicated adapter source and implementation status.",search:"Search brand or model…",models:"Registered models",features:"Dashboard capabilities",simstatus:"Generic simulator",dedicated:"Dedicated simulator",planned:"Planned",notverified:"Hardware not verified",guide:"Model guide",code:"Model code",notice:"Every model has its own folder and adapter.py entry. Generic model files are safe starting points only and do not connect to physical routers."}
   };
   const tr = key => labels[fa()?"fa":"en"][key];
   async function load() {
@@ -30,7 +30,7 @@
         <div class="catalog-grid">${visible.map(x=>`
           <div class="catalog-card"><div class="catalog-card-top"><b>${esc(x.brand)}</b><span class="status ${x.status}">${x.status==="simulated-dedicated"?tr("dedicated"):tr("simstatus")}</span></div>
           <strong>${esc(x.model)}</strong><small>${esc(x.id)}</small><p>${tr("notverified")}</p>
-          <a href="https://github.com/amirhossin1395/AHM-Router-Manager/blob/main/docs/DEVICE-GUIDES.md" target="_blank" rel="noopener">${tr("guide")} ↗</a></div>`).join("")}</div>
+          <div class="model-links"><a href="https://github.com/amirhossin1395/AHM-Router-Manager/blob/main/${esc(x.guide)}" target="_blank" rel="noopener">${tr("guide")}</a><a href="https://github.com/amirhossin1395/AHM-Router-Manager/blob/main/${esc(x.adapter)}" target="_blank" rel="noopener">${tr("code")}</a></div></div>`).join("")}</div>
         <div class="catalog-notice">${tr("notice")}</div></article>
       <article class="panel"><h2>${tr("features")}</h2><div class="capability-grid">${capabilities.map(x=>`
         <div class="capability"><span>${fa()?esc(x.name_fa):esc(x.name)}</span><b class="status ${x.status}">${x.status==="simulator"?tr("simstatus"):tr("planned")}</b></div>`).join("")}</div></article>`;
