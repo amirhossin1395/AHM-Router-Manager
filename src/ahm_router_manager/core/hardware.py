@@ -1209,6 +1209,40 @@ HARDWARE_PROFILES = {
         "source_name": "ARRIS NVG468MQ Ethernet Voice Gateway official datasheet",
         "source_url": "https://www.arris.com/globalassets/resources/data-sheets/nvg468mq.pdf"
     },
+    "vmg8825-t50": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "Zyxel",
+        "hardware_revision_note": "VMG8825-T50 VDSL2 gateway; ISP firmware and regional configurations can differ.",
+        "specs": {
+            "dsl": "VDSL2/ADSL2+ modem with Ethernet WAN fallback",
+            "wifi_standard": "Dual-band 802.11ac/n Wi-Fi",
+            "ethernet": "4x Gigabit Ethernet LAN + 1x Gigabit Ethernet WAN",
+            "dsl_port": "1x RJ11 DSL",
+            "usb": "1x USB 2.0 + 1x USB 3.0",
+            "voice": "2x RJ11 phone ports",
+            "mesh": "MPro Mesh supported extenders (firmware/operator dependent)",
+            "other": ["Parental control schedule","Wake-on-LAN","IPv4/IPv6"]
+        },
+        "source_name": "Zyxel VMG8825-T50 official user guide and device comparison table",
+        "source_url": "https://download.zyxel.com/VMG3625-T50B/user_guide/VMG3625-T50B_2.pdf"
+    },
+    "sbg8300": {
+        "status": "manufacturer_specs_found",
+        "manufacturer": "ARRIS / SURFboard",
+        "hardware_revision_note": "SBG8300 DOCSIS 3.1 cable gateway; provider compatibility must be checked before activation.",
+        "specs": {
+            "modem": "DOCSIS 3.1; 2x2 OFDM/OFDMA plus up to 32x8 DOCSIS 3.0 channels",
+            "wifi_class": "AC2350",
+            "wifi_standard": "Concurrent dual-band Wi-Fi 5 (802.11ac Wave 2)",
+            "mimo": {"2.4GHz":"3x3 802.11n","5GHz":"4x4 802.11ac MU-MIMO"},
+            "ethernet": "4x Gigabit Ethernet LAN",
+            "processor": "Multi-processor architecture with ARM and Atom application processors (exact models not specified)",
+            "security": ["WPA/WPA2","AES"],
+            "other": ["Primary/secondary/guest SSIDs","IPv4/IPv6","SURFboard Manager"]
+        },
+        "source_name": "ARRIS SBG8300 original manufacturer datasheet (hosted by ISP)",
+        "source_url": "https://www.sparklight.com/~/media/sharepoint/Documents/help-center/sbg8300_data_sheet-_rev_d.pdf"
+    },
 }
 
 
