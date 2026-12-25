@@ -1,41 +1,83 @@
-# Model adapter architecture | معماری آداپتور مدل‌ها
+# AHM Router Manager — Adapter and security reference | راهنمای آداپتورها و امنیت
 
-## Current implementation status
+**AHMDEV · C-2026**
 
-- 93 model-specific adapter source files are stored under `devices/<brand>/<model>/adapter.py`.
-- Four generic, protocol-level read-only drivers are implemented: MikroTik RouterOS REST, OpenWrt ubus JSON-RPC, FRITZ!Box TR-064 discovery, and the official UniFi Network integration API.
-- A dedicated Live Protocol panel is integrated into the local dashboard. It supports explicit read operations only; no router configuration writes are exposed.
-- No physical device has been certified by this project. A successful API response is not a hardware/firmware verification.
+## Implementation status | وضعیت پیاده‌سازی
 
-## Supported read operations
+- 31 brands / 93 catalogued models.
+- 93 model-specific adapter entry files. Most are catalog profiles, not live device drivers.
+- Simulator coverage is separate from physical-device support.
+- Four protocol-level read-only integrations are implemented: MikroTik RouterOS REST, OpenWrt ubus JSON-RPC, FRITZ!Box TR-064 discovery, and UniFi Network integration API.
+- No physical router model/firmware combination is certified by this project.
 
-| Driver | Official interface | Read operations |
+## Read-only protocol coverage | پوشش پروتکل‌های فقط‌خواندنی
+
+| Protocol | Read operations | Requirements |
 |---|---|---|
-| MikroTik | RouterOS REST | system resource, interfaces, IP addresses |
-| OpenWrt | ubus JSON-RPC | system board/info, network interface dump |
-| FRITZ!Box | TR-064 | device description and service discovery |
-| UniFi | Network integration API | sites, devices, clients |
+| MikroTik RouterOS REST | system resource, interfaces, IP addresses | RouterOS v7, HTTPS, least-privilege read/API account |
+| OpenWrt ubus | board, system info, interface dump | ubus JSON-RPC endpoint, HTTPS or trusted local TLS proxy, read ACL |
+| FRITZ!Box TR-064 | device description, service discovery | local TR-064 enabled, port 49000; no SOAP action is invoked |
+| UniFi Network API | sites, devices, clients | supported Network application, local integration API key, site ID for devices/clients |
 
-## Setup notes
+These are protocol integrations, not blanket support for every device from those vendors. Firmware, hardware revision, enabled services, permissions, endpoint paths, and vendor API versions affect compatibility.
 
-- MikroTik REST requires RouterOS v7, HTTPS and a dedicated least-privilege user with read/API/REST API policies.
-- OpenWrt ubus requires the ubus HTTP JSON-RPC endpoint and ACLs for requested read methods. This driver currently uses HTTPS; configure a trusted HTTPS endpoint or local TLS reverse proxy.
-- FRITZ!Box discovery uses the local TR-064 description endpoint on port 49000 over HTTP. No credentials or SOAP actions are sent.
-- UniFi requires a supported UniFi Network application and an API key created for its local integration API. Site ID is required for device/client queries.
+## Run locally | اجرا
 
-## Safety and verification
+```bash
+python run.py
+```
 
-The service binds to loopback only. Live requests require a same-origin browser request, are limited to allow-listed read methods, and are restricted to private/local targets. HTTP redirects are not followed. HTTPS certificate verification is enabled by default for HTTPS drivers. Hostname checks resolve all returned addresses, but DNS can change between validation and connection; prefer a literal private IP for router targets.
+The service binds to loopback only (default `127.0.0.1:8080`). It is not a network-wide router service. Keep it on a trusted computer and do not expose it through port forwarding, a public tunnel, or a reverse proxy.
 
-Credentials are transient request data and are not written to disk or logged by AHM. Avoid browser autofill and use a least-privilege account. A live response may contain sensitive network metadata.
+## Live read workflow | اتصال زنده
 
-Verification levels:
-- `catalog-only`: model is listed; no live hardware protocol is assigned.
-- `protocol-implemented-unverified`: generic protocol code exists, but this project's model/firmware combination has not been physically validated.
-- `verified`: reserved for a specific hardware revision and firmware tested by maintainers.
+1. Open the dashboard on the same computer that can reach the router.
+2. Select the matching protocol; do not choose a vendor based only on its brand.
+3. Enter a private/local router address and the documented port.
+4. Use a dedicated least-privilege account or API key. Never use a cloud account or share credentials.
+5. Keep TLS certificate verification enabled. A self-signed certificate should be installed/trusted locally rather than bypassing verification on an untrusted network.
+6. Run one read operation and review returned metadata before sharing it.
 
-## API
+Credentials are transient request values. AHM does not persist them in its own database or log request bodies. The browser may offer its own autofill; do not save router secrets on shared devices.
 
-- `GET /api/protocols`: read-only protocol list.
-- `POST /api/protocol/<driver>/read`: one ephemeral live read request.
-- `GET /api/adapters`, `GET /api/adapter/<model-id>`, `GET /api/catalog`, `GET /api/capabilities`.
+## Security controls | کنترل‌های امنیتی
+
+- Loopback-only bind; non-loopback bind values are rejected.
+- POST endpoints require a matching loopback Origin and Host.
+- JSON content type, single Content-Length, no Transfer-Encoding, strict request-size limits, and JSON-object validation.
+- Protocol and operation allow-lists; no configuration-write methods are exposed.
+- Local/private target validation, bounded timeouts and response size, no automatic redirects, and TLS verification by default.
+- Security headers on API and static responses; no-store for API responses.
+- Model identifiers and UniFi site identifiers are validated before use.
+
+DNS hostnames are resolved and checked before a connection, but ordinary hostname resolution can change between validation and connection (DNS rebinding / TOCTOU). For the strongest target assurance, enter the router's literal private IP address. Do not use this app to probe arbitrary hosts.
+
+## API | رابط برنامه‌نویسی
+
+- `GET /api/health`
+- `GET /api/protocols`
+- `POST /api/protocol/<driver>/read` — allow-listed read operation only
+- `GET /api/adapters`, `GET /api/adapter/<model-id>`
+- `GET /api/catalog`, `GET /api/capabilities`, `GET /api/models`
+- `GET /api/state/<model-id>`
+- `POST /api/action/<model-id>` — simulator only; does not control hardware
+
+All live protocol calls are ephemeral and read-only. Simulator actions must never be interpreted as physical router operations.
+
+## Verification levels | سطح تأیید
+
+- `catalog-only`: model is listed; no model-specific live driver is assigned.
+- `protocol-implemented-unverified`: generic protocol code exists, but this project's exact hardware revision and firmware have not been tested.
+- `verified`: only after repeatable physical testing on a named hardware revision and firmware, with documented results.
+
+Never mark a device verified because another device from the same vendor uses the same protocol.
+
+## Roadmap | نقشه راه
+
+1. Add protocol conformance tests using sanitized fixtures from vendor documentation.
+2. Add optional local integration tests against dedicated lab devices.
+3. Implement model/firmware capability negotiation and per-device compatibility reports.
+4. Add credential redaction and structured audit events without secret values.
+5. Only after independent review, design any configuration-write feature with explicit user confirmation, rollback and backups.
+
+**AHMDEV · C-2026**

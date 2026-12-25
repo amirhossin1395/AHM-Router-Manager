@@ -1,10 +1,13 @@
-"""Loopback-only local dashboard, simulator, and opt-in read-only protocol API."""
+"""Loopback-only local dashboard, simulator, and opt-in read-only protocol API. C-2026."""
 from __future__ import annotations
+
 import json
 import os
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
+
 from ahm_router_manager import __version__
 from ahm_router_manager.core.catalog import get_catalog, get_capabilities
 from ahm_router_manager.core.registry import default_registry
@@ -15,6 +18,9 @@ from ahm_router_manager.adapters.fritz_tr064 import FritzTR064Adapter
 from ahm_router_manager.adapters.unifi_network import UniFiNetworkAdapter
 
 STATIC_DIR = Path(__file__).parent / "static"
+MAX_PROTOCOL_BODY = 8192
+MAX_ACTION_BODY = 32768
+MODEL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,100}$")
 PROTOCOLS = {
     "mikrotik": {"name": "MikroTik RouterOS REST", "operations": ("system_resource", "interfaces", "ip_addresses")},
     "openwrt": {"name": "OpenWrt ubus", "operations": ("system_board", "system_info", "network_interfaces")},
@@ -24,11 +30,53 @@ PROTOCOLS = {
 
 
 def _same_origin(handler):
+    """Require a browser Origin matching this loopback server's Host header."""
     origin = handler.headers.get("Origin")
-    if not origin:
+    host = handler.headers.get("Host", "")
+    if not origin or not host:
         return False
-    parsed = urlparse(origin)
-    return parsed.scheme in ("http", "https") and parsed.netloc.lower() == handler.headers.get("Host", "").lower()
+    try:
+        parsed = urlparse(origin)
+        target = urlparse("//" + host)
+        allowed_hosts = {"127.0.0.1", "localhost", "::1"}
+        return (
+            parsed.scheme in ("http", "https")
+            and parsed.netloc.lower() == host.lower()
+            and parsed.hostname in allowed_hosts
+            and target.hostname in allowed_hosts
+            and parsed.username is None
+            and parsed.password is None
+            and not parsed.path
+            and not parsed.params
+            and not parsed.query
+            and not parsed.fragment
+        )
+    except ValueError:
+        return False
+
+
+def _read_json_body(headers, stream, limit: int):
+    """Read one bounded JSON object; reject ambiguous framing and non-JSON bodies."""
+    if headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
+        raise TypeError("Content-Type must be application/json.")
+    if headers.get("Transfer-Encoding"):
+        raise ValueError("Transfer-Encoding is not supported.")
+    lengths = headers.get_all("Content-Length", [])
+    if len(lengths) != 1 or not lengths[0].isdigit():
+        raise ValueError("A single valid Content-Length header is required.")
+    size = int(lengths[0])
+    if size < 2 or size > limit:
+        raise OverflowError("Invalid request size.")
+    raw = stream.read(size)
+    if len(raw) != size:
+        raise ValueError("Incomplete request body.")
+    try:
+        data = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError("Request body must contain valid UTF-8 JSON.") from None
+    if not isinstance(data, dict):
+        raise ValueError("A JSON object is required.")
+    return data
 
 
 def _protocol_read(driver: str, data: dict):
@@ -38,21 +86,29 @@ def _protocol_read(driver: str, data: dict):
     if operation not in PROTOCOLS[driver]["operations"]:
         raise ValueError("Unsupported read operation for this protocol.")
     host = data.get("host", "")
-    port = int(data.get("port") or (49000 if driver == "fritz" else 443))
+    if not isinstance(host, str) or len(host) > 253:
+        raise ValueError("A valid local router host is required.")
+    try:
+        port = int(data.get("port") or (49000 if driver == "fritz" else 443))
+    except (TypeError, ValueError):
+        raise ValueError("Port must be an integer.") from None
     if not 1 <= port <= 65535:
         raise ValueError("Port must be between 1 and 65535.")
     verify_tls = data.get("verify_tls", True)
     if not isinstance(verify_tls, bool):
         raise ValueError("verify_tls must be a boolean.")
 
+    username, password, api_key = data.get("username", ""), data.get("password", ""), data.get("api_key", "")
+    for name, value in (("username", username), ("password", password), ("api_key", api_key)):
+        if not isinstance(value, str) or len(value) > 1024:
+            raise ValueError(f"{name} must be a string no longer than 1024 characters.")
+
     if driver == "mikrotik":
-        adapter = MikroTikRouterOSAdapter(host, data.get("username", ""), data.get("password", ""),
-                                          port=port, verify_tls=verify_tls)
+        adapter = MikroTikRouterOSAdapter(host, username, password, port=port, verify_tls=verify_tls)
         methods = {"system_resource": adapter.get_system_resource, "interfaces": adapter.get_interfaces,
                    "ip_addresses": adapter.get_ip_addresses}
     elif driver == "openwrt":
-        adapter = OpenWrtUbusAdapter(host, data.get("username", ""), data.get("password", ""),
-                                     port=port, verify_tls=verify_tls)
+        adapter = OpenWrtUbusAdapter(host, username, password, port=port, verify_tls=verify_tls)
         adapter.login()
         methods = {"system_board": adapter.get_system_board, "system_info": adapter.get_system_info,
                    "network_interfaces": adapter.get_network_interfaces}
@@ -61,8 +117,10 @@ def _protocol_read(driver: str, data: dict):
         methods = {"device_description": adapter.get_device_description,
                    "services": adapter.discover_services}
     else:
-        adapter = UniFiNetworkAdapter(host, data.get("api_key", ""), port=port, verify_tls=verify_tls)
+        adapter = UniFiNetworkAdapter(host, api_key, port=port, verify_tls=verify_tls)
         site_id = data.get("site_id", "")
+        if not isinstance(site_id, str) or len(site_id) > 128:
+            raise ValueError("site_id must be a string no longer than 128 characters.")
         methods = {"sites": adapter.get_sites}
         if site_id:
             methods.update({"devices": lambda: adapter.get_devices(site_id),
@@ -74,6 +132,7 @@ def _protocol_read(driver: str, data: dict):
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "AHM-Router-Manager"
+    sys_version = ""
 
     def do_GET(self):
         path = urlparse(self.path).path
@@ -119,59 +178,65 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if not _same_origin(self):
+            return self._json({"error": "Same-origin loopback browser request required."}, 403)
+
         if path.startswith("/api/protocol/") and path.endswith("/read"):
-            if not _same_origin(self):
-                return self._json({"error": "Same-origin browser request required"}, 403)
-            if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
-                return self._json({"error": "Content-Type must be application/json"}, 415)
             try:
-                size = int(self.headers.get("Content-Length", "0"))
-                if size < 2 or size > 8192:
-                    return self._json({"error": "Invalid request size"}, 413)
-                data = json.loads(self.rfile.read(size))
-                if not isinstance(data, dict):
-                    return self._json({"error": "JSON object required"}, 400)
-                driver = path.split("/")[3]
+                data = _read_json_body(self.headers, self.rfile, MAX_PROTOCOL_BODY)
+                parts = path.strip("/").split("/")
+                if len(parts) != 4 or parts[0:2] != ["api", "protocol"] or parts[3] != "read":
+                    return self._json({"error": "Invalid protocol route."}, 404)
+                driver = parts[2]
                 result = _protocol_read(driver, data)
                 return self._json({"ok": True, "driver": driver, "operation": data.get("operation"),
                                    "data": result, "hardware_verified": False,
                                    "note": "Live read response; hardware compatibility is not certified."})
-            except (ValueError, TypeError, KeyError, json.JSONDecodeError) as error:
+            except TypeError as error:
+                return self._json({"error": str(error)}, 415)
+            except OverflowError as error:
+                return self._json({"error": str(error)}, 413)
+            except (ValueError, KeyError) as error:
                 return self._json({"error": str(error)}, 400)
             except RuntimeError as error:
                 return self._json({"error": str(error)}, 502)
             except Exception:
                 return self._json({"error": "Protocol request failed; check router API, firmware and permissions."}, 502)
+
         if not path.startswith("/api/action/"):
-            return self._json({"error": "Not found"}, 404)
-        if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
-            return self._json({"error": "Content-Type must be application/json"}, 415)
-        origin = self.headers.get("Origin")
-        if origin:
-            parsed = urlparse(origin)
-            if parsed.netloc.lower() != self.headers.get("Host", "").lower() or parsed.scheme not in ("http", "https"):
-                return self._json({"error": "Origin rejected"}, 403)
+            return self._json({"error": "Not found."}, 404)
+        model_id = path[len("/api/action/"):]
+        if not MODEL_ID_RE.fullmatch(model_id):
+            return self._json({"error": "Invalid model identifier."}, 400)
         try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if size < 1 or size > 32768:
-                return self._json({"error": "Invalid request size"}, 413)
-            data = json.loads(self.rfile.read(size))
-            if not isinstance(data, dict) or not isinstance(data.get("payload", {}), dict):
-                return self._json({"error": "Invalid JSON request shape"}, 400)
-            result = SIMULATOR.action(path.rsplit("/", 1)[-1], data.get("action", ""),
-                                      data.get("payload", {}))
+            data = _read_json_body(self.headers, self.rfile, MAX_ACTION_BODY)
+            if not isinstance(data.get("payload", {}), dict):
+                return self._json({"error": "Action payload must be a JSON object."}, 400)
+            result = SIMULATOR.action(model_id, data.get("action", ""), data.get("payload", {}))
             self._json(result)
-        except (ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
+        except TypeError as error:
+            self._json({"error": str(error)}, 415)
+        except OverflowError as error:
+            self._json({"error": str(error)}, 413)
+        except (ValueError, KeyError) as error:
             self._json({"error": str(error)}, 400)
 
+    def _security_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; "
+                         "object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+
     def _json(self, data, status=200):
-        body = json.dumps(data, ensure_ascii=False).encode()
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
+        self._security_headers()
         self.end_headers()
         self.wfile.write(body)
 
@@ -180,23 +245,29 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header("Cache-Control", "no-cache")
+        self._security_headers()
         self.end_headers()
         self.wfile.write(body)
 
     def log_message(self, fmt, *args):
+        # Never log request bodies, authorization headers, or query parameters.
         print("[AHM] " + fmt % args)
 
 
 def main():
     host = os.environ.get("AHM_HOST", "127.0.0.1")
-    port = int(os.environ.get("AHM_PORT", "8080"))
+    try:
+        port = int(os.environ.get("AHM_PORT", "8080"))
+    except ValueError:
+        raise SystemExit("AHM_PORT must be an integer.") from None
     if host not in ("127.0.0.1", "localhost", "::1"):
         raise SystemExit("Loopback-only binding is required for this local manager.")
+    if not 0 <= port <= 65535:
+        raise SystemExit("AHM_PORT must be between 0 and 65535.")
     server = ThreadingHTTPServer((host, port), Handler)
-    print(f"AHM Router Manager {__version__} at http://{host}:{port}")
+    server.daemon_threads = True
+    print(f"AHM Router Manager {__version__} at http://{host}:{server.server_port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
