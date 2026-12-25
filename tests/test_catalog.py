@@ -3,18 +3,23 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from ahm_router_manager.core.catalog import get_catalog, get_capabilities
+from ahm_router_manager.core.catalog import BRANDS, get_catalog, get_capabilities
 
 class CatalogTests(unittest.TestCase):
-    def test_asus_and_nokia_are_in_catalog(self):
-        brands = {item["brand_id"] for item in get_catalog()}
-        self.assertIn("asus", brands)
-        self.assertIn("nokia", brands)
+    def test_catalog_contains_21_brands_and_63_models(self):
+        self.assertEqual(len(BRANDS), 21)
+        self.assertEqual(len(get_catalog()), 63)
+        self.assertTrue(all(len(models) == 3 for _, _, _, models in BRANDS))
+        brand_ids = {item["brand_id"] for item in get_catalog()}
+        for brand in ("netgear","linksys","tenda","mercusys","xiaomi","gl-inet","zyxel","draytek","ubiquiti","cisco"):
+            self.assertIn(brand, brand_ids)
 
-    def test_only_three_models_are_simulator_only(self):
+    def test_three_dedicated_and_sixty_generic_simulator_profiles(self):
         models = get_catalog()
-        simulated = [item["id"] for item in models if item["status"] == "simulator-only"]
-        self.assertEqual(set(simulated), {"fd-i40-b1", "fd-i40-b2", "tf-i60-h1"})
+        dedicated = [item["id"] for item in models if item["status"] == "simulated-dedicated"]
+        generic = [item["id"] for item in models if item["status"] == "simulated-generic"]
+        self.assertEqual(set(dedicated), {"fd-i40-b1", "fd-i40-b2", "tf-i60-h1"})
+        self.assertEqual(len(generic), 60)
 
     def test_catalog_models_are_not_hardware_verified(self):
         self.assertTrue(all(item["hardware_verified"] is False for item in get_catalog()))
