@@ -33,8 +33,8 @@ class OpenWrtUbusAdapter(RouterAdapter):
 
     def info(self) -> AdapterInfo:
         return AdapterInfo(self.key, "OpenWrt ubus",
-            "Documented ubus JSON-RPC interface; read-only calls only.",
-            "protocol-implemented-unverified", ("system-board", "system-info", "network-interfaces"))
+            "Documented ubus JSON-RPC reads plus guarded UCI SSID/passphrase and LAN DHCP-range writes; exact device/firmware compatibility remains unverified.",
+            "protocol-implemented-unverified", ("system-board", "system-info", "network-interfaces", "set-wifi", "set-dhcp-range"))
 
     def _rpc(self, obj: str, method: str, params: dict[str, Any]) -> Any:
         if not self.session_id:
